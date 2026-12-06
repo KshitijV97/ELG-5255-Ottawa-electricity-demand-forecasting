@@ -1,0 +1,897 @@
+Task,Feature_Group,Configuration_Without,Configuration_With,MAE_Without,MAE_With,Identical_Predictors,Temperature_Adjustment_Changed,MAE_Improvement_Percent,Improved
+Hourly,Temperature,Energy only,Energy + Temperature,22.536127394403884,22.539234384398846,False,False,-0.01378670762986952,False
+Hourly,Temperature,Energy + Wind,Energy + Temperature + Wind,22.551773573634954,22.549036243768473,False,False,0.012137980445496972,True
+Hourly,Temperature,Energy + Heating_Cooling,Energy + Temperature + Heating_Cooling,21.928776546243963,21.928776546243963,True,True,0.0,False
+Hourly,Temperature,Energy + Heating_Cooling + Wind,Energy + Temperature + Heating_Cooling + Wind,21.930267082331458,21.930267082331458,True,True,0.0,False
+Hourly,Temperature,Energy + Solar,Energy + Temperature + Solar,22.262899005713724,22.183037792884278,False,False,0.3587188389479268,True
+Hourly,Temperature,Energy + Solar + Wind,Energy + Temperature + Solar + Wind,22.269596545028353,22.16282323541303,False,False,0.4794577638594939,True
+Hourly,Temperature,Energy + Solar + Heating_Cooling,Energy + Temperature + Solar + Heating_Cooling,21.75514442072971,21.75514442072971,True,True,0.0,False
+Hourly,Temperature,Energy + Solar + Heating_Cooling + Wind,Energy + Temperature + Solar + Heating_Cooling + Wind,21.73823033530155,21.73823033530155,True,True,0.0,False
+Hourly,Temperature,Energy + Holidays,Energy + Temperature + Holidays,22.53576031555745,22.538307542148548,False,False,-0.011303042610633708,False
+Hourly,Temperature,Energy + Holidays + Wind,Energy + Temperature + Holidays + Wind,22.552307684382004,22.548436906173624,False,False,0.01716355710711169,True
+Hourly,Temperature,Energy + Holidays + Heating_Cooling,Energy + Temperature + Holidays + Heating_Cooling,21.911790722237168,21.911790722237168,True,True,0.0,False
+Hourly,Temperature,Energy + Holidays + Heating_Cooling + Wind,Energy + Temperature + Holidays + Heating_Cooling + Wind,21.914614520410534,21.914614520410534,True,True,0.0,False
+Hourly,Temperature,Energy + Holidays + Solar,Energy + Temperature + Holidays + Solar,22.26215224042304,22.17785614824783,False,False,0.3786520335717829,True
+Hourly,Temperature,Energy + Holidays + Solar + Wind,Energy + Temperature + Holidays + Solar + Wind,22.269097152014965,22.15713484890966,False,False,0.5027698354406519,True
+Hourly,Temperature,Energy + Holidays + Solar + Heating_Cooling,Energy + Temperature + Holidays + Solar + Heating_Cooling,21.737019611267623,21.737019611267623,True,True,0.0,False
+Hourly,Temperature,Energy + Holidays + Solar + Heating_Cooling + Wind,Energy + Temperature + Holidays + Solar + Heating_Cooling + Wind,21.719886150422827,21.719886150422827,True,True,0.0,False
+Hourly,Temperature,Energy + Population,Energy + Temperature + Population,22.55588501475072,22.55314139230864,False,False,0.012163665669905014,True
+Hourly,Temperature,Energy + Population + Wind,Energy + Temperature + Population + Wind,22.578190941096175,22.569103173671227,False,False,0.04025020183705845,True
+Hourly,Temperature,Energy + Population + Heating_Cooling,Energy + Temperature + Population + Heating_Cooling,22.040399915983713,22.040399915983713,True,True,0.0,False
+Hourly,Temperature,Energy + Population + Heating_Cooling + Wind,Energy + Temperature + Population + Heating_Cooling + Wind,22.054359361181717,22.054359361181717,True,True,0.0,False
+Hourly,Temperature,Energy + Population + Solar,Energy + Temperature + Population + Solar,22.298222444034902,22.232593210798925,False,False,0.29432495527702635,True
+Hourly,Temperature,Energy + Population + Solar + Wind,Energy + Temperature + Population + Solar + Wind,22.312375947926288,22.20773423094692,False,False,0.46898509250465814,True
+Hourly,Temperature,Energy + Population + Solar + Heating_Cooling,Energy + Temperature + Population + Solar + Heating_Cooling,21.90546395724945,21.90546395724945,True,True,0.0,False
+Hourly,Temperature,Energy + Population + Solar + Heating_Cooling + Wind,Energy + Temperature + Population + Solar + Heating_Cooling + Wind,21.896812094029986,21.896812094029986,True,True,0.0,False
+Hourly,Temperature,Energy + Population + Holidays,Energy + Temperature + Population + Holidays,22.55463881750594,22.549007024040762,False,False,0.024969557308122912,True
+Hourly,Temperature,Energy + Population + Holidays + Wind,Energy + Temperature + Population + Holidays + Wind,22.57717562115846,22.566504590196313,False,False,0.04726468510147241,True
+Hourly,Temperature,Energy + Population + Holidays + Heating_Cooling,Energy + Temperature + Population + Holidays + Heating_Cooling,22.020697052260967,22.020697052260967,True,True,0.0,False
+Hourly,Temperature,Energy + Population + Holidays + Heating_Cooling + Wind,Energy + Temperature + Population + Holidays + Heating_Cooling + Wind,22.036512994702125,22.036512994702125,True,True,0.0,False
+Hourly,Temperature,Energy + Population + Holidays + Solar,Energy + Temperature + Population + Holidays + Solar,22.297047749602424,22.227348893956332,False,False,0.31259230562187035,True
+Hourly,Temperature,Energy + Population + Holidays + Solar + Wind,Energy + Temperature + Population + Holidays + Solar + Wind,22.311719465363968,22.202280245157844,False,False,0.49050105876426836,True
+Hourly,Temperature,Energy + Population + Holidays + Solar + Heating_Cooling,Energy + Temperature + Population + Holidays + Solar + Heating_Cooling,21.88954251760513,21.88954251760513,True,True,0.0,False
+Hourly,Temperature,Energy + Population + Holidays + Solar + Heating_Cooling + Wind,Energy + Temperature + Population + Holidays + Solar + Heating_Cooling + Wind,21.881045855804143,21.881045855804143,True,True,0.0,False
+Hourly,Temperature,Energy + Calendar,Energy + Temperature + Calendar,22.005209445632918,22.00305703727252,False,False,0.009781358208456856,True
+Hourly,Temperature,Energy + Calendar + Wind,Energy + Temperature + Calendar + Wind,21.998646401479448,21.992117385495796,False,False,0.029679171456717893,True
+Hourly,Temperature,Energy + Calendar + Heating_Cooling,Energy + Temperature + Calendar + Heating_Cooling,21.556406965843344,21.556406965843344,True,True,0.0,False
+Hourly,Temperature,Energy + Calendar + Heating_Cooling + Wind,Energy + Temperature + Calendar + Heating_Cooling + Wind,21.556690880614685,21.556690880614685,True,True,0.0,False
+Hourly,Temperature,Energy + Calendar + Solar,Energy + Temperature + Calendar + Solar,21.6226866367591,21.579830528110563,False,False,0.19819973978478472,True
+Hourly,Temperature,Energy + Calendar + Solar + Wind,Energy + Temperature + Calendar + Solar + Wind,21.625316063939543,21.57623706258945,False,False,0.22695160248748417,True
+Hourly,Temperature,Energy + Calendar + Solar + Heating_Cooling,Energy + Temperature + Calendar + Solar + Heating_Cooling,21.333873095575886,21.333873095575886,True,True,0.0,False
+Hourly,Temperature,Energy + Calendar + Solar + Heating_Cooling + Wind,Energy + Temperature + Calendar + Solar + Heating_Cooling + Wind,21.33472072528989,21.33472072528989,True,True,0.0,False
+Hourly,Temperature,Energy + Calendar + Holidays,Energy + Temperature + Calendar + Holidays,22.000189138165805,21.998627487061473,False,False,0.007098353084714102,True
+Hourly,Temperature,Energy + Calendar + Holidays + Wind,Energy + Temperature + Calendar + Holidays + Wind,21.99442666222119,21.988851497416338,False,False,0.025348079722527908,True
+Hourly,Temperature,Energy + Calendar + Holidays + Heating_Cooling,Energy + Temperature + Calendar + Holidays + Heating_Cooling,21.535747207282338,21.535747207282338,True,True,0.0,False
+Hourly,Temperature,Energy + Calendar + Holidays + Heating_Cooling + Wind,Energy + Temperature + Calendar + Holidays + Heating_Cooling + Wind,21.53718337790869,21.53718337790869,True,True,0.0,False
+Hourly,Temperature,Energy + Calendar + Holidays + Solar,Energy + Temperature + Calendar + Holidays + Solar,21.620082592339926,21.57445699466216,False,False,0.2110334106398442,True
+Hourly,Temperature,Energy + Calendar + Holidays + Solar + Wind,Energy + Temperature + Calendar + Holidays + Solar + Wind,21.62264389177296,21.57110435841046,False,False,0.23835907218594451,True
+Hourly,Temperature,Energy + Calendar + Holidays + Solar + Heating_Cooling,Energy + Temperature + Calendar + Holidays + Solar + Heating_Cooling,21.31381648401743,21.31381648401743,True,True,0.0,False
+Hourly,Temperature,Energy + Calendar + Holidays + Solar + Heating_Cooling + Wind,Energy + Temperature + Calendar + Holidays + Solar + Heating_Cooling + Wind,21.315136964470984,21.315136964470984,True,True,0.0,False
+Hourly,Temperature,Energy + Calendar + Population,Energy + Temperature + Calendar + Population,22.0387124414093,22.03657054961683,False,False,0.009718770087696586,True
+Hourly,Temperature,Energy + Calendar + Population + Wind,Energy + Temperature + Calendar + Population + Wind,22.04299204109367,22.037977398899198,False,False,0.022749371705630784,True
+Hourly,Temperature,Energy + Calendar + Population + Heating_Cooling,Energy + Temperature + Calendar + Population + Heating_Cooling,21.658814965800264,21.658814965800264,True,True,0.0,False
+Hourly,Temperature,Energy + Calendar + Population + Heating_Cooling + Wind,Energy + Temperature + Calendar + Population + Heating_Cooling + Wind,21.67032190480463,21.67032190480463,True,True,0.0,False
+Hourly,Temperature,Energy + Calendar + Population + Solar,Energy + Temperature + Calendar + Population + Solar,21.67673351368109,21.64190055571306,False,False,0.16069283661232298,True
+Hourly,Temperature,Energy + Calendar + Population + Solar + Wind,Energy + Temperature + Calendar + Population + Solar + Wind,21.684835847159896,21.642036586508347,False,False,0.19736953949390545,True
+Hourly,Temperature,Energy + Calendar + Population + Solar + Heating_Cooling,Energy + Temperature + Calendar + Population + Solar + Heating_Cooling,21.463828126495365,21.463828126495365,True,True,0.0,False
+Hourly,Temperature,Energy + Calendar + Population + Solar + Heating_Cooling + Wind,Energy + Temperature + Calendar + Population + Solar + Heating_Cooling + Wind,21.471852016466933,21.471852016466933,True,True,0.0,False
+Hourly,Temperature,Energy + Calendar + Population + Holidays,Energy + Temperature + Calendar + Population + Holidays,22.03374447397168,22.03197456358326,False,False,0.00803272630538434,True
+Hourly,Temperature,Energy + Calendar + Population + Holidays + Wind,Energy + Temperature + Calendar + Population + Holidays + Wind,22.03905604840616,22.034669431268366,False,False,0.019903834030635677,True
+Hourly,Temperature,Energy + Calendar + Population + Holidays + Heating_Cooling,Energy + Temperature + Calendar + Population + Holidays + Heating_Cooling,21.63362722546465,21.63362722546465,True,True,0.0,False
+Hourly,Temperature,Energy + Calendar + Population + Holidays + Heating_Cooling + Wind,Energy + Temperature + Calendar + Population + Holidays + Heating_Cooling + Wind,21.648396881014655,21.648396881014655,True,True,0.0,False
+Hourly,Temperature,Energy + Calendar + Population + Holidays + Solar,Energy + Temperature + Calendar + Population + Holidays + Solar,21.67320112048951,21.635575190659537,False,False,0.17360577987900694,True
+Hourly,Temperature,Energy + Calendar + Population + Holidays + Solar + Wind,Energy + Temperature + Calendar + Population + Holidays + Solar + Wind,21.681714105219413,21.635631379100897,False,False,0.21254189541879054,True
+Hourly,Temperature,Energy + Calendar + Population + Holidays + Solar + Heating_Cooling,Energy + Temperature + Calendar + Population + Holidays + Solar + Heating_Cooling,21.44310436824751,21.44310436824751,True,True,0.0,False
+Hourly,Temperature,Energy + Calendar + Population + Holidays + Solar + Heating_Cooling + Wind,Energy + Temperature + Calendar + Population + Holidays + Solar + Heating_Cooling + Wind,21.452485770847826,21.452485770847826,True,True,0.0,False
+Hourly,Calendar,Energy only,Energy + Calendar,22.536127394403884,22.005209445632918,False,False,2.3558526248959817,True
+Hourly,Calendar,Energy + Wind,Energy + Calendar + Wind,22.551773573634954,21.998646401479448,False,False,2.4526992094411635,True
+Hourly,Calendar,Energy + Heating_Cooling,Energy + Calendar + Heating_Cooling,21.928776546243963,21.556406965843344,False,False,1.6980864373138036,True
+Hourly,Calendar,Energy + Heating_Cooling + Wind,Energy + Calendar + Heating_Cooling + Wind,21.930267082331458,21.556690880614685,False,False,1.7034731055225125,True
+Hourly,Calendar,Energy + Solar,Energy + Calendar + Solar,22.262899005713724,21.6226866367591,False,False,2.87569183505848,True
+Hourly,Calendar,Energy + Solar + Wind,Energy + Calendar + Solar + Wind,22.269596545028353,21.625316063939543,False,False,2.8930945371466295,True
+Hourly,Calendar,Energy + Solar + Heating_Cooling,Energy + Calendar + Solar + Heating_Cooling,21.75514442072971,21.333873095575886,False,False,1.9364216435741521,True
+Hourly,Calendar,Energy + Solar + Heating_Cooling + Wind,Energy + Calendar + Solar + Heating_Cooling + Wind,21.73823033530155,21.33472072528989,False,False,1.856221062099915,True
+Hourly,Calendar,Energy + Holidays,Energy + Calendar + Holidays,22.53576031555745,22.000189138165805,False,False,2.376539197667613,True
+Hourly,Calendar,Energy + Holidays + Wind,Energy + Calendar + Holidays + Wind,22.552307684382004,21.99442666222119,False,False,2.473720339258936,True
+Hourly,Calendar,Energy + Holidays + Heating_Cooling,Energy + Calendar + Holidays + Heating_Cooling,21.911790722237168,21.535747207282338,False,False,1.7161697084538257,True
+Hourly,Calendar,Energy + Holidays + Heating_Cooling + Wind,Energy + Calendar + Holidays + Heating_Cooling + Wind,21.914614520410534,21.53718337790869,False,False,1.7222805454794468,True
+Hourly,Calendar,Energy + Holidays + Solar,Energy + Calendar + Holidays + Solar,22.26215224042304,21.620082592339926,False,False,2.884131063111043,True
+Hourly,Calendar,Energy + Holidays + Solar + Wind,Energy + Calendar + Holidays + Solar + Wind,22.269097152014965,21.62264389177296,False,False,2.9029163411032686,True
+Hourly,Calendar,Energy + Holidays + Solar + Heating_Cooling,Energy + Calendar + Holidays + Solar + Heating_Cooling,21.737019611267623,21.31381648401743,False,False,1.9469234274915108,True
+Hourly,Calendar,Energy + Holidays + Solar + Heating_Cooling + Wind,Energy + Calendar + Holidays + Solar + Heating_Cooling + Wind,21.719886150422827,21.315136964470984,False,False,1.8634958910406798,True
+Hourly,Calendar,Energy + Population,Energy + Calendar + Population,22.55588501475072,22.0387124414093,False,False,2.2928498394242163,True
+Hourly,Calendar,Energy + Population + Wind,Energy + Calendar + Population + Wind,22.578190941096175,22.04299204109367,False,False,2.3704241911974977,True
+Hourly,Calendar,Energy + Population + Heating_Cooling,Energy + Calendar + Population + Heating_Cooling,22.040399915983713,21.658814965800264,False,False,1.7312977606487205,True
+Hourly,Calendar,Energy + Population + Heating_Cooling + Wind,Energy + Calendar + Population + Heating_Cooling + Wind,22.054359361181717,21.67032190480463,False,False,1.7413222034145226,True
+Hourly,Calendar,Energy + Population + Solar,Energy + Calendar + Population + Solar,22.298222444034902,21.67673351368109,False,False,2.7871680440611546,True
+Hourly,Calendar,Energy + Population + Solar + Wind,Energy + Calendar + Population + Solar + Wind,22.312375947926288,21.684835847159896,False,False,2.812520290223578,True
+Hourly,Calendar,Energy + Population + Solar + Heating_Cooling,Energy + Calendar + Population + Solar + Heating_Cooling,21.90546395724945,21.463828126495365,False,False,2.016098958761966,True
+Hourly,Calendar,Energy + Population + Solar + Heating_Cooling + Wind,Energy + Calendar + Population + Solar + Heating_Cooling + Wind,21.896812094029986,21.471852016466933,False,False,1.9407394817938624,True
+Hourly,Calendar,Energy + Population + Holidays,Energy + Calendar + Population + Holidays,22.55463881750594,22.03374447397168,False,False,2.309477654459105,True
+Hourly,Calendar,Energy + Population + Holidays + Wind,Energy + Calendar + Population + Holidays + Wind,22.57717562115846,22.03905604840616,False,False,2.3834671873128177,True
+Hourly,Calendar,Energy + Population + Holidays + Heating_Cooling,Energy + Calendar + Population + Holidays + Heating_Cooling,22.020697052260967,21.63362722546465,False,False,1.7577546518064233,True
+Hourly,Calendar,Energy + Population + Holidays + Heating_Cooling + Wind,Energy + Calendar + Population + Holidays + Heating_Cooling + Wind,22.036512994702125,21.648396881014655,False,False,1.7612410537945753,True
+Hourly,Calendar,Energy + Population + Holidays + Solar,Energy + Calendar + Population + Holidays + Solar,22.297047749602424,21.67320112048951,False,False,2.7978889228688977,True
+Hourly,Calendar,Energy + Population + Holidays + Solar + Wind,Energy + Calendar + Population + Holidays + Solar + Wind,22.311719465363968,21.681714105219413,False,False,2.8236522116664107,True
+Hourly,Calendar,Energy + Population + Holidays + Solar + Heating_Cooling,Energy + Calendar + Population + Holidays + Solar + Heating_Cooling,21.88954251760513,21.44310436824751,False,False,2.039504247284113,True
+Hourly,Calendar,Energy + Population + Holidays + Solar + Heating_Cooling + Wind,Energy + Calendar + Population + Holidays + Solar + Heating_Cooling + Wind,21.881045855804143,21.452485770847826,False,False,1.9585904978241124,True
+Hourly,Calendar,Energy + Temperature,Energy + Temperature + Calendar,22.539234384398846,22.00305703727252,False,False,2.3788622895614244,True
+Hourly,Calendar,Energy + Temperature + Wind,Energy + Temperature + Calendar + Wind,22.549036243768473,21.992117385495796,False,False,2.4698122449760325,True
+Hourly,Calendar,Energy + Temperature + Heating_Cooling,Energy + Temperature + Calendar + Heating_Cooling,21.928776546243963,21.556406965843344,False,False,1.6980864373138036,True
+Hourly,Calendar,Energy + Temperature + Heating_Cooling + Wind,Energy + Temperature + Calendar + Heating_Cooling + Wind,21.930267082331458,21.556690880614685,False,False,1.7034731055225125,True
+Hourly,Calendar,Energy + Temperature + Solar,Energy + Temperature + Calendar + Solar,22.183037792884278,21.579830528110563,False,False,2.7192275034901123,True
+Hourly,Calendar,Energy + Temperature + Solar + Wind,Energy + Temperature + Calendar + Solar + Wind,22.16282323541303,21.57623706258945,False,False,2.6467123190618556,True
+Hourly,Calendar,Energy + Temperature + Solar + Heating_Cooling,Energy + Temperature + Calendar + Solar + Heating_Cooling,21.75514442072971,21.333873095575886,False,False,1.9364216435741521,True
+Hourly,Calendar,Energy + Temperature + Solar + Heating_Cooling + Wind,Energy + Temperature + Calendar + Solar + Heating_Cooling + Wind,21.73823033530155,21.33472072528989,False,False,1.856221062099915,True
+Hourly,Calendar,Energy + Temperature + Holidays,Energy + Temperature + Calendar + Holidays,22.538307542148548,21.998627487061473,False,False,2.3945012467232845,True
+Hourly,Calendar,Energy + Temperature + Holidays + Wind,Energy + Temperature + Calendar + Holidays + Wind,22.548436906173624,21.988851497416338,False,False,2.4817037699144233,True
+Hourly,Calendar,Energy + Temperature + Holidays + Heating_Cooling,Energy + Temperature + Calendar + Holidays + Heating_Cooling,21.911790722237168,21.535747207282338,False,False,1.7161697084538257,True
+Hourly,Calendar,Energy + Temperature + Holidays + Heating_Cooling + Wind,Energy + Temperature + Calendar + Holidays + Heating_Cooling + Wind,21.914614520410534,21.53718337790869,False,False,1.7222805454794468,True
+Hourly,Calendar,Energy + Temperature + Holidays + Solar,Energy + Temperature + Calendar + Holidays + Solar,22.17785614824783,21.57445699466216,False,False,2.7207280521266335,True
+Hourly,Calendar,Energy + Temperature + Holidays + Solar + Wind,Energy + Temperature + Calendar + Holidays + Solar + Wind,22.15713484890966,21.57110435841046,False,False,2.6448838917818813,True
+Hourly,Calendar,Energy + Temperature + Holidays + Solar + Heating_Cooling,Energy + Temperature + Calendar + Holidays + Solar + Heating_Cooling,21.737019611267623,21.31381648401743,False,False,1.9469234274915108,True
+Hourly,Calendar,Energy + Temperature + Holidays + Solar + Heating_Cooling + Wind,Energy + Temperature + Calendar + Holidays + Solar + Heating_Cooling + Wind,21.719886150422827,21.315136964470984,False,False,1.8634958910406798,True
+Hourly,Calendar,Energy + Temperature + Population,Energy + Temperature + Calendar + Population,22.55314139230864,22.03657054961683,False,False,2.290460711020847,True
+Hourly,Calendar,Energy + Temperature + Population + Wind,Energy + Temperature + Calendar + Population + Wind,22.569103173671227,22.037977398899198,False,False,2.3533313250640475,True
+Hourly,Calendar,Energy + Temperature + Population + Heating_Cooling,Energy + Temperature + Calendar + Population + Heating_Cooling,22.040399915983713,21.658814965800264,False,False,1.7312977606487205,True
+Hourly,Calendar,Energy + Temperature + Population + Heating_Cooling + Wind,Energy + Temperature + Calendar + Population + Heating_Cooling + Wind,22.054359361181717,21.67032190480463,False,False,1.7413222034145226,True
+Hourly,Calendar,Energy + Temperature + Population + Solar,Energy + Temperature + Calendar + Population + Solar,22.232593210798925,21.64190055571306,False,False,2.6568769980415485,True
+Hourly,Calendar,Energy + Temperature + Population + Solar + Wind,Energy + Temperature + Calendar + Population + Solar + Wind,22.20773423094692,21.642036586508347,False,False,2.547300136770644,True
+Hourly,Calendar,Energy + Temperature + Population + Solar + Heating_Cooling,Energy + Temperature + Calendar + Population + Solar + Heating_Cooling,21.90546395724945,21.463828126495365,False,False,2.016098958761966,True
+Hourly,Calendar,Energy + Temperature + Population + Solar + Heating_Cooling + Wind,Energy + Temperature + Calendar + Population + Solar + Heating_Cooling + Wind,21.896812094029986,21.471852016466933,False,False,1.9407394817938624,True
+Hourly,Calendar,Energy + Temperature + Population + Holidays,Energy + Temperature + Calendar + Population + Holidays,22.549007024040762,22.03197456358326,False,False,2.292927843369184,True
+Hourly,Calendar,Energy + Temperature + Population + Holidays + Wind,Energy + Temperature + Calendar + Population + Holidays + Wind,22.566504590196313,22.034669431268366,False,False,2.356745843390364,True
+Hourly,Calendar,Energy + Temperature + Population + Holidays + Heating_Cooling,Energy + Temperature + Calendar + Population + Holidays + Heating_Cooling,22.020697052260967,21.63362722546465,False,False,1.7577546518064233,True
+Hourly,Calendar,Energy + Temperature + Population + Holidays + Heating_Cooling + Wind,Energy + Temperature + Calendar + Population + Holidays + Heating_Cooling + Wind,22.036512994702125,21.648396881014655,False,False,1.7612410537945753,True
+Hourly,Calendar,Energy + Temperature + Population + Holidays + Solar,Energy + Temperature + Calendar + Population + Holidays + Solar,22.227348893956332,21.635575190659537,False,False,2.662367456056352,True
+Hourly,Calendar,Energy + Temperature + Population + Holidays + Solar + Wind,Energy + Temperature + Calendar + Population + Holidays + Solar + Wind,22.202280245157844,21.635631379100897,False,False,2.5522102225537386,True
+Hourly,Calendar,Energy + Temperature + Population + Holidays + Solar + Heating_Cooling,Energy + Temperature + Calendar + Population + Holidays + Solar + Heating_Cooling,21.88954251760513,21.44310436824751,False,False,2.039504247284113,True
+Hourly,Calendar,Energy + Temperature + Population + Holidays + Solar + Heating_Cooling + Wind,Energy + Temperature + Calendar + Population + Holidays + Solar + Heating_Cooling + Wind,21.881045855804143,21.452485770847826,False,False,1.9585904978241124,True
+Hourly,Population,Energy only,Energy + Population,22.536127394403884,22.55588501475072,False,False,-0.08767087619385494,False
+Hourly,Population,Energy + Wind,Energy + Population + Wind,22.551773573634954,22.578190941096175,False,False,-0.11714097507659084,False
+Hourly,Population,Energy + Heating_Cooling,Energy + Population + Heating_Cooling,21.928776546243963,22.040399915983713,False,False,-0.50902689214948,False
+Hourly,Population,Energy + Heating_Cooling + Wind,Energy + Population + Heating_Cooling + Wind,21.930267082331458,22.054359361181717,False,False,-0.5658493733085301,False
+Hourly,Population,Energy + Solar,Energy + Population + Solar,22.262899005713724,22.298222444034902,False,False,-0.15866504318288815,False
+Hourly,Population,Energy + Solar + Wind,Energy + Population + Solar + Wind,22.269596545028353,22.312375947926288,False,False,-0.19209779041769545,False
+Hourly,Population,Energy + Solar + Heating_Cooling,Energy + Population + Solar + Heating_Cooling,21.75514442072971,21.90546395724945,False,False,-0.6909608762537303,False
+Hourly,Population,Energy + Solar + Heating_Cooling + Wind,Energy + Population + Solar + Heating_Cooling + Wind,21.73823033530155,21.896812094029986,False,False,-0.7295062950497289,False
+Hourly,Population,Energy + Holidays,Energy + Population + Holidays,22.53576031555745,22.55463881750594,False,False,-0.08377131139194921,False
+Hourly,Population,Energy + Holidays + Wind,Energy + Population + Holidays + Wind,22.552307684382004,22.57717562115846,False,False,-0.11026781438281616,False
+Hourly,Population,Energy + Holidays + Heating_Cooling,Energy + Population + Holidays + Heating_Cooling,21.911790722237168,22.020697052260967,False,False,-0.4970215871643756,False
+Hourly,Population,Energy + Holidays + Heating_Cooling + Wind,Energy + Population + Holidays + Heating_Cooling + Wind,21.914614520410534,22.036512994702125,False,False,-0.5562428404937655,False
+Hourly,Population,Energy + Holidays + Solar,Energy + Population + Holidays + Solar,22.26215224042304,22.297047749602424,False,False,-0.15674813828657178,False
+Hourly,Population,Energy + Holidays + Solar + Wind,Energy + Population + Holidays + Solar + Wind,22.269097152014965,22.311719465363968,False,False,-0.1913966832963714,False
+Hourly,Population,Energy + Holidays + Solar + Heating_Cooling,Energy + Population + Holidays + Solar + Heating_Cooling,21.737019611267623,21.88954251760513,False,False,-0.7016735001630299,False
+Hourly,Population,Energy + Holidays + Solar + Heating_Cooling + Wind,Energy + Population + Holidays + Solar + Heating_Cooling + Wind,21.719886150422827,21.881045855804143,False,False,-0.7419914831283694,False
+Hourly,Population,Energy + Calendar,Energy + Calendar + Population,22.005209445632918,22.0387124414093,False,False,-0.15225029263709064,False
+Hourly,Population,Energy + Calendar + Wind,Energy + Calendar + Population + Wind,21.998646401479448,22.04299204109367,False,False,-0.20158349202448508,False
+Hourly,Population,Energy + Calendar + Heating_Cooling,Energy + Calendar + Population + Heating_Cooling,21.556406965843344,21.658814965800264,False,False,-0.47506989508589387,False
+Hourly,Population,Energy + Calendar + Heating_Cooling + Wind,Energy + Calendar + Population + Heating_Cooling + Wind,21.556690880614685,21.67032190480463,False,False,-0.5271264723294381,False
+Hourly,Population,Energy + Calendar + Solar,Energy + Calendar + Population + Solar,21.6226866367591,21.67673351368109,False,False,-0.24995449376817772,False
+Hourly,Population,Energy + Calendar + Solar + Wind,Energy + Calendar + Population + Solar + Wind,21.625316063939543,21.684835847159896,False,False,-0.27523196906981795,False
+Hourly,Population,Energy + Calendar + Solar + Heating_Cooling,Energy + Calendar + Population + Solar + Heating_Cooling,21.333873095575886,21.463828126495365,False,False,-0.6091487951450723,False
+Hourly,Population,Energy + Calendar + Solar + Heating_Cooling + Wind,Energy + Calendar + Population + Solar + Heating_Cooling + Wind,21.33472072528989,21.471852016466933,False,False,-0.6427611260666193,False
+Hourly,Population,Energy + Calendar + Holidays,Energy + Calendar + Population + Holidays,22.000189138165805,22.03374447397168,False,False,-0.15252294239445296,False
+Hourly,Population,Energy + Calendar + Holidays + Wind,Energy + Calendar + Population + Holidays + Wind,21.99442666222119,22.03905604840616,False,False,-0.2029122507731777,False
+Hourly,Population,Energy + Calendar + Holidays + Heating_Cooling,Energy + Calendar + Population + Holidays + Heating_Cooling,21.535747207282338,21.63362722546465,False,False,-0.4545002188232144,False
+Hourly,Population,Energy + Calendar + Holidays + Heating_Cooling + Wind,Energy + Calendar + Population + Holidays + Heating_Cooling + Wind,21.53718337790869,21.648396881014655,False,False,-0.5163790508467324,False
+Hourly,Population,Energy + Calendar + Holidays + Solar,Energy + Calendar + Population + Holidays + Solar,21.620082592339926,21.67320112048951,False,False,-0.2456906809801105,False
+Hourly,Population,Energy + Calendar + Holidays + Solar + Wind,Energy + Calendar + Population + Holidays + Solar + Wind,21.62264389177296,21.681714105219413,False,False,-0.2731868209184575,False
+Hourly,Population,Energy + Calendar + Holidays + Solar + Heating_Cooling,Energy + Calendar + Population + Holidays + Solar + Heating_Cooling,21.31381648401743,21.44310436824751,False,False,-0.6065918993298541,False
+Hourly,Population,Energy + Calendar + Holidays + Solar + Heating_Cooling + Wind,Energy + Calendar + Population + Holidays + Solar + Heating_Cooling + Wind,21.315136964470984,21.452485770847826,False,False,-0.6443721502037781,False
+Hourly,Population,Energy + Temperature,Energy + Temperature + Population,22.539234384398846,22.55314139230864,False,False,-0.061701332319519686,False
+Hourly,Population,Energy + Temperature + Wind,Energy + Temperature + Population + Wind,22.549036243768473,22.569103173671227,False,False,-0.08899240608697595,False
+Hourly,Population,Energy + Temperature + Heating_Cooling,Energy + Temperature + Population + Heating_Cooling,21.928776546243963,22.040399915983713,False,False,-0.50902689214948,False
+Hourly,Population,Energy + Temperature + Heating_Cooling + Wind,Energy + Temperature + Population + Heating_Cooling + Wind,21.930267082331458,22.054359361181717,False,False,-0.5658493733085301,False
+Hourly,Population,Energy + Temperature + Solar,Energy + Temperature + Population + Solar,22.183037792884278,22.232593210798925,False,False,-0.2233932898520451,False
+Hourly,Population,Energy + Temperature + Solar + Wind,Energy + Temperature + Population + Solar + Wind,22.16282323541303,22.20773423094692,False,False,-0.20264113040494053,False
+Hourly,Population,Energy + Temperature + Solar + Heating_Cooling,Energy + Temperature + Population + Solar + Heating_Cooling,21.75514442072971,21.90546395724945,False,False,-0.6909608762537303,False
+Hourly,Population,Energy + Temperature + Solar + Heating_Cooling + Wind,Energy + Temperature + Population + Solar + Heating_Cooling + Wind,21.73823033530155,21.896812094029986,False,False,-0.7295062950497289,False
+Hourly,Population,Energy + Temperature + Holidays,Energy + Temperature + Population + Holidays,22.538307542148548,22.549007024040762,False,False,-0.04747242831878563,False
+Hourly,Population,Energy + Temperature + Holidays + Wind,Energy + Temperature + Population + Holidays + Wind,22.548436906173624,22.566504590196313,False,False,-0.08012832152344278,False
+Hourly,Population,Energy + Temperature + Holidays + Heating_Cooling,Energy + Temperature + Population + Holidays + Heating_Cooling,21.911790722237168,22.020697052260967,False,False,-0.4970215871643756,False
+Hourly,Population,Energy + Temperature + Holidays + Heating_Cooling + Wind,Energy + Temperature + Population + Holidays + Heating_Cooling + Wind,21.914614520410534,22.036512994702125,False,False,-0.5562428404937655,False
+Hourly,Population,Energy + Temperature + Holidays + Solar,Energy + Temperature + Population + Holidays + Solar,22.17785614824783,22.227348893956332,False,False,-0.22316289445502657,False
+Hourly,Population,Energy + Temperature + Holidays + Solar + Wind,Energy + Temperature + Population + Holidays + Solar + Wind,22.15713484890966,22.202280245157844,False,False,-0.2037510560640282,False
+Hourly,Population,Energy + Temperature + Holidays + Solar + Heating_Cooling,Energy + Temperature + Population + Holidays + Solar + Heating_Cooling,21.737019611267623,21.88954251760513,False,False,-0.7016735001630299,False
+Hourly,Population,Energy + Temperature + Holidays + Solar + Heating_Cooling + Wind,Energy + Temperature + Population + Holidays + Solar + Heating_Cooling + Wind,21.719886150422827,21.881045855804143,False,False,-0.7419914831283694,False
+Hourly,Population,Energy + Temperature + Calendar,Energy + Temperature + Calendar + Population,22.00305703727252,22.03657054961683,False,False,-0.1523129821803367,False
+Hourly,Population,Energy + Temperature + Calendar + Wind,Energy + Temperature + Calendar + Population + Wind,21.992117385495796,22.037977398899198,False,False,-0.2085293225728583,False
+Hourly,Population,Energy + Temperature + Calendar + Heating_Cooling,Energy + Temperature + Calendar + Population + Heating_Cooling,21.556406965843344,21.658814965800264,False,False,-0.47506989508589387,False
+Hourly,Population,Energy + Temperature + Calendar + Heating_Cooling + Wind,Energy + Temperature + Calendar + Population + Heating_Cooling + Wind,21.556690880614685,21.67032190480463,False,False,-0.5271264723294381,False
+Hourly,Population,Energy + Temperature + Calendar + Solar,Energy + Temperature + Calendar + Population + Solar,21.579830528110563,21.64190055571306,False,False,-0.28762981952821176,False
+Hourly,Population,Energy + Temperature + Calendar + Solar + Wind,Energy + Temperature + Calendar + Population + Solar + Wind,21.57623706258945,21.642036586508347,False,False,-0.30496292624160154,False
+Hourly,Population,Energy + Temperature + Calendar + Solar + Heating_Cooling,Energy + Temperature + Calendar + Population + Solar + Heating_Cooling,21.333873095575886,21.463828126495365,False,False,-0.6091487951450723,False
+Hourly,Population,Energy + Temperature + Calendar + Solar + Heating_Cooling + Wind,Energy + Temperature + Calendar + Population + Solar + Heating_Cooling + Wind,21.33472072528989,21.471852016466933,False,False,-0.6427611260666193,False
+Hourly,Population,Energy + Temperature + Calendar + Holidays,Energy + Temperature + Calendar + Population + Holidays,21.998627487061473,22.03197456358326,False,False,-0.15158707760926676,False
+Hourly,Population,Energy + Temperature + Calendar + Holidays + Wind,Energy + Temperature + Calendar + Population + Holidays + Wind,21.988851497416338,22.034669431268366,False,False,-0.2083689266690973,False
+Hourly,Population,Energy + Temperature + Calendar + Holidays + Heating_Cooling,Energy + Temperature + Calendar + Population + Holidays + Heating_Cooling,21.535747207282338,21.63362722546465,False,False,-0.4545002188232144,False
+Hourly,Population,Energy + Temperature + Calendar + Holidays + Heating_Cooling + Wind,Energy + Temperature + Calendar + Population + Holidays + Heating_Cooling + Wind,21.53718337790869,21.648396881014655,False,False,-0.5163790508467324,False
+Hourly,Population,Energy + Temperature + Calendar + Holidays + Solar,Energy + Temperature + Calendar + Population + Holidays + Solar,21.57445699466216,21.635575190659537,False,False,-0.28328961425308896,False
+Hourly,Population,Energy + Temperature + Calendar + Holidays + Solar + Wind,Energy + Temperature + Calendar + Population + Holidays + Solar + Wind,21.57110435841046,21.635631379100897,False,False,-0.2991363799381883,False
+Hourly,Population,Energy + Temperature + Calendar + Holidays + Solar + Heating_Cooling,Energy + Temperature + Calendar + Population + Holidays + Solar + Heating_Cooling,21.31381648401743,21.44310436824751,False,False,-0.6065918993298541,False
+Hourly,Population,Energy + Temperature + Calendar + Holidays + Solar + Heating_Cooling + Wind,Energy + Temperature + Calendar + Population + Holidays + Solar + Heating_Cooling + Wind,21.315136964470984,21.452485770847826,False,False,-0.6443721502037781,False
+Hourly,Holidays,Energy only,Energy + Holidays,22.536127394403884,22.53576031555745,False,False,0.0016288461633617085,True
+Hourly,Holidays,Energy + Wind,Energy + Holidays + Wind,22.551773573634954,22.552307684382004,False,False,-0.002368375796727132,False
+Hourly,Holidays,Energy + Heating_Cooling,Energy + Holidays + Heating_Cooling,21.928776546243963,21.911790722237168,False,False,0.07745905920002026,True
+Hourly,Holidays,Energy + Heating_Cooling + Wind,Energy + Holidays + Heating_Cooling + Wind,21.930267082331458,21.914614520410534,False,False,0.07137424210183986,True
+Hourly,Holidays,Energy + Solar,Energy + Holidays + Solar,22.262899005713724,22.26215224042304,False,False,0.003354303904867677,True
+Hourly,Holidays,Energy + Solar + Wind,Energy + Holidays + Solar + Wind,22.269596545028353,22.269097152014965,False,False,0.0022424879246409866,True
+Hourly,Holidays,Energy + Solar + Heating_Cooling,Energy + Holidays + Solar + Heating_Cooling,21.75514442072971,21.737019611267623,False,False,0.08331275174076276,True
+Hourly,Holidays,Energy + Solar + Heating_Cooling + Wind,Energy + Holidays + Solar + Heating_Cooling + Wind,21.73823033530155,21.719886150422827,False,False,0.08438674443951796,True
+Hourly,Holidays,Energy + Population,Energy + Population + Holidays,22.55588501475072,22.55463881750594,False,False,0.005524931715015386,True
+Hourly,Holidays,Energy + Population + Wind,Energy + Population + Holidays + Wind,22.578190941096175,22.57717562115846,False,False,0.004496905621726555,True
+Hourly,Holidays,Energy + Population + Heating_Cooling,Energy + Population + Holidays + Heating_Cooling,22.040399915983713,22.020697052260967,False,False,0.08939431134576149,True
+Hourly,Holidays,Energy + Population + Heating_Cooling + Wind,Energy + Population + Holidays + Heating_Cooling + Wind,22.054359361181717,22.036512994702125,False,False,0.08091990425713182,True
+Hourly,Holidays,Energy + Population + Solar,Energy + Population + Holidays + Solar,22.298222444034902,22.297047749602424,False,False,0.005268107964330878,True
+Hourly,Holidays,Energy + Population + Solar + Wind,Energy + Population + Holidays + Solar + Wind,22.312375947926288,22.311719465363968,False,False,0.0029422351248124547,True
+Hourly,Holidays,Energy + Population + Solar + Heating_Cooling,Energy + Population + Holidays + Solar + Heating_Cooling,21.90546395724945,21.88954251760513,False,False,0.07268250366845395,True
+Hourly,Holidays,Energy + Population + Solar + Heating_Cooling + Wind,Energy + Population + Holidays + Solar + Heating_Cooling + Wind,21.896812094029986,21.881045855804143,False,False,0.07200243651057416,True
+Hourly,Holidays,Energy + Calendar,Energy + Calendar + Holidays,22.005209445632918,22.000189138165805,False,False,0.022814177158897442,True
+Hourly,Holidays,Energy + Calendar + Wind,Energy + Calendar + Holidays + Wind,21.998646401479448,21.99442666222119,False,False,0.019181813195440354,True
+Hourly,Holidays,Energy + Calendar + Heating_Cooling,Energy + Calendar + Holidays + Heating_Cooling,21.556406965843344,21.535747207282338,False,False,0.09584045520082317,True
+Hourly,Holidays,Energy + Calendar + Heating_Cooling + Wind,Energy + Calendar + Holidays + Heating_Cooling + Wind,21.556690880614685,21.53718337790869,False,False,0.09049395760245156,True
+Hourly,Holidays,Energy + Calendar + Solar,Energy + Calendar + Holidays + Solar,21.6226866367591,21.620082592339926,False,False,0.012043112231692936,True
+Hourly,Holidays,Energy + Calendar + Solar + Wind,Energy + Calendar + Holidays + Solar + Wind,21.625316063939543,21.62264389177296,False,False,0.012356684908941243,True
+Hourly,Holidays,Energy + Calendar + Solar + Heating_Cooling,Energy + Calendar + Holidays + Solar + Heating_Cooling,21.333873095575886,21.31381648401743,False,False,0.09401298802426536,True
+Hourly,Holidays,Energy + Calendar + Solar + Heating_Cooling + Wind,Energy + Calendar + Holidays + Solar + Heating_Cooling + Wind,21.33472072528989,21.315136964470984,False,False,0.09179290917875953,True
+Hourly,Holidays,Energy + Calendar + Population,Energy + Calendar + Population + Holidays,22.0387124414093,22.03374447397168,False,False,0.022542003988781756,True
+Hourly,Holidays,Energy + Calendar + Population + Wind,Energy + Calendar + Population + Holidays + Wind,22.04299204109367,22.03905604840616,False,False,0.01785598198362386,True
+Hourly,Holidays,Energy + Calendar + Population + Heating_Cooling,Energy + Calendar + Population + Holidays + Heating_Cooling,21.658814965800264,21.63362722546465,False,False,0.11629325231036869,True
+Hourly,Holidays,Energy + Calendar + Population + Heating_Cooling + Wind,Energy + Calendar + Population + Holidays + Heating_Cooling + Wind,21.67032190480463,21.648396881014655,False,False,0.10117534887709553,True
+Hourly,Holidays,Energy + Calendar + Population + Solar,Energy + Calendar + Population + Holidays + Solar,21.67673351368109,21.67320112048951,False,False,0.016295781785346283,True
+Hourly,Holidays,Energy + Calendar + Population + Solar + Wind,Energy + Calendar + Population + Holidays + Solar + Wind,21.684835847159896,21.681714105219413,False,False,0.014395967589910979,True
+Hourly,Holidays,Energy + Calendar + Population + Solar + Heating_Cooling,Energy + Calendar + Population + Holidays + Solar + Heating_Cooling,21.463828126495365,21.44310436824751,False,False,0.09655201358173521,True
+Hourly,Holidays,Energy + Calendar + Population + Solar + Heating_Cooling + Wind,Energy + Calendar + Population + Holidays + Solar + Heating_Cooling + Wind,21.471852016466933,21.452485770847826,False,False,0.09019364330685085,True
+Hourly,Holidays,Energy + Temperature,Energy + Temperature + Holidays,22.539234384398846,22.538307542148548,False,False,0.004112128364658428,True
+Hourly,Holidays,Energy + Temperature + Wind,Energy + Temperature + Holidays + Wind,22.549036243768473,22.548436906173624,False,False,0.0026579299814413694,True
+Hourly,Holidays,Energy + Temperature + Heating_Cooling,Energy + Temperature + Holidays + Heating_Cooling,21.928776546243963,21.911790722237168,False,False,0.07745905920002026,True
+Hourly,Holidays,Energy + Temperature + Heating_Cooling + Wind,Energy + Temperature + Holidays + Heating_Cooling + Wind,21.930267082331458,21.914614520410534,False,False,0.07137424210183986,True
+Hourly,Holidays,Energy + Temperature + Solar,Energy + Temperature + Holidays + Solar,22.183037792884278,22.17785614824783,False,False,0.023358589048204165,True
+Hourly,Holidays,Energy + Temperature + Solar + Wind,Energy + Temperature + Holidays + Solar + Wind,22.16282323541303,22.15713484890966,False,False,0.02566634423307484,True
+Hourly,Holidays,Energy + Temperature + Solar + Heating_Cooling,Energy + Temperature + Holidays + Solar + Heating_Cooling,21.75514442072971,21.737019611267623,False,False,0.08331275174076276,True
+Hourly,Holidays,Energy + Temperature + Solar + Heating_Cooling + Wind,Energy + Temperature + Holidays + Solar + Heating_Cooling + Wind,21.73823033530155,21.719886150422827,False,False,0.08438674443951796,True
+Hourly,Holidays,Energy + Temperature + Population,Energy + Temperature + Population + Holidays,22.55314139230864,22.549007024040762,False,False,0.01833167360573157,True
+Hourly,Holidays,Energy + Temperature + Population + Wind,Energy + Temperature + Population + Holidays + Wind,22.569103173671227,22.566504590196313,False,False,0.011513897804964904,True
+Hourly,Holidays,Energy + Temperature + Population + Heating_Cooling,Energy + Temperature + Population + Holidays + Heating_Cooling,22.040399915983713,22.020697052260967,False,False,0.08939431134576149,True
+Hourly,Holidays,Energy + Temperature + Population + Heating_Cooling + Wind,Energy + Temperature + Population + Holidays + Heating_Cooling + Wind,22.054359361181717,22.036512994702125,False,False,0.08091990425713182,True
+Hourly,Holidays,Energy + Temperature + Population + Solar,Energy + Temperature + Population + Holidays + Solar,22.232593210798925,22.227348893956332,False,False,0.023588417207422822,True
+Hourly,Holidays,Energy + Temperature + Population + Solar + Wind,Energy + Temperature + Population + Holidays + Solar + Wind,22.20773423094692,22.202280245157844,False,False,0.024558947492600507,True
+Hourly,Holidays,Energy + Temperature + Population + Solar + Heating_Cooling,Energy + Temperature + Population + Holidays + Solar + Heating_Cooling,21.90546395724945,21.88954251760513,False,False,0.07268250366845395,True
+Hourly,Holidays,Energy + Temperature + Population + Solar + Heating_Cooling + Wind,Energy + Temperature + Population + Holidays + Solar + Heating_Cooling + Wind,21.896812094029986,21.881045855804143,False,False,0.07200243651057416,True
+Hourly,Holidays,Energy + Temperature + Calendar,Energy + Temperature + Calendar + Holidays,22.00305703727252,21.998627487061473,False,False,0.020131521740560834,True
+Hourly,Holidays,Energy + Temperature + Calendar + Wind,Energy + Temperature + Calendar + Holidays + Wind,21.992117385495796,21.988851497416338,False,False,0.014850266676057926,True
+Hourly,Holidays,Energy + Temperature + Calendar + Heating_Cooling,Energy + Temperature + Calendar + Holidays + Heating_Cooling,21.556406965843344,21.535747207282338,False,False,0.09584045520082317,True
+Hourly,Holidays,Energy + Temperature + Calendar + Heating_Cooling + Wind,Energy + Temperature + Calendar + Holidays + Heating_Cooling + Wind,21.556690880614685,21.53718337790869,False,False,0.09049395760245156,True
+Hourly,Holidays,Energy + Temperature + Calendar + Solar,Energy + Temperature + Calendar + Holidays + Solar,21.579830528110563,21.57445699466216,False,False,0.024900721261006564,True
+Hourly,Holidays,Energy + Temperature + Calendar + Solar + Wind,Energy + Temperature + Calendar + Holidays + Solar + Wind,21.57623706258945,21.57110435841046,False,False,0.02378869014138636,True
+Hourly,Holidays,Energy + Temperature + Calendar + Solar + Heating_Cooling,Energy + Temperature + Calendar + Holidays + Solar + Heating_Cooling,21.333873095575886,21.31381648401743,False,False,0.09401298802426536,True
+Hourly,Holidays,Energy + Temperature + Calendar + Solar + Heating_Cooling + Wind,Energy + Temperature + Calendar + Holidays + Solar + Heating_Cooling + Wind,21.33472072528989,21.315136964470984,False,False,0.09179290917875953,True
+Hourly,Holidays,Energy + Temperature + Calendar + Population,Energy + Temperature + Calendar + Population + Holidays,22.03657054961683,22.03197456358326,False,False,0.020856176432821935,True
+Hourly,Holidays,Energy + Temperature + Calendar + Population + Wind,Energy + Temperature + Calendar + Population + Holidays + Wind,22.037977398899198,22.034669431268366,False,False,0.015010305033696457,True
+Hourly,Holidays,Energy + Temperature + Calendar + Population + Heating_Cooling,Energy + Temperature + Calendar + Population + Holidays + Heating_Cooling,21.658814965800264,21.63362722546465,False,False,0.11629325231036869,True
+Hourly,Holidays,Energy + Temperature + Calendar + Population + Heating_Cooling + Wind,Energy + Temperature + Calendar + Population + Holidays + Heating_Cooling + Wind,21.67032190480463,21.648396881014655,False,False,0.10117534887709553,True
+Hourly,Holidays,Energy + Temperature + Calendar + Population + Solar,Energy + Temperature + Calendar + Population + Holidays + Solar,21.64190055571306,21.635575190659537,False,False,0.02922740097266545,True
+Hourly,Holidays,Energy + Temperature + Calendar + Population + Solar + Wind,Energy + Temperature + Calendar + Population + Holidays + Solar + Wind,21.642036586508347,21.635631379100897,False,False,0.02959613981728193,True
+Hourly,Holidays,Energy + Temperature + Calendar + Population + Solar + Heating_Cooling,Energy + Temperature + Calendar + Population + Holidays + Solar + Heating_Cooling,21.463828126495365,21.44310436824751,False,False,0.09655201358173521,True
+Hourly,Holidays,Energy + Temperature + Calendar + Population + Solar + Heating_Cooling + Wind,Energy + Temperature + Calendar + Population + Holidays + Solar + Heating_Cooling + Wind,21.471852016466933,21.452485770847826,False,False,0.09019364330685085,True
+Hourly,Solar,Energy only,Energy + Solar,22.536127394403884,22.262899005713724,False,False,1.2124016868932324,True
+Hourly,Solar,Energy + Wind,Energy + Solar + Wind,22.551773573634954,22.269596545028353,False,False,1.2512409619813265,True
+Hourly,Solar,Energy + Heating_Cooling,Energy + Solar + Heating_Cooling,21.928776546243963,21.75514442072971,False,False,0.7918003320800544,True
+Hourly,Solar,Energy + Heating_Cooling + Wind,Energy + Solar + Heating_Cooling + Wind,21.930267082331458,21.73823033530155,False,False,0.8756698963535394,True
+Hourly,Solar,Energy + Holidays,Energy + Holidays + Solar,22.53576031555745,22.26215224042304,False,False,1.214106252920732,True
+Hourly,Solar,Energy + Holidays + Wind,Energy + Holidays + Solar + Wind,22.552307684382004,22.269097152014965,False,False,1.2557940248534725,True
+Hourly,Solar,Energy + Holidays + Heating_Cooling,Energy + Holidays + Solar + Heating_Cooling,21.911790722237168,21.737019611267623,False,False,0.7976121768641122,True
+Hourly,Solar,Energy + Holidays + Heating_Cooling + Wind,Energy + Holidays + Solar + Heating_Cooling + Wind,21.914614520410534,21.719886150422827,False,False,0.8885776649474904,True
+Hourly,Solar,Energy + Population,Energy + Population + Solar,22.55588501475072,22.298222444034902,False,False,1.1423296871185389,True
+Hourly,Solar,Energy + Population + Wind,Energy + Population + Solar + Wind,22.578190941096175,22.312375947926288,False,False,1.1773086420580212,True
+Hourly,Solar,Energy + Population + Heating_Cooling,Energy + Population + Solar + Heating_Cooling,22.040399915983713,21.90546395724945,False,False,0.6122210089137645,True
+Hourly,Solar,Energy + Population + Heating_Cooling + Wind,Energy + Population + Solar + Heating_Cooling + Wind,22.054359361181717,21.896812094029986,False,False,0.7143588465735844,True
+Hourly,Solar,Energy + Population + Holidays,Energy + Population + Holidays + Solar,22.55463881750594,22.297047749602424,False,False,1.142075783113779,True
+Hourly,Solar,Energy + Population + Holidays + Wind,Energy + Population + Holidays + Solar + Wind,22.57717562115846,22.311719465363968,False,False,1.1757722057391318,True
+Hourly,Solar,Energy + Population + Holidays + Heating_Cooling,Energy + Population + Holidays + Solar + Heating_Cooling,22.020697052260967,21.88954251760513,False,False,0.5955966532057259,True
+Hourly,Solar,Energy + Population + Holidays + Heating_Cooling + Wind,Energy + Population + Holidays + Solar + Heating_Cooling + Wind,22.036512994702125,21.881045855804143,False,False,0.705497911286414,True
+Hourly,Solar,Energy + Calendar,Energy + Calendar + Solar,22.005209445632918,21.6226866367591,False,False,1.738328416363851,True
+Hourly,Solar,Energy + Calendar + Wind,Energy + Calendar + Solar + Wind,21.998646401479448,21.625316063939543,False,False,1.6970604951166337,True
+Hourly,Solar,Energy + Calendar + Heating_Cooling,Energy + Calendar + Solar + Heating_Cooling,21.556406965843344,21.333873095575886,False,False,1.0323328494403952,True
+Hourly,Solar,Energy + Calendar + Heating_Cooling + Wind,Energy + Calendar + Solar + Heating_Cooling + Wind,21.556690880614685,21.33472072528989,False,False,1.0297042183056264,True
+Hourly,Solar,Energy + Calendar + Holidays,Energy + Calendar + Holidays + Solar,22.000189138165805,21.620082592339926,False,False,1.7277421727546498,True
+Hourly,Solar,Energy + Calendar + Holidays + Wind,Energy + Calendar + Holidays + Solar + Wind,21.99442666222119,21.62264389177296,False,False,1.6903499061733904,True
+Hourly,Solar,Energy + Calendar + Holidays + Heating_Cooling,Energy + Calendar + Holidays + Solar + Heating_Cooling,21.535747207282338,21.31381648401743,False,False,1.030522512772911,True
+Hourly,Solar,Energy + Calendar + Holidays + Heating_Cooling + Wind,Energy + Calendar + Holidays + Solar + Heating_Cooling + Wind,21.53718337790869,21.315136964470984,False,False,1.0309909589452884,True
+Hourly,Solar,Energy + Calendar + Population,Energy + Calendar + Population + Solar,22.0387124414093,21.67673351368109,False,False,1.6424685820033424,True
+Hourly,Solar,Energy + Calendar + Population + Wind,Energy + Calendar + Population + Solar + Wind,22.04299204109367,21.684835847159896,False,False,1.6248075273360356,True
+Hourly,Solar,Energy + Calendar + Population + Heating_Cooling,Energy + Calendar + Population + Solar + Heating_Cooling,21.658814965800264,21.463828126495365,False,False,0.9002655021190582,True
+Hourly,Solar,Energy + Calendar + Population + Heating_Cooling + Wind,Energy + Calendar + Population + Solar + Heating_Cooling + Wind,21.67032190480463,21.471852016466933,False,False,0.9158603605869562,True
+Hourly,Solar,Energy + Calendar + Population + Holidays,Energy + Calendar + Population + Holidays + Solar,22.03374447397168,21.67320112048951,False,False,1.6363235668275944,True
+Hourly,Solar,Energy + Calendar + Population + Holidays + Wind,Energy + Calendar + Population + Holidays + Solar + Wind,22.03905604840616,21.681714105219413,False,False,1.6214031236269257,True
+Hourly,Solar,Energy + Calendar + Population + Holidays + Heating_Cooling,Energy + Calendar + Population + Holidays + Solar + Heating_Cooling,21.63362722546465,21.44310436824751,False,False,0.8806792094155976,True
+Hourly,Solar,Energy + Calendar + Population + Holidays + Heating_Cooling + Wind,Energy + Calendar + Population + Holidays + Solar + Heating_Cooling + Wind,21.648396881014655,21.452485770847826,False,False,0.9049682119355476,True
+Hourly,Solar,Energy + Temperature,Energy + Temperature + Solar,22.539234384398846,22.183037792884278,False,False,1.5803402433275153,True
+Hourly,Solar,Energy + Temperature + Wind,Energy + Temperature + Solar + Wind,22.549036243768473,22.16282323541303,False,False,1.7127694690817472,True
+Hourly,Solar,Energy + Temperature + Heating_Cooling,Energy + Temperature + Solar + Heating_Cooling,21.928776546243963,21.75514442072971,False,False,0.7918003320800544,True
+Hourly,Solar,Energy + Temperature + Heating_Cooling + Wind,Energy + Temperature + Solar + Heating_Cooling + Wind,21.930267082331458,21.73823033530155,False,False,0.8756698963535394,True
+Hourly,Solar,Energy + Temperature + Holidays,Energy + Temperature + Holidays + Solar,22.538307542148548,22.17785614824783,False,False,1.599283323411232,True
+Hourly,Solar,Energy + Temperature + Holidays + Wind,Energy + Temperature + Holidays + Solar + Wind,22.548436906173624,22.15713484890966,False,False,1.7353844033278765,True
+Hourly,Solar,Energy + Temperature + Holidays + Heating_Cooling,Energy + Temperature + Holidays + Solar + Heating_Cooling,21.911790722237168,21.737019611267623,False,False,0.7976121768641122,True
+Hourly,Solar,Energy + Temperature + Holidays + Heating_Cooling + Wind,Energy + Temperature + Holidays + Solar + Heating_Cooling + Wind,21.914614520410534,21.719886150422827,False,False,0.8885776649474904,True
+Hourly,Solar,Energy + Temperature + Population,Energy + Temperature + Population + Solar,22.55314139230864,22.232593210798925,False,False,1.42130169777161,True
+Hourly,Solar,Energy + Temperature + Population + Wind,Energy + Temperature + Population + Solar + Wind,22.569103173671227,22.20773423094692,False,False,1.6011666034912526,True
+Hourly,Solar,Energy + Temperature + Population + Heating_Cooling,Energy + Temperature + Population + Solar + Heating_Cooling,22.040399915983713,21.90546395724945,False,False,0.6122210089137645,True
+Hourly,Solar,Energy + Temperature + Population + Heating_Cooling + Wind,Energy + Temperature + Population + Solar + Heating_Cooling + Wind,22.054359361181717,21.896812094029986,False,False,0.7143588465735844,True
+Hourly,Solar,Energy + Temperature + Population + Holidays,Energy + Temperature + Population + Holidays + Solar,22.549007024040762,22.227348893956332,False,False,1.4264846773141358,True
+Hourly,Solar,Energy + Temperature + Population + Holidays + Wind,Energy + Temperature + Population + Holidays + Solar + Wind,22.566504590196313,22.202280245157844,False,False,1.614004258314338,True
+Hourly,Solar,Energy + Temperature + Population + Holidays + Heating_Cooling,Energy + Temperature + Population + Holidays + Solar + Heating_Cooling,22.020697052260967,21.88954251760513,False,False,0.5955966532057259,True
+Hourly,Solar,Energy + Temperature + Population + Holidays + Heating_Cooling + Wind,Energy + Temperature + Population + Holidays + Solar + Heating_Cooling + Wind,22.036512994702125,21.881045855804143,False,False,0.705497911286414,True
+Hourly,Solar,Energy + Temperature + Calendar,Energy + Temperature + Calendar + Solar,22.00305703727252,21.579830528110563,False,False,1.92348957894816,True
+Hourly,Solar,Energy + Temperature + Calendar + Wind,Energy + Temperature + Calendar + Solar + Wind,21.992117385495796,21.57623706258945,False,False,1.8910426659536987,True
+Hourly,Solar,Energy + Temperature + Calendar + Heating_Cooling,Energy + Temperature + Calendar + Solar + Heating_Cooling,21.556406965843344,21.333873095575886,False,False,1.0323328494403952,True
+Hourly,Solar,Energy + Temperature + Calendar + Heating_Cooling + Wind,Energy + Temperature + Calendar + Solar + Heating_Cooling + Wind,21.556690880614685,21.33472072528989,False,False,1.0297042183056264,True
+Hourly,Solar,Energy + Temperature + Calendar + Holidays,Energy + Temperature + Calendar + Holidays + Solar,21.998627487061473,21.57445699466216,False,False,1.928167985247212,True
+Hourly,Solar,Energy + Temperature + Calendar + Holidays + Wind,Energy + Temperature + Calendar + Holidays + Solar + Wind,21.988851497416338,21.57110435841046,False,False,1.899813362489459,True
+Hourly,Solar,Energy + Temperature + Calendar + Holidays + Heating_Cooling,Energy + Temperature + Calendar + Holidays + Solar + Heating_Cooling,21.535747207282338,21.31381648401743,False,False,1.030522512772911,True
+Hourly,Solar,Energy + Temperature + Calendar + Holidays + Heating_Cooling + Wind,Energy + Temperature + Calendar + Holidays + Solar + Heating_Cooling + Wind,21.53718337790869,21.315136964470984,False,False,1.0309909589452884,True
+Hourly,Solar,Energy + Temperature + Calendar + Population,Energy + Temperature + Calendar + Population + Solar,22.03657054961683,21.64190055571306,False,False,1.7909773801469806,True
+Hourly,Solar,Energy + Temperature + Calendar + Population + Wind,Energy + Temperature + Calendar + Population + Solar + Wind,22.037977398899198,21.642036586508347,False,False,1.7966295419226102,True
+Hourly,Solar,Energy + Temperature + Calendar + Population + Heating_Cooling,Energy + Temperature + Calendar + Population + Solar + Heating_Cooling,21.658814965800264,21.463828126495365,False,False,0.9002655021190582,True
+Hourly,Solar,Energy + Temperature + Calendar + Population + Heating_Cooling + Wind,Energy + Temperature + Calendar + Population + Solar + Heating_Cooling + Wind,21.67032190480463,21.471852016466933,False,False,0.9158603605869562,True
+Hourly,Solar,Energy + Temperature + Calendar + Population + Holidays,Energy + Temperature + Calendar + Population + Holidays + Solar,22.03197456358326,21.635575190659537,False,False,1.7992003929549334,True
+Hourly,Solar,Energy + Temperature + Calendar + Population + Holidays + Wind,Energy + Temperature + Calendar + Population + Holidays + Solar + Wind,22.034669431268366,21.635631379100897,False,False,1.8109554736555897,True
+Hourly,Solar,Energy + Temperature + Calendar + Population + Holidays + Heating_Cooling,Energy + Temperature + Calendar + Population + Holidays + Solar + Heating_Cooling,21.63362722546465,21.44310436824751,False,False,0.8806792094155976,True
+Hourly,Solar,Energy + Temperature + Calendar + Population + Holidays + Heating_Cooling + Wind,Energy + Temperature + Calendar + Population + Holidays + Solar + Heating_Cooling + Wind,21.648396881014655,21.452485770847826,False,False,0.9049682119355476,True
+Hourly,Heating_Cooling,Energy only,Energy + Heating_Cooling,22.536127394403884,21.928776546243963,False,False,2.695009828133724,True
+Hourly,Heating_Cooling,Energy + Wind,Energy + Heating_Cooling + Wind,22.551773573634954,21.930267082331458,False,False,2.75590959298249,True
+Hourly,Heating_Cooling,Energy + Solar,Energy + Solar + Heating_Cooling,22.262899005713724,21.75514442072971,False,False,2.2807208749125594,True
+Hourly,Heating_Cooling,Energy + Solar + Wind,Energy + Solar + Heating_Cooling + Wind,22.269596545028353,21.73823033530155,False,False,2.3860612321933963,True
+Hourly,Heating_Cooling,Energy + Holidays,Energy + Holidays + Heating_Cooling,22.53576031555745,21.911790722237168,False,False,2.768797611365826,True
+Hourly,Heating_Cooling,Energy + Holidays + Wind,Energy + Holidays + Heating_Cooling + Wind,22.552307684382004,21.914614520410534,False,False,2.8276182326702073,True
+Hourly,Heating_Cooling,Energy + Holidays + Solar,Energy + Holidays + Solar + Heating_Cooling,22.26215224042304,21.737019611267623,False,False,2.358858314704599,True
+Hourly,Heating_Cooling,Energy + Holidays + Solar + Wind,Energy + Holidays + Solar + Heating_Cooling + Wind,22.269097152014965,21.719886150422827,False,False,2.4662472746114164,True
+Hourly,Heating_Cooling,Energy + Population,Energy + Population + Heating_Cooling,22.55588501475072,22.040399915983713,False,False,2.2853685343310643,True
+Hourly,Heating_Cooling,Energy + Population + Wind,Energy + Population + Heating_Cooling + Wind,22.578190941096175,22.054359361181717,False,False,2.320077730235659,True
+Hourly,Heating_Cooling,Energy + Population + Solar,Energy + Population + Solar + Heating_Cooling,22.298222444034902,21.90546395724945,False,False,1.761389221814504,True
+Hourly,Heating_Cooling,Energy + Population + Solar + Wind,Energy + Population + Solar + Heating_Cooling + Wind,22.312375947926288,21.896812094029986,False,False,1.8624814088206698,True
+Hourly,Heating_Cooling,Energy + Population + Holidays,Energy + Population + Holidays + Heating_Cooling,22.55463881750594,22.020697052260967,False,False,2.3673257176282037,True
+Hourly,Heating_Cooling,Energy + Population + Holidays + Wind,Energy + Population + Holidays + Heating_Cooling + Wind,22.57717562115846,22.036512994702125,False,False,2.3947310129866146,True
+Hourly,Heating_Cooling,Energy + Population + Holidays + Solar,Energy + Population + Holidays + Solar + Heating_Cooling,22.297047749602424,21.88954251760513,False,False,1.8276196767106125,True
+Hourly,Heating_Cooling,Energy + Population + Holidays + Solar + Wind,Energy + Population + Holidays + Solar + Heating_Cooling + Wind,22.311719465363968,21.881045855804143,False,False,1.9302573709228907,True
+Hourly,Heating_Cooling,Energy + Calendar,Energy + Calendar + Heating_Cooling,22.005209445632918,21.556406965843344,False,False,2.0395283257739765,True
+Hourly,Heating_Cooling,Energy + Calendar + Wind,Energy + Calendar + Heating_Cooling + Wind,21.998646401479448,21.556690880614685,False,False,2.0090123401185296,True
+Hourly,Heating_Cooling,Energy + Calendar + Solar,Energy + Calendar + Solar + Heating_Cooling,21.6226866367591,21.333873095575886,False,False,1.3356968356199688,True
+Hourly,Heating_Cooling,Energy + Calendar + Solar + Wind,Energy + Calendar + Solar + Heating_Cooling + Wind,21.625316063939543,21.33472072528989,False,False,1.3437738333647895,True
+Hourly,Heating_Cooling,Energy + Calendar + Holidays,Energy + Calendar + Holidays + Heating_Cooling,22.000189138165805,21.535747207282338,False,False,2.1110815364662288,True
+Hourly,Heating_Cooling,Energy + Calendar + Holidays + Wind,Energy + Calendar + Holidays + Heating_Cooling + Wind,21.99442666222119,21.53718337790869,False,False,2.078905221466338,True
+Hourly,Heating_Cooling,Energy + Calendar + Holidays + Solar,Energy + Calendar + Holidays + Solar + Heating_Cooling,21.620082592339926,21.31381648401743,False,False,1.4165815834163735,True
+Hourly,Heating_Cooling,Energy + Calendar + Holidays + Solar + Wind,Energy + Calendar + Holidays + Solar + Heating_Cooling + Wind,21.62264389177296,21.315136964470984,False,False,1.4221522994187439,True
+Hourly,Heating_Cooling,Energy + Calendar + Population,Energy + Calendar + Population + Heating_Cooling,22.0387124414093,21.658814965800264,False,False,1.7237734582680613,True
+Hourly,Heating_Cooling,Energy + Calendar + Population + Wind,Energy + Calendar + Population + Heating_Cooling + Wind,22.04299204109367,21.67032190480463,False,False,1.6906513217184285,True
+Hourly,Heating_Cooling,Energy + Calendar + Population + Solar,Energy + Calendar + Population + Solar + Heating_Cooling,21.67673351368109,21.463828126495365,False,False,0.9821839026223718,True
+Hourly,Heating_Cooling,Energy + Calendar + Population + Solar + Wind,Energy + Calendar + Population + Solar + Heating_Cooling + Wind,21.684835847159896,21.471852016466933,False,False,0.9821786625184792,True
+Hourly,Heating_Cooling,Energy + Calendar + Population + Holidays,Energy + Calendar + Population + Holidays + Heating_Cooling,22.03374447397168,21.63362722546465,False,False,1.815929421255138,True
+Hourly,Heating_Cooling,Energy + Calendar + Population + Holidays + Wind,Energy + Calendar + Population + Holidays + Heating_Cooling + Wind,22.03905604840616,21.648396881014655,False,False,1.772576677210985,True
+Hourly,Heating_Cooling,Energy + Calendar + Population + Holidays + Solar,Energy + Calendar + Population + Holidays + Solar + Heating_Cooling,21.67320112048951,21.44310436824751,False,False,1.0616648226664966,True
+Hourly,Heating_Cooling,Energy + Calendar + Population + Holidays + Solar + Wind,Energy + Calendar + Population + Holidays + Solar + Heating_Cooling + Wind,21.681714105219413,21.452485770847826,False,False,1.0572426758288702,True
+Hourly,Heating_Cooling,Energy + Temperature,Energy + Temperature + Heating_Cooling,22.539234384398846,21.928776546243963,False,True,2.708423133384814,True
+Hourly,Heating_Cooling,Energy + Temperature + Wind,Energy + Temperature + Heating_Cooling + Wind,22.549036243768473,21.930267082331458,False,True,2.7441046914278426,True
+Hourly,Heating_Cooling,Energy + Temperature + Solar,Energy + Temperature + Solar + Heating_Cooling,22.183037792884278,21.75514442072971,False,True,1.9289214405604285,True
+Hourly,Heating_Cooling,Energy + Temperature + Solar + Wind,Energy + Temperature + Solar + Heating_Cooling + Wind,22.16282323541303,21.73823033530155,False,True,1.9157888667949061,True
+Hourly,Heating_Cooling,Energy + Temperature + Holidays,Energy + Temperature + Holidays + Heating_Cooling,22.538307542148548,21.911790722237168,False,True,2.779786453529133,True
+Hourly,Heating_Cooling,Energy + Temperature + Holidays + Wind,Energy + Temperature + Holidays + Heating_Cooling + Wind,22.548436906173624,21.914614520410534,False,True,2.810937132363054,True
+Hourly,Heating_Cooling,Energy + Temperature + Holidays + Solar,Energy + Temperature + Holidays + Solar + Heating_Cooling,22.17785614824783,21.737019611267623,False,True,1.9877328720749026,True
+Hourly,Heating_Cooling,Energy + Temperature + Holidays + Solar + Wind,Energy + Temperature + Holidays + Solar + Heating_Cooling + Wind,22.15713484890966,21.719886150422827,False,True,1.9733990945510262,True
+Hourly,Heating_Cooling,Energy + Temperature + Population,Energy + Temperature + Population + Heating_Cooling,22.55314139230864,22.040399915983713,False,True,2.2734814073386156,True
+Hourly,Heating_Cooling,Energy + Temperature + Population + Wind,Energy + Temperature + Population + Heating_Cooling + Wind,22.569103173671227,22.054359361181717,False,True,2.2807455330790543,True
+Hourly,Heating_Cooling,Energy + Temperature + Population + Solar,Energy + Temperature + Population + Solar + Heating_Cooling,22.232593210798925,21.90546395724945,False,True,1.4713949490632565,True
+Hourly,Heating_Cooling,Energy + Temperature + Population + Solar + Wind,Energy + Temperature + Population + Solar + Heating_Cooling + Wind,22.20773423094692,21.896812094029986,False,True,1.4000624002589892,True
+Hourly,Heating_Cooling,Energy + Temperature + Population + Holidays,Energy + Temperature + Population + Holidays + Heating_Cooling,22.549007024040762,22.020697052260967,False,True,2.3429411823613058,True
+Hourly,Heating_Cooling,Energy + Temperature + Population + Holidays + Wind,Energy + Temperature + Population + Holidays + Heating_Cooling + Wind,22.566504590196313,22.036512994702125,False,True,2.348576375113207,True
+Hourly,Heating_Cooling,Energy + Temperature + Population + Holidays + Solar,Energy + Temperature + Population + Holidays + Solar + Heating_Cooling,22.227348893956332,21.88954251760513,False,True,1.5197780804306962,True
+Hourly,Heating_Cooling,Energy + Temperature + Population + Holidays + Solar + Wind,Energy + Temperature + Population + Holidays + Solar + Heating_Cooling + Wind,22.202280245157844,21.881045855804143,False,True,1.446853142139581,True
+Hourly,Heating_Cooling,Energy + Temperature + Calendar,Energy + Temperature + Calendar + Heating_Cooling,22.00305703727252,21.556406965843344,False,True,2.02994552380864,True
+Hourly,Heating_Cooling,Energy + Temperature + Calendar + Wind,Energy + Temperature + Calendar + Heating_Cooling + Wind,21.992117385495796,21.556690880614685,False,True,1.979920792748599,True
+Hourly,Heating_Cooling,Energy + Temperature + Calendar + Solar,Energy + Temperature + Calendar + Solar + Heating_Cooling,21.579830528110563,21.333873095575886,False,True,1.1397560894386327,True
+Hourly,Heating_Cooling,Energy + Temperature + Calendar + Solar + Wind,Energy + Temperature + Calendar + Solar + Heating_Cooling + Wind,21.57623706258945,21.33472072528989,False,True,1.1193626423317236,True
+Hourly,Heating_Cooling,Energy + Temperature + Calendar + Holidays,Energy + Temperature + Calendar + Holidays + Heating_Cooling,21.998627487061473,21.535747207282338,False,True,2.1041325421387262,True
+Hourly,Heating_Cooling,Energy + Temperature + Calendar + Holidays + Wind,Energy + Temperature + Calendar + Holidays + Heating_Cooling + Wind,21.988851497416338,21.53718337790869,False,True,2.054077811024911,True
+Hourly,Heating_Cooling,Energy + Temperature + Calendar + Holidays + Solar,Energy + Temperature + Calendar + Holidays + Solar + Heating_Cooling,21.57445699466216,21.31381648401743,False,True,1.208097662477516,True
+Hourly,Heating_Cooling,Energy + Temperature + Calendar + Holidays + Solar + Wind,Energy + Temperature + Calendar + Holidays + Solar + Heating_Cooling + Wind,21.57110435841046,21.315136964470984,False,True,1.1866216475823341,True
+Hourly,Heating_Cooling,Energy + Temperature + Calendar + Population,Energy + Temperature + Calendar + Population + Heating_Cooling,22.03657054961683,21.658814965800264,False,True,1.7142212894062763,True
+Hourly,Heating_Cooling,Energy + Temperature + Calendar + Population + Wind,Energy + Temperature + Calendar + Population + Heating_Cooling + Wind,22.037977398899198,21.67032190480463,False,True,1.6682814735663154,True
+Hourly,Heating_Cooling,Energy + Temperature + Calendar + Population + Solar,Energy + Temperature + Calendar + Population + Solar + Heating_Cooling,21.64190055571306,21.463828126495365,False,True,0.8228132679904051,True
+Hourly,Heating_Cooling,Energy + Temperature + Calendar + Population + Solar + Wind,Energy + Temperature + Calendar + Population + Solar + Heating_Cooling + Wind,21.642036586508347,21.471852016466933,False,True,0.7863611604256647,True
+Hourly,Heating_Cooling,Energy + Temperature + Calendar + Population + Holidays,Energy + Temperature + Calendar + Population + Holidays + Heating_Cooling,22.03197456358326,21.63362722546465,False,True,1.8080419300094779,True
+Hourly,Heating_Cooling,Energy + Temperature + Calendar + Population + Holidays + Wind,Energy + Temperature + Calendar + Population + Holidays + Heating_Cooling + Wind,22.034669431268366,21.648396881014655,False,True,1.7530217617223236,True
+Hourly,Heating_Cooling,Energy + Temperature + Calendar + Population + Holidays + Solar,Energy + Temperature + Calendar + Population + Holidays + Solar + Heating_Cooling,21.635575190659537,21.44310436824751,False,True,0.8896034457873794,True
+Hourly,Heating_Cooling,Energy + Temperature + Calendar + Population + Holidays + Solar + Wind,Energy + Temperature + Calendar + Population + Holidays + Solar + Heating_Cooling + Wind,21.635631379100897,21.452485770847826,False,True,0.8464999474430942,True
+Hourly,Wind,Energy only,Energy + Wind,22.536127394403884,22.551773573634954,False,False,-0.06942709790926452,False
+Hourly,Wind,Energy + Heating_Cooling,Energy + Heating_Cooling + Wind,21.928776546243963,21.930267082331458,False,False,-0.006797169392243799,False
+Hourly,Wind,Energy + Solar,Energy + Solar + Wind,22.262899005713724,22.269596545028353,False,False,-0.030083859756586256,False
+Hourly,Wind,Energy + Solar + Heating_Cooling,Energy + Solar + Heating_Cooling + Wind,21.75514442072971,21.73823033530155,False,False,0.0777475207750945,True
+Hourly,Wind,Energy + Holidays,Energy + Holidays + Wind,22.53576031555745,22.552307684382004,False,False,-0.07342716017941807,False
+Hourly,Wind,Energy + Holidays + Heating_Cooling,Energy + Holidays + Heating_Cooling + Wind,21.911790722237168,21.914614520410534,False,False,-0.012887117302106323,False
+Hourly,Wind,Energy + Holidays + Solar,Energy + Holidays + Solar + Wind,22.26215224042304,22.269097152014965,False,False,-0.031196047520130773,False
+Hourly,Wind,Energy + Holidays + Solar + Heating_Cooling,Energy + Holidays + Solar + Heating_Cooling + Wind,21.737019611267623,21.719886150422827,False,False,0.07882157329386165,True
+Hourly,Wind,Energy + Population,Energy + Population + Wind,22.55588501475072,22.578190941096175,False,False,-0.09889182504196033,False
+Hourly,Wind,Energy + Population + Heating_Cooling,Energy + Population + Heating_Cooling + Wind,22.040399915983713,22.054359361181717,False,False,-0.06333571646257252,False
+Hourly,Wind,Energy + Population + Solar,Energy + Population + Solar + Wind,22.298222444034902,22.312375947926288,False,False,-0.06347368686857852,False
+Hourly,Wind,Energy + Population + Solar + Heating_Cooling,Energy + Population + Solar + Heating_Cooling + Wind,21.90546395724945,21.896812094029986,False,False,0.039496370569221714,True
+Hourly,Wind,Energy + Population + Holidays,Energy + Population + Holidays + Wind,22.55463881750594,22.57717562115846,False,False,-0.09992092462606401,False
+Hourly,Wind,Energy + Population + Holidays + Heating_Cooling,Energy + Population + Holidays + Heating_Cooling + Wind,22.020697052260967,22.036512994702125,False,False,-0.07182307809613148,False
+Hourly,Wind,Energy + Population + Holidays + Solar,Energy + Population + Holidays + Solar + Wind,22.297047749602424,22.311719465363968,False,False,-0.06580115863906577,False
+Hourly,Wind,Energy + Population + Holidays + Solar + Heating_Cooling,Energy + Population + Holidays + Solar + Heating_Cooling + Wind,21.88954251760513,21.881045855804143,False,False,0.03881607755919474,True
+Hourly,Wind,Energy + Calendar,Energy + Calendar + Wind,22.005209445632918,21.998646401479448,False,False,0.029824956538973404,True
+Hourly,Wind,Energy + Calendar + Heating_Cooling,Energy + Calendar + Heating_Cooling + Wind,21.556406965843344,21.556690880614685,False,False,-0.0013170783600012829,False
+Hourly,Wind,Energy + Calendar + Solar,Energy + Calendar + Solar + Wind,21.6226866367591,21.625316063939543,False,False,-0.012160501720329587,False
+Hourly,Wind,Energy + Calendar + Solar + Heating_Cooling,Energy + Calendar + Solar + Heating_Cooling + Wind,21.333873095575886,21.33472072528989,False,False,-0.00397316375797429,False
+Hourly,Wind,Energy + Calendar + Holidays,Energy + Calendar + Holidays + Wind,22.000189138165805,21.99442666222119,False,False,0.026192847290651234,True
+Hourly,Wind,Energy + Calendar + Holidays + Heating_Cooling,Energy + Calendar + Holidays + Heating_Cooling + Wind,21.535747207282338,21.53718337790869,False,False,-0.006668775466803903,False
+Hourly,Wind,Energy + Calendar + Holidays + Solar,Energy + Calendar + Holidays + Solar + Wind,21.620082592339926,21.62264389177296,False,False,-0.011846853138019687,False
+Hourly,Wind,Energy + Calendar + Holidays + Solar + Heating_Cooling,Energy + Calendar + Holidays + Solar + Heating_Cooling + Wind,21.31381648401743,21.315136964470984,False,False,-0.006195420020362039,False
+Hourly,Wind,Energy + Calendar + Population,Energy + Calendar + Population + Wind,22.0387124414093,22.04299204109367,False,False,-0.019418555851425313,False
+Hourly,Wind,Energy + Calendar + Population + Heating_Cooling,Energy + Calendar + Population + Heating_Cooling + Wind,21.658814965800264,21.67032190480463,False,False,-0.0531282021778948,False
+Hourly,Wind,Energy + Calendar + Population + Solar,Energy + Calendar + Population + Solar + Wind,21.67673351368109,21.684835847159896,False,False,-0.03737801857319822,False
+Hourly,Wind,Energy + Calendar + Population + Solar + Heating_Cooling,Energy + Calendar + Population + Solar + Heating_Cooling + Wind,21.463828126495365,21.471852016466933,False,False,-0.03738331263314239,False
+Hourly,Wind,Energy + Calendar + Population + Holidays,Energy + Calendar + Population + Holidays + Wind,22.03374447397168,22.03905604840616,False,False,-0.024106544580989903,False
+Hourly,Wind,Energy + Calendar + Population + Holidays + Heating_Cooling,Energy + Calendar + Population + Holidays + Heating_Cooling + Wind,21.63362722546465,21.648396881014655,False,False,-0.06827174840389037,False
+Hourly,Wind,Energy + Calendar + Population + Holidays + Solar,Energy + Calendar + Population + Holidays + Solar + Wind,21.67320112048951,21.681714105219413,False,False,-0.039278852637307536,False
+Hourly,Wind,Energy + Calendar + Population + Holidays + Solar + Heating_Cooling,Energy + Calendar + Population + Holidays + Solar + Heating_Cooling + Wind,21.44310436824751,21.452485770847826,False,False,-0.04375020724241285,False
+Hourly,Wind,Energy + Temperature,Energy + Temperature + Wind,22.539234384398846,22.549036243768473,False,False,-0.043487987224677144,False
+Hourly,Wind,Energy + Temperature + Heating_Cooling,Energy + Temperature + Heating_Cooling + Wind,21.928776546243963,21.930267082331458,False,False,-0.006797169392243799,False
+Hourly,Wind,Energy + Temperature + Solar,Energy + Temperature + Solar + Wind,22.183037792884278,22.16282323541303,False,False,0.09112619137191923,True
+Hourly,Wind,Energy + Temperature + Solar + Heating_Cooling,Energy + Temperature + Solar + Heating_Cooling + Wind,21.75514442072971,21.73823033530155,False,False,0.0777475207750945,True
+Hourly,Wind,Energy + Temperature + Holidays,Energy + Temperature + Holidays + Wind,22.538307542148548,22.548436906173624,False,False,-0.044942877836470836,False
+Hourly,Wind,Energy + Temperature + Holidays + Heating_Cooling,Energy + Temperature + Holidays + Heating_Cooling + Wind,21.911790722237168,21.914614520410534,False,False,-0.012887117302106323,False
+Hourly,Wind,Energy + Temperature + Holidays + Solar,Energy + Temperature + Holidays + Solar + Wind,22.17785614824783,22.15713484890966,False,False,0.09343238228104088,True
+Hourly,Wind,Energy + Temperature + Holidays + Solar + Heating_Cooling,Energy + Temperature + Holidays + Solar + Heating_Cooling + Wind,21.737019611267623,21.719886150422827,False,False,0.07882157329386165,True
+Hourly,Wind,Energy + Temperature + Population,Energy + Temperature + Population + Wind,22.55314139230864,22.569103173671227,False,False,-0.07077409343973406,False
+Hourly,Wind,Energy + Temperature + Population + Heating_Cooling,Energy + Temperature + Population + Heating_Cooling + Wind,22.040399915983713,22.054359361181717,False,False,-0.06333571646257252,False
+Hourly,Wind,Energy + Temperature + Population + Solar,Energy + Temperature + Population + Solar + Wind,22.232593210798925,22.20773423094692,False,False,0.11181322671766052,True
+Hourly,Wind,Energy + Temperature + Population + Solar + Heating_Cooling,Energy + Temperature + Population + Solar + Heating_Cooling + Wind,21.90546395724945,21.896812094029986,False,False,0.039496370569221714,True
+Hourly,Wind,Energy + Temperature + Population + Holidays,Energy + Temperature + Population + Holidays + Wind,22.549007024040762,22.566504590196313,False,False,-0.07759794538578256,False
+Hourly,Wind,Energy + Temperature + Population + Holidays + Heating_Cooling,Energy + Temperature + Population + Holidays + Heating_Cooling + Wind,22.020697052260967,22.036512994702125,False,False,-0.07182307809613148,False
+Hourly,Wind,Energy + Temperature + Population + Holidays + Solar,Energy + Temperature + Population + Holidays + Solar + Wind,22.227348893956332,22.202280245157844,False,False,0.11278290055231975,True
+Hourly,Wind,Energy + Temperature + Population + Holidays + Solar + Heating_Cooling,Energy + Temperature + Population + Holidays + Solar + Heating_Cooling + Wind,21.88954251760513,21.881045855804143,False,False,0.03881607755919474,True
+Hourly,Wind,Energy + Temperature + Calendar,Energy + Temperature + Calendar + Wind,22.00305703727252,21.992117385495796,False,False,0.04971878115932842,True
+Hourly,Wind,Energy + Temperature + Calendar + Heating_Cooling,Energy + Temperature + Calendar + Heating_Cooling + Wind,21.556406965843344,21.556690880614685,False,False,-0.0013170783600012829,False
+Hourly,Wind,Energy + Temperature + Calendar + Solar,Energy + Temperature + Calendar + Solar + Wind,21.579830528110563,21.57623706258945,False,False,0.016651963584387995,True
+Hourly,Wind,Energy + Temperature + Calendar + Solar + Heating_Cooling,Energy + Temperature + Calendar + Solar + Heating_Cooling + Wind,21.333873095575886,21.33472072528989,False,False,-0.00397316375797429,False
+Hourly,Wind,Energy + Temperature + Calendar + Holidays,Energy + Temperature + Calendar + Holidays + Wind,21.998627487061473,21.988851497416338,False,False,0.04443908898809621,True
+Hourly,Wind,Energy + Temperature + Calendar + Holidays + Heating_Cooling,Energy + Temperature + Calendar + Holidays + Heating_Cooling + Wind,21.535747207282338,21.53718337790869,False,False,-0.006668775466803903,False
+Hourly,Wind,Energy + Temperature + Calendar + Holidays + Solar,Energy + Temperature + Calendar + Holidays + Solar + Wind,21.57445699466216,21.57110435841046,False,False,0.015539840713168634,True
+Hourly,Wind,Energy + Temperature + Calendar + Holidays + Solar + Heating_Cooling,Energy + Temperature + Calendar + Holidays + Solar + Heating_Cooling + Wind,21.31381648401743,21.315136964470984,False,False,-0.006195420020362039,False
+Hourly,Wind,Energy + Temperature + Calendar + Population,Energy + Temperature + Calendar + Population + Wind,22.03657054961683,22.037977398899198,False,False,-0.006384157095590765,False
+Hourly,Wind,Energy + Temperature + Calendar + Population + Heating_Cooling,Energy + Temperature + Calendar + Population + Heating_Cooling + Wind,21.658814965800264,21.67032190480463,False,False,-0.0531282021778948,False
+Hourly,Wind,Energy + Temperature + Calendar + Population + Solar,Energy + Temperature + Calendar + Population + Solar + Wind,21.64190055571306,21.642036586508347,False,False,-0.0006285529079833114,False
+Hourly,Wind,Energy + Temperature + Calendar + Population + Solar + Heating_Cooling,Energy + Temperature + Calendar + Population + Solar + Heating_Cooling + Wind,21.463828126495365,21.471852016466933,False,False,-0.03738331263314239,False
+Hourly,Wind,Energy + Temperature + Calendar + Population + Holidays,Energy + Temperature + Calendar + Population + Holidays + Wind,22.03197456358326,22.034669431268366,False,False,-0.012231621261773313,False
+Hourly,Wind,Energy + Temperature + Calendar + Population + Holidays + Heating_Cooling,Energy + Temperature + Calendar + Population + Holidays + Heating_Cooling + Wind,21.63362722546465,21.648396881014655,False,False,-0.06827174840389037,False
+Hourly,Wind,Energy + Temperature + Calendar + Population + Holidays + Solar,Energy + Temperature + Calendar + Population + Holidays + Solar + Wind,21.635575190659537,21.635631379100897,False,False,-0.0002597039406814433,False
+Hourly,Wind,Energy + Temperature + Calendar + Population + Holidays + Solar + Heating_Cooling,Energy + Temperature + Calendar + Population + Holidays + Solar + Heating_Cooling + Wind,21.44310436824751,21.452485770847826,False,False,-0.04375020724241285,False
+Daily,Temperature,Energy only,Energy + Temperature,37.511555677272,37.03658583030881,False,False,1.2661960784819488,True
+Daily,Temperature,Energy + Wind,Energy + Temperature + Wind,37.36847204772047,37.055973858630914,False,False,0.8362616183249123,True
+Daily,Temperature,Energy + Heating_Cooling,Energy + Temperature + Heating_Cooling,32.8939621880424,32.901458044312996,False,True,-0.022787939706817528,False
+Daily,Temperature,Energy + Heating_Cooling + Wind,Energy + Temperature + Heating_Cooling + Wind,32.88071093804146,32.95711838281531,False,True,-0.23237771506165805,False
+Daily,Temperature,Energy + Solar,Energy + Temperature + Solar,37.421493835456964,36.98905390238599,False,False,1.1555923848802525,True
+Daily,Temperature,Energy + Solar + Wind,Energy + Temperature + Solar + Wind,37.33878933373859,37.026683618493564,False,False,0.8358752943363708,True
+Daily,Temperature,Energy + Solar + Heating_Cooling,Energy + Temperature + Solar + Heating_Cooling,32.878215548015476,33.024872008479726,False,True,-0.446059672095258,False
+Daily,Temperature,Energy + Solar + Heating_Cooling + Wind,Energy + Temperature + Solar + Heating_Cooling + Wind,32.920553883978606,33.11434875076911,False,True,-0.588674380976374,False
+Daily,Temperature,Energy + Holidays,Energy + Temperature + Holidays,37.53393090147921,37.06474787770091,False,False,1.2500236786011907,True
+Daily,Temperature,Energy + Holidays + Wind,Energy + Temperature + Holidays + Wind,37.39442159491157,37.0857734075382,False,False,0.8253856436580661,True
+Daily,Temperature,Energy + Holidays + Heating_Cooling,Energy + Temperature + Holidays + Heating_Cooling,32.98980857782486,32.978186746998965,False,True,0.03522854883646416,True
+Daily,Temperature,Energy + Holidays + Heating_Cooling + Wind,Energy + Temperature + Holidays + Heating_Cooling + Wind,32.976450750537055,33.031992037879704,False,True,-0.16842712323049056,False
+Daily,Temperature,Energy + Holidays + Solar,Energy + Temperature + Holidays + Solar,37.453574070542125,37.026974231775974,False,False,1.139009692273078,True
+Daily,Temperature,Energy + Holidays + Solar + Wind,Energy + Temperature + Holidays + Solar + Wind,37.373415852519756,37.06543201063091,False,False,0.8240719636229984,True
+Daily,Temperature,Energy + Holidays + Solar + Heating_Cooling,Energy + Temperature + Holidays + Solar + Heating_Cooling,32.995676985102776,33.11880872768197,False,True,-0.37317537880732043,False
+Daily,Temperature,Energy + Holidays + Solar + Heating_Cooling + Wind,Energy + Temperature + Holidays + Solar + Heating_Cooling + Wind,33.036284305461606,33.20647170703055,False,True,-0.5151529754234797,False
+Daily,Temperature,Energy + Population,Energy + Temperature + Population,37.72483569353152,37.490060943859504,False,False,0.622334717583061,True
+Daily,Temperature,Energy + Population + Wind,Energy + Temperature + Population + Wind,37.74438572434243,37.472031603633205,False,False,0.7215751839182138,True
+Daily,Temperature,Energy + Population + Heating_Cooling,Energy + Temperature + Population + Heating_Cooling,36.864380648123166,36.55755548353428,False,True,0.8323079330087904,True
+Daily,Temperature,Energy + Population + Heating_Cooling + Wind,Energy + Temperature + Population + Heating_Cooling + Wind,37.031070572072295,36.67054881598198,False,True,0.9735655775564014,True
+Daily,Temperature,Energy + Population + Solar,Energy + Temperature + Population + Solar,37.63985200615232,37.3335479621529,False,False,0.8137758988780088,True
+Daily,Temperature,Energy + Population + Solar + Wind,Energy + Temperature + Population + Solar + Wind,37.669999562633,37.336489631086096,False,False,0.8853462580810165,True
+Daily,Temperature,Energy + Population + Solar + Heating_Cooling,Energy + Temperature + Population + Solar + Heating_Cooling,36.95383126885617,36.645547507248914,False,True,0.8342403237281409,True
+Daily,Temperature,Energy + Population + Solar + Heating_Cooling + Wind,Energy + Temperature + Population + Solar + Heating_Cooling + Wind,37.17463929312371,36.77191291077022,False,True,1.0833363551371047,True
+Daily,Temperature,Energy + Population + Holidays,Energy + Temperature + Population + Holidays,37.752606618570454,37.53474734006861,False,False,0.5770708250769532,True
+Daily,Temperature,Energy + Population + Holidays + Wind,Energy + Temperature + Population + Holidays + Wind,37.775216428200785,37.516975548896745,False,False,0.6836251482367481,True
+Daily,Temperature,Energy + Population + Holidays + Heating_Cooling,Energy + Temperature + Population + Holidays + Heating_Cooling,36.96187955908308,36.652438311993464,False,True,0.8371902370250901,True
+Daily,Temperature,Energy + Population + Holidays + Heating_Cooling + Wind,Energy + Temperature + Population + Holidays + Heating_Cooling + Wind,37.14127627345139,36.78858011034165,False,True,0.9496070100365619,True
+Daily,Temperature,Energy + Population + Holidays + Solar,Energy + Temperature + Population + Holidays + Solar,37.68448252908118,37.387478115150905,False,False,0.7881345158476716,True
+Daily,Temperature,Energy + Population + Holidays + Solar + Wind,Energy + Temperature + Population + Holidays + Solar + Wind,37.71436759296386,37.38893447300059,False,False,0.8628889750334451,True
+Daily,Temperature,Energy + Population + Holidays + Solar + Heating_Cooling,Energy + Temperature + Population + Holidays + Solar + Heating_Cooling,37.07611766269404,36.7461625225757,False,True,0.889939834370353,True
+Daily,Temperature,Energy + Population + Holidays + Solar + Heating_Cooling + Wind,Energy + Temperature + Population + Holidays + Solar + Heating_Cooling + Wind,37.311601120254124,36.89981911398474,False,True,1.1036299539712147,True
+Daily,Temperature,Energy + Calendar,Energy + Temperature + Calendar,37.512872443839946,37.04296897476513,False,False,1.252645927816649,True
+Daily,Temperature,Energy + Calendar + Wind,Energy + Temperature + Calendar + Wind,37.47136598862917,37.10013629631968,False,False,0.990702320332104,True
+Daily,Temperature,Energy + Calendar + Heating_Cooling,Energy + Temperature + Calendar + Heating_Cooling,32.91860050733218,32.90161577584884,False,True,0.05159615300036018,True
+Daily,Temperature,Energy + Calendar + Heating_Cooling + Wind,Energy + Temperature + Calendar + Heating_Cooling + Wind,32.926655391865914,32.93173973648207,False,True,-0.015441424449729988,False
+Daily,Temperature,Energy + Calendar + Solar,Energy + Temperature + Calendar + Solar,37.53708833153264,36.996013488713736,False,False,1.441440630770439,True
+Daily,Temperature,Energy + Calendar + Solar + Wind,Energy + Temperature + Calendar + Solar + Wind,37.52084662470263,37.088113738686744,False,False,1.1533132243636146,True
+Daily,Temperature,Energy + Calendar + Solar + Heating_Cooling,Energy + Temperature + Calendar + Solar + Heating_Cooling,32.981325457811124,33.12043643489177,False,True,-0.42178710270026976,False
+Daily,Temperature,Energy + Calendar + Solar + Heating_Cooling + Wind,Energy + Temperature + Calendar + Solar + Heating_Cooling + Wind,33.02213867445154,33.203879439883366,False,True,-0.550360372547386,False
+Daily,Temperature,Energy + Calendar + Holidays,Energy + Temperature + Calendar + Holidays,37.578753888117504,37.10974147944902,False,False,1.2480786618546875,True
+Daily,Temperature,Energy + Calendar + Holidays + Wind,Energy + Temperature + Calendar + Holidays + Wind,37.54948185361349,37.16812262909418,False,False,1.0156178080060927,True
+Daily,Temperature,Energy + Calendar + Holidays + Heating_Cooling,Energy + Temperature + Calendar + Holidays + Heating_Cooling,33.03716655036047,33.00813547601601,False,True,0.087873983685028,True
+Daily,Temperature,Energy + Calendar + Holidays + Heating_Cooling + Wind,Energy + Temperature + Calendar + Holidays + Heating_Cooling + Wind,33.04436395095191,33.0251338680877,False,True,0.058194743565817164,True
+Daily,Temperature,Energy + Calendar + Holidays + Solar,Energy + Temperature + Calendar + Holidays + Solar,37.62007349098038,37.078814148568924,False,False,1.4387514222725468,True
+Daily,Temperature,Energy + Calendar + Holidays + Solar + Wind,Energy + Temperature + Calendar + Holidays + Solar + Wind,37.61468491822386,37.16650664386583,False,False,1.1914981484821405,True
+Daily,Temperature,Energy + Calendar + Holidays + Solar + Heating_Cooling,Energy + Temperature + Calendar + Holidays + Solar + Heating_Cooling,33.120152418332275,33.26058251143871,False,True,-0.42400195304870997,False
+Daily,Temperature,Energy + Calendar + Holidays + Solar + Heating_Cooling + Wind,Energy + Temperature + Calendar + Holidays + Solar + Heating_Cooling + Wind,33.16257478867747,33.34604285039101,False,True,-0.5532382900985754,False
+Daily,Temperature,Energy + Calendar + Population,Energy + Temperature + Calendar + Population,37.776909839330536,37.54261854600102,False,False,0.6201970842135575,True
+Daily,Temperature,Energy + Calendar + Population + Wind,Energy + Temperature + Calendar + Population + Wind,37.81751932322538,37.564462434026204,False,False,0.6691525349304598,True
+Daily,Temperature,Energy + Calendar + Population + Heating_Cooling,Energy + Temperature + Calendar + Population + Heating_Cooling,36.7222091580885,36.34443248132581,False,True,1.0287416945325119,True
+Daily,Temperature,Energy + Calendar + Population + Heating_Cooling + Wind,Energy + Temperature + Calendar + Population + Heating_Cooling + Wind,37.114386110586345,36.64718604278301,False,True,1.258811250201632,True
+Daily,Temperature,Energy + Calendar + Population + Solar,Energy + Temperature + Calendar + Population + Solar,37.87723346118131,37.48065337047229,False,False,1.0470144054091488,True
+Daily,Temperature,Energy + Calendar + Population + Solar + Wind,Energy + Temperature + Calendar + Population + Solar + Wind,37.88450269789155,37.53140946456807,False,False,0.932025520142643,True
+Daily,Temperature,Energy + Calendar + Population + Solar + Heating_Cooling,Energy + Temperature + Calendar + Population + Solar + Heating_Cooling,36.89127757088551,36.49862121519358,False,True,1.0643609588674412,True
+Daily,Temperature,Energy + Calendar + Population + Solar + Heating_Cooling + Wind,Energy + Temperature + Calendar + Population + Solar + Heating_Cooling + Wind,37.27603964204581,36.855016913240114,False,True,1.1294728003529635,True
+Daily,Temperature,Energy + Calendar + Population + Holidays,Energy + Temperature + Calendar + Population + Holidays,37.84973839242494,37.64146344579641,False,False,0.5502678630672148,True
+Daily,Temperature,Energy + Calendar + Population + Holidays + Wind,Energy + Temperature + Calendar + Population + Holidays + Wind,37.90194498451122,37.66898399636752,False,False,0.6146412492522365,True
+Daily,Temperature,Energy + Calendar + Population + Holidays + Heating_Cooling,Energy + Temperature + Calendar + Population + Holidays + Heating_Cooling,36.8441643581654,36.466298295899364,False,True,1.025579135389711,True
+Daily,Temperature,Energy + Calendar + Population + Holidays + Heating_Cooling + Wind,Energy + Temperature + Calendar + Population + Holidays + Heating_Cooling + Wind,37.26545698105743,36.80072803923081,False,True,1.2470769969702762,True
+Daily,Temperature,Energy + Calendar + Population + Holidays + Solar,Energy + Temperature + Calendar + Population + Holidays + Solar,37.975378853861116,37.59358084351552,False,False,1.0053830188629678,True
+Daily,Temperature,Energy + Calendar + Population + Holidays + Solar + Wind,Energy + Temperature + Calendar + Population + Holidays + Solar + Wind,37.985215035138914,37.653594215628246,False,False,0.8730260423796373,True
+Daily,Temperature,Energy + Calendar + Population + Holidays + Solar + Heating_Cooling,Energy + Temperature + Calendar + Population + Holidays + Solar + Heating_Cooling,37.0102309853098,36.60521220037557,False,True,1.0943427645587949,True
+Daily,Temperature,Energy + Calendar + Population + Holidays + Solar + Heating_Cooling + Wind,Energy + Temperature + Calendar + Population + Holidays + Solar + Heating_Cooling + Wind,37.416010596864346,36.990502415573445,False,True,1.1372355697551597,True
+Daily,Calendar,Energy only,Energy + Calendar,37.511555677272,37.512872443839946,False,False,-0.003510295811975412,False
+Daily,Calendar,Energy + Wind,Energy + Calendar + Wind,37.36847204772047,37.47136598862917,False,False,-0.2753496069555505,False
+Daily,Calendar,Energy + Heating_Cooling,Energy + Calendar + Heating_Cooling,32.8939621880424,32.91860050733218,False,False,-0.07490225455033392,False
+Daily,Calendar,Energy + Heating_Cooling + Wind,Energy + Calendar + Heating_Cooling + Wind,32.88071093804146,32.926655391865914,False,False,-0.13973071905601164,False
+Daily,Calendar,Energy + Solar,Energy + Calendar + Solar,37.421493835456964,37.53708833153264,False,False,-0.308898668193055,False
+Daily,Calendar,Energy + Solar + Wind,Energy + Calendar + Solar + Wind,37.33878933373859,37.52084662470263,False,False,-0.48758220127811064,False
+Daily,Calendar,Energy + Solar + Heating_Cooling,Energy + Calendar + Solar + Heating_Cooling,32.878215548015476,32.981325457811124,False,False,-0.3136116363890442,False
+Daily,Calendar,Energy + Solar + Heating_Cooling + Wind,Energy + Calendar + Solar + Heating_Cooling + Wind,32.920553883978606,33.02213867445154,False,False,-0.3085755811732324,False
+Daily,Calendar,Energy + Holidays,Energy + Calendar + Holidays,37.53393090147921,37.578753888117504,False,False,-0.11941991036310046,False
+Daily,Calendar,Energy + Holidays + Wind,Energy + Calendar + Holidays + Wind,37.39442159491157,37.54948185361349,False,False,-0.41466147111905727,False
+Daily,Calendar,Energy + Holidays + Heating_Cooling,Energy + Calendar + Holidays + Heating_Cooling,32.98980857782486,33.03716655036047,False,False,-0.1435533414020493,False
+Daily,Calendar,Energy + Holidays + Heating_Cooling + Wind,Energy + Calendar + Holidays + Heating_Cooling + Wind,32.976450750537055,33.04436395095191,False,False,-0.20594454184476177,False
+Daily,Calendar,Energy + Holidays + Solar,Energy + Calendar + Holidays + Solar,37.453574070542125,37.62007349098038,False,False,-0.44454881695579285,False
+Daily,Calendar,Energy + Holidays + Solar + Wind,Energy + Calendar + Holidays + Solar + Wind,37.373415852519756,37.61468491822386,False,False,-0.6455633240915974,False
+Daily,Calendar,Energy + Holidays + Solar + Heating_Cooling,Energy + Calendar + Holidays + Solar + Heating_Cooling,32.995676985102776,33.120152418332275,False,False,-0.3772477021329136,False
+Daily,Calendar,Energy + Holidays + Solar + Heating_Cooling + Wind,Energy + Calendar + Holidays + Solar + Heating_Cooling + Wind,33.036284305461606,33.16257478867747,False,False,-0.38227810987503397,False
+Daily,Calendar,Energy + Population,Energy + Calendar + Population,37.72483569353152,37.776909839330536,False,False,-0.13803677296849634,False
+Daily,Calendar,Energy + Population + Wind,Energy + Calendar + Population + Wind,37.74438572434243,37.81751932322538,False,False,-0.193760204277979,False
+Daily,Calendar,Energy + Population + Heating_Cooling,Energy + Calendar + Population + Heating_Cooling,36.864380648123166,36.7222091580885,False,False,0.38566086703507685,True
+Daily,Calendar,Energy + Population + Heating_Cooling + Wind,Energy + Calendar + Population + Heating_Cooling + Wind,37.031070572072295,37.114386110586345,False,False,-0.22498819836141623,False
+Daily,Calendar,Energy + Population + Solar,Energy + Calendar + Population + Solar,37.63985200615232,37.87723346118131,False,False,-0.6306652188488798,False
+Daily,Calendar,Energy + Population + Solar + Wind,Energy + Calendar + Population + Solar + Wind,37.669999562633,37.88450269789155,False,False,-0.5694269650890148,False
+Daily,Calendar,Energy + Population + Solar + Heating_Cooling,Energy + Calendar + Population + Solar + Heating_Cooling,36.95383126885617,36.89127757088551,False,False,0.16927527085231509,True
+Daily,Calendar,Energy + Population + Solar + Heating_Cooling + Wind,Energy + Calendar + Population + Solar + Heating_Cooling + Wind,37.17463929312371,37.27603964204581,False,False,-0.2727675395114178,False
+Daily,Calendar,Energy + Population + Holidays,Energy + Calendar + Population + Holidays,37.752606618570454,37.84973839242494,False,False,-0.2572849468007501,False
+Daily,Calendar,Energy + Population + Holidays + Wind,Energy + Calendar + Population + Holidays + Wind,37.775216428200785,37.90194498451122,False,False,-0.3354806889096316,False
+Daily,Calendar,Energy + Population + Holidays + Heating_Cooling,Energy + Calendar + Population + Holidays + Heating_Cooling,36.96187955908308,36.8441643581654,False,False,0.3184773131721107,True
+Daily,Calendar,Energy + Population + Holidays + Heating_Cooling + Wind,Energy + Calendar + Population + Holidays + Heating_Cooling + Wind,37.14127627345139,37.26545698105743,False,False,-0.3343469047529969,False
+Daily,Calendar,Energy + Population + Holidays + Solar,Energy + Calendar + Population + Holidays + Solar,37.68448252908118,37.975378853861116,False,False,-0.7719260163794239,False
+Daily,Calendar,Energy + Population + Holidays + Solar + Wind,Energy + Calendar + Population + Holidays + Solar + Wind,37.71436759296386,37.985215035138914,False,False,-0.718154537544424,False
+Daily,Calendar,Energy + Population + Holidays + Solar + Heating_Cooling,Energy + Calendar + Population + Holidays + Solar + Heating_Cooling,37.07611766269404,37.0102309853098,False,False,0.1777065171268726,True
+Daily,Calendar,Energy + Population + Holidays + Solar + Heating_Cooling + Wind,Energy + Calendar + Population + Holidays + Solar + Heating_Cooling + Wind,37.311601120254124,37.416010596864346,False,False,-0.2798311342193905,False
+Daily,Calendar,Energy + Temperature,Energy + Temperature + Calendar,37.03658583030881,37.04296897476513,False,False,-0.01723469999520963,False
+Daily,Calendar,Energy + Temperature + Wind,Energy + Temperature + Calendar + Wind,37.055973858630914,37.10013629631968,False,False,-0.1191776469220568,False
+Daily,Calendar,Energy + Temperature + Heating_Cooling,Energy + Temperature + Calendar + Heating_Cooling,32.901458044312996,32.90161577584884,False,False,-0.000479405914566942,False
+Daily,Calendar,Energy + Temperature + Heating_Cooling + Wind,Energy + Temperature + Calendar + Heating_Cooling + Wind,32.95711838281531,32.93173973648207,False,False,0.07700505256087735,True
+Daily,Calendar,Energy + Temperature + Solar,Energy + Temperature + Calendar + Solar,36.98905390238599,36.996013488713736,False,False,-0.01881525909289801,False
+Daily,Calendar,Energy + Temperature + Solar + Wind,Energy + Temperature + Calendar + Solar + Wind,37.026683618493564,37.088113738686744,False,False,-0.1659077027425088,False
+Daily,Calendar,Energy + Temperature + Solar + Heating_Cooling,Energy + Temperature + Calendar + Solar + Heating_Cooling,33.024872008479726,33.12043643489177,False,False,-0.2893710727705733,False
+Daily,Calendar,Energy + Temperature + Solar + Heating_Cooling + Wind,Energy + Temperature + Calendar + Solar + Heating_Cooling + Wind,33.11434875076911,33.203879439883366,False,False,-0.27036826177104234,False
+Daily,Calendar,Energy + Temperature + Holidays,Energy + Temperature + Calendar + Holidays,37.06474787770091,37.10974147944902,False,False,-0.12139190018659218,False
+Daily,Calendar,Energy + Temperature + Holidays + Wind,Energy + Temperature + Calendar + Holidays + Wind,37.0857734075382,37.16812262909418,False,False,-0.2220507056736774,False
+Daily,Calendar,Energy + Temperature + Holidays + Heating_Cooling,Energy + Temperature + Calendar + Holidays + Heating_Cooling,32.978186746998965,33.00813547601601,False,False,-0.09081375288096644,False
+Daily,Calendar,Energy + Temperature + Holidays + Heating_Cooling + Wind,Energy + Temperature + Calendar + Holidays + Heating_Cooling + Wind,33.031992037879704,33.0251338680877,False,False,0.020762204665522924,True
+Daily,Calendar,Energy + Temperature + Holidays + Solar,Energy + Temperature + Calendar + Holidays + Solar,37.026974231775974,37.078814148568924,False,False,-0.14000581432457956,False
+Daily,Calendar,Energy + Temperature + Holidays + Solar + Wind,Energy + Temperature + Calendar + Holidays + Solar + Wind,37.06543201063091,37.16650664386583,False,False,-0.2726924461744656,False
+Daily,Calendar,Energy + Temperature + Holidays + Solar + Heating_Cooling,Energy + Temperature + Calendar + Holidays + Solar + Heating_Cooling,33.11880872768197,33.26058251143871,False,False,-0.428076338501391,False
+Daily,Calendar,Energy + Temperature + Holidays + Solar + Heating_Cooling + Wind,Energy + Temperature + Calendar + Holidays + Solar + Heating_Cooling + Wind,33.20647170703055,33.34604285039101,False,False,-0.4203130781006936,False
+Daily,Calendar,Energy + Temperature + Population,Energy + Temperature + Calendar + Population,37.490060943859504,37.54261854600102,False,False,-0.14019076208017597,False
+Daily,Calendar,Energy + Temperature + Population + Wind,Energy + Temperature + Calendar + Population + Wind,37.472031603633205,37.564462434026204,False,False,-0.2466661839173864,False
+Daily,Calendar,Energy + Temperature + Population + Heating_Cooling,Energy + Temperature + Calendar + Population + Heating_Cooling,36.55755548353428,36.34443248132581,False,False,0.5829793578634138,True
+Daily,Calendar,Energy + Temperature + Population + Heating_Cooling + Wind,Energy + Temperature + Calendar + Population + Heating_Cooling + Wind,36.67054881598198,36.64718604278301,False,False,0.06370990877776665,True
+Daily,Calendar,Energy + Temperature + Population + Solar,Energy + Temperature + Calendar + Population + Solar,37.3335479621529,37.48065337047229,False,False,-0.39403007843915483,False
+Daily,Calendar,Energy + Temperature + Population + Solar + Wind,Energy + Temperature + Calendar + Population + Solar + Wind,37.336489631086096,37.53140946456807,False,False,-0.5220625597316108,False
+Daily,Calendar,Energy + Temperature + Population + Solar + Heating_Cooling,Energy + Temperature + Calendar + Population + Solar + Heating_Cooling,36.645547507248914,36.49862121519358,False,False,0.4009390009148305,True
+Daily,Calendar,Energy + Temperature + Population + Solar + Heating_Cooling + Wind,Energy + Temperature + Calendar + Population + Solar + Heating_Cooling + Wind,36.77191291077022,36.855016913240114,False,False,-0.2259985839506176,False
+Daily,Calendar,Energy + Temperature + Population + Holidays,Energy + Temperature + Calendar + Population + Holidays,37.53474734006861,37.64146344579641,False,False,-0.2843128388768408,False
+Daily,Calendar,Energy + Temperature + Population + Holidays + Wind,Energy + Temperature + Calendar + Population + Holidays + Wind,37.516975548896745,37.66898399636752,False,False,-0.40517244593093893,False
+Daily,Calendar,Energy + Temperature + Population + Holidays + Heating_Cooling,Energy + Temperature + Calendar + Population + Holidays + Heating_Cooling,36.652438311993464,36.466298295899364,False,False,0.5078516591710387,True
+Daily,Calendar,Energy + Temperature + Population + Holidays + Heating_Cooling + Wind,Energy + Temperature + Calendar + Population + Holidays + Heating_Cooling + Wind,36.78858011034165,36.80072803923081,False,False,-0.03302092348421076,False
+Daily,Calendar,Energy + Temperature + Population + Holidays + Solar,Energy + Temperature + Calendar + Population + Holidays + Solar,37.387478115150905,37.59358084351552,False,False,-0.551261381497383,False
+Daily,Calendar,Energy + Temperature + Population + Holidays + Solar + Wind,Energy + Temperature + Calendar + Population + Holidays + Solar + Wind,37.38893447300059,37.653594215628246,False,False,-0.7078558037506365,False
+Daily,Calendar,Energy + Temperature + Population + Holidays + Solar + Heating_Cooling,Energy + Temperature + Calendar + Population + Holidays + Solar + Heating_Cooling,36.7461625225757,36.60521220037557,False,False,0.38357834539467317,True
+Daily,Calendar,Energy + Temperature + Population + Holidays + Solar + Heating_Cooling + Wind,Energy + Temperature + Calendar + Population + Holidays + Solar + Heating_Cooling + Wind,36.89981911398474,36.990502415573445,False,False,-0.24575540955520908,False
+Daily,Population,Energy only,Energy + Population,37.511555677272,37.72483569353152,False,False,-0.5685715039239024,False
+Daily,Population,Energy + Wind,Energy + Population + Wind,37.36847204772047,37.74438572434243,False,False,-1.0059648040784337,False
+Daily,Population,Energy + Heating_Cooling,Energy + Population + Heating_Cooling,32.8939621880424,36.864380648123166,False,False,-12.070356369303816,False
+Daily,Population,Energy + Heating_Cooling + Wind,Energy + Population + Heating_Cooling + Wind,32.88071093804146,37.031070572072295,False,False,-12.622475352955526,False
+Daily,Population,Energy + Solar,Energy + Population + Solar,37.421493835456964,37.63985200615232,False,False,-0.5835100321100979,False
+Daily,Population,Energy + Solar + Wind,Energy + Population + Solar + Wind,37.33878933373859,37.669999562633,False,False,-0.8870406213067498,False
+Daily,Population,Energy + Solar + Heating_Cooling,Energy + Population + Solar + Heating_Cooling,32.878215548015476,36.95383126885617,False,False,-12.396097698455225,False
+Daily,Population,Energy + Solar + Heating_Cooling + Wind,Energy + Population + Solar + Heating_Cooling + Wind,32.920553883978606,37.17463929312371,False,False,-12.922277748235075,False
+Daily,Population,Energy + Holidays,Energy + Population + Holidays,37.53393090147921,37.752606618570454,False,False,-0.5826080877732589,False
+Daily,Population,Energy + Holidays + Wind,Energy + Population + Holidays + Wind,37.39442159491157,37.775216428200785,False,False,-1.0183198911706974,False
+Daily,Population,Energy + Holidays + Heating_Cooling,Energy + Population + Holidays + Heating_Cooling,32.98980857782486,36.96187955908308,False,False,-12.040297147793009,False
+Daily,Population,Energy + Holidays + Heating_Cooling + Wind,Energy + Population + Holidays + Heating_Cooling + Wind,32.976450750537055,37.14127627345139,False,False,-12.629696125943772,False
+Daily,Population,Energy + Holidays + Solar,Energy + Population + Holidays + Solar,37.453574070542125,37.68448252908118,False,False,-0.6165191554326681,False
+Daily,Population,Energy + Holidays + Solar + Wind,Energy + Population + Holidays + Solar + Wind,37.373415852519756,37.71436759296386,False,False,-0.9122841267427724,False
+Daily,Population,Energy + Holidays + Solar + Heating_Cooling,Energy + Population + Holidays + Solar + Heating_Cooling,32.995676985102776,37.07611766269404,False,False,-12.366591779382317,False
+Daily,Population,Energy + Holidays + Solar + Heating_Cooling + Wind,Energy + Population + Holidays + Solar + Heating_Cooling + Wind,33.036284305461606,37.311601120254124,False,False,-12.94127625026437,False
+Daily,Population,Energy + Calendar,Energy + Calendar + Population,37.512872443839946,37.776909839330536,False,False,-0.7038581113346539,False
+Daily,Population,Energy + Calendar + Wind,Energy + Calendar + Population + Wind,37.47136598862917,37.81751932322538,False,False,-0.9237809336901629,False
+Daily,Population,Energy + Calendar + Heating_Cooling,Energy + Calendar + Population + Heating_Cooling,32.91860050733218,36.7222091580885,False,False,-11.554587959804431,False
+Daily,Population,Energy + Calendar + Heating_Cooling + Wind,Energy + Calendar + Population + Heating_Cooling + Wind,32.926655391865914,37.114386110586345,False,False,-12.718360455629371,False
+Daily,Population,Energy + Calendar + Solar,Energy + Calendar + Population + Solar,37.53708833153264,37.87723346118131,False,False,-0.9061574692327432,False
+Daily,Population,Energy + Calendar + Solar + Wind,Energy + Calendar + Population + Solar + Wind,37.52084662470263,37.88450269789155,False,False,-0.9692107345720177,False
+Daily,Population,Energy + Calendar + Solar + Heating_Cooling,Energy + Calendar + Population + Solar + Heating_Cooling,32.981325457811124,36.89127757088551,False,False,-11.855048451815238,False
+Daily,Population,Energy + Calendar + Solar + Heating_Cooling + Wind,Energy + Calendar + Population + Solar + Heating_Cooling + Wind,33.02213867445154,37.27603964204581,False,False,-12.881966881464928,False
+Daily,Population,Energy + Calendar + Holidays,Energy + Calendar + Population + Holidays,37.578753888117504,37.84973839242494,False,False,-0.7211109370849076,False
+Daily,Population,Energy + Calendar + Holidays + Wind,Energy + Calendar + Population + Holidays + Wind,37.54948185361349,37.90194498451122,False,False,-0.9386631013226786,False
+Daily,Population,Energy + Calendar + Holidays + Heating_Cooling,Energy + Calendar + Population + Holidays + Heating_Cooling,33.03716655036047,36.8441643581654,False,False,-11.523378683222441,False
+Daily,Population,Energy + Calendar + Holidays + Heating_Cooling + Wind,Energy + Calendar + Population + Holidays + Heating_Cooling + Wind,33.04436395095191,37.26545698105743,False,False,-12.77401809389018,False
+Daily,Population,Energy + Calendar + Holidays + Solar,Energy + Calendar + Population + Holidays + Solar,37.62007349098038,37.975378853861116,False,False,-0.9444568548382054,False
+Daily,Population,Energy + Calendar + Holidays + Solar + Wind,Energy + Calendar + Population + Holidays + Solar + Wind,37.61468491822386,37.985215035138914,False,False,-0.9850677141669703,False
+Daily,Population,Energy + Calendar + Holidays + Solar + Heating_Cooling,Energy + Calendar + Population + Holidays + Solar + Heating_Cooling,33.120152418332275,37.0102309853098,False,False,-11.745352249116882,False
+Daily,Population,Energy + Calendar + Holidays + Solar + Heating_Cooling + Wind,Energy + Calendar + Population + Holidays + Solar + Heating_Cooling + Wind,33.16257478867747,37.416010596864346,False,False,-12.826011958634492,False
+Daily,Population,Energy + Temperature,Energy + Temperature + Population,37.03658583030881,37.490060943859504,False,False,-1.2243977229121232,False
+Daily,Population,Energy + Temperature + Wind,Energy + Temperature + Population + Wind,37.055973858630914,37.472031603633205,False,False,-1.1227818396827398,False
+Daily,Population,Energy + Temperature + Heating_Cooling,Energy + Temperature + Population + Heating_Cooling,32.901458044312996,36.55755548353428,False,False,-11.112265706574785,False
+Daily,Population,Energy + Temperature + Heating_Cooling + Wind,Energy + Temperature + Population + Heating_Cooling + Wind,32.95711838281531,36.67054881598198,False,False,-11.267460917041065,False
+Daily,Population,Energy + Temperature + Solar,Energy + Temperature + Population + Solar,36.98905390238599,37.3335479621529,False,False,-0.9313405546301013,False
+Daily,Population,Energy + Temperature + Solar + Wind,Energy + Temperature + Population + Solar + Wind,37.026683618493564,37.336489631086096,False,False,-0.8367101298745372,False
+Daily,Population,Energy + Temperature + Solar + Heating_Cooling,Energy + Temperature + Population + Solar + Heating_Cooling,33.024872008479726,36.645547507248914,False,False,-10.96348079059781,False
+Daily,Population,Energy + Temperature + Solar + Heating_Cooling + Wind,Energy + Temperature + Population + Solar + Heating_Cooling + Wind,33.11434875076911,36.77191291077022,False,False,-11.045254694662107,False
+Daily,Population,Energy + Temperature + Holidays,Energy + Temperature + Population + Holidays,37.06474787770091,37.53474734006861,False,False,-1.2680498027897458,False
+Daily,Population,Energy + Temperature + Holidays + Wind,Energy + Temperature + Population + Holidays + Wind,37.0857734075382,37.516975548896745,False,False,-1.1627157848915162,False
+Daily,Population,Energy + Temperature + Holidays + Heating_Cooling,Energy + Temperature + Population + Holidays + Heating_Cooling,32.978186746998965,36.652438311993464,False,False,-11.141460242136747,False
+Daily,Population,Energy + Temperature + Holidays + Heating_Cooling + Wind,Energy + Temperature + Population + Holidays + Heating_Cooling + Wind,33.031992037879704,36.78858011034165,False,False,-11.37257501198852,False
+Daily,Population,Energy + Temperature + Holidays + Solar,Energy + Temperature + Population + Holidays + Solar,37.026974231775974,37.387478115150905,False,False,-0.973625014883212,False
+Daily,Population,Energy + Temperature + Holidays + Solar + Wind,Energy + Temperature + Population + Holidays + Solar + Wind,37.06543201063091,37.38893447300059,False,False,-0.8727875133814611,False
+Daily,Population,Energy + Temperature + Holidays + Solar + Heating_Cooling,Energy + Temperature + Population + Holidays + Solar + Heating_Cooling,33.11880872768197,36.7461625225757,False,False,-10.952549123126664,False
+Daily,Population,Energy + Temperature + Holidays + Solar + Heating_Cooling + Wind,Energy + Temperature + Population + Holidays + Solar + Heating_Cooling + Wind,33.20647170703055,36.89981911398474,False,False,-11.122372287966458,False
+Daily,Population,Energy + Temperature + Calendar,Energy + Temperature + Calendar + Population,37.04296897476513,37.54261854600102,False,False,-1.3488378093458697,False
+Daily,Population,Energy + Temperature + Calendar + Wind,Energy + Temperature + Calendar + Population + Wind,37.10013629631968,37.564462434026204,False,False,-1.2515483339412488,False
+Daily,Population,Energy + Temperature + Calendar + Heating_Cooling,Energy + Temperature + Calendar + Population + Heating_Cooling,32.90161577584884,36.34443248132581,False,False,-10.463974562623587,False
+Daily,Population,Energy + Temperature + Calendar + Heating_Cooling + Wind,Energy + Temperature + Calendar + Population + Heating_Cooling + Wind,32.93173973648207,36.64718604278301,False,False,-11.28226548622008,False
+Daily,Population,Energy + Temperature + Calendar + Solar,Energy + Temperature + Calendar + Population + Solar,36.996013488713736,37.48065337047229,False,False,-1.3099786600153593,False
+Daily,Population,Energy + Temperature + Calendar + Solar + Wind,Energy + Temperature + Calendar + Population + Solar + Wind,37.088113738686744,37.53140946456807,False,False,-1.195250125160515,False
+Daily,Population,Energy + Temperature + Calendar + Solar + Heating_Cooling,Energy + Temperature + Calendar + Population + Solar + Heating_Cooling,33.12043643489177,36.49862121519358,False,False,-10.199698868529861,False
+Daily,Population,Energy + Temperature + Calendar + Solar + Heating_Cooling + Wind,Energy + Temperature + Calendar + Population + Solar + Heating_Cooling + Wind,33.203879439883366,36.855016913240114,False,False,-10.996117125311347,False
+Daily,Population,Energy + Temperature + Calendar + Holidays,Energy + Temperature + Calendar + Population + Holidays,37.10974147944902,37.64146344579641,False,False,-1.4328366222703346,False
+Daily,Population,Energy + Temperature + Calendar + Holidays + Wind,Energy + Temperature + Calendar + Population + Holidays + Wind,37.16812262909418,37.66898399636752,False,False,-1.3475562709247095,False
+Daily,Population,Energy + Temperature + Calendar + Holidays + Heating_Cooling,Energy + Temperature + Calendar + Population + Holidays + Heating_Cooling,33.00813547601601,36.466298295899364,False,False,-10.476698456342941,False
+Daily,Population,Energy + Temperature + Calendar + Holidays + Heating_Cooling + Wind,Energy + Temperature + Calendar + Population + Holidays + Heating_Cooling + Wind,33.0251338680877,36.80072803923081,False,False,-11.432487105802414,False
+Daily,Population,Energy + Temperature + Calendar + Holidays + Solar,Energy + Temperature + Calendar + Population + Holidays + Solar,37.078814148568924,37.59358084351552,False,False,-1.388304094311123,False
+Daily,Population,Energy + Temperature + Calendar + Holidays + Solar + Wind,Energy + Temperature + Calendar + Population + Holidays + Solar + Wind,37.16650664386583,37.653594215628246,False,False,-1.31055516309281,False
+Daily,Population,Energy + Temperature + Calendar + Holidays + Solar + Heating_Cooling,Energy + Temperature + Calendar + Population + Holidays + Solar + Heating_Cooling,33.26058251143871,36.60521220037557,False,False,-10.055836177212463,False
+Daily,Population,Energy + Temperature + Calendar + Holidays + Solar + Heating_Cooling + Wind,Energy + Temperature + Calendar + Population + Holidays + Solar + Heating_Cooling + Wind,33.34604285039101,36.990502415573445,False,False,-10.929211545530366,False
+Daily,Holidays,Energy only,Energy + Holidays,37.511555677272,37.53393090147921,False,False,-0.05964888366591124,False
+Daily,Holidays,Energy + Wind,Energy + Holidays + Wind,37.36847204772047,37.39442159491157,False,False,-0.06944235546467738,False
+Daily,Holidays,Energy + Heating_Cooling,Energy + Holidays + Heating_Cooling,32.8939621880424,32.98980857782486,False,False,-0.2913798867845135,False
+Daily,Holidays,Energy + Heating_Cooling + Wind,Energy + Holidays + Heating_Cooling + Wind,32.88071093804146,32.976450750537055,False,False,-0.2911731825872045,False
+Daily,Holidays,Energy + Solar,Energy + Holidays + Solar,37.421493835456964,37.453574070542125,False,False,-0.08572676234203316,False
+Daily,Holidays,Energy + Solar + Wind,Energy + Holidays + Solar + Wind,37.33878933373859,37.373415852519756,False,False,-0.09273605116564104,False
+Daily,Holidays,Energy + Solar + Heating_Cooling,Energy + Holidays + Solar + Heating_Cooling,32.878215548015476,32.995676985102776,False,False,-0.3572622027365172,False
+Daily,Holidays,Energy + Solar + Heating_Cooling + Wind,Energy + Holidays + Solar + Heating_Cooling + Wind,32.920553883978606,33.036284305461606,False,False,-0.35154457574094145,False
+Daily,Holidays,Energy + Population,Energy + Population + Holidays,37.72483569353152,37.752606618570454,False,False,-0.07361443602973239,False
+Daily,Holidays,Energy + Population + Wind,Energy + Population + Holidays + Wind,37.74438572434243,37.775216428200785,False,False,-0.08168288678353772,False
+Daily,Holidays,Energy + Population + Heating_Cooling,Energy + Population + Holidays + Heating_Cooling,36.864380648123166,36.96187955908308,False,False,-0.2644799919210834,False
+Daily,Holidays,Energy + Population + Heating_Cooling + Wind,Energy + Population + Holidays + Heating_Cooling + Wind,37.031070572072295,37.14127627345139,False,False,-0.29760333600025,False
+Daily,Holidays,Energy + Population + Solar,Energy + Population + Holidays + Solar,37.63985200615232,37.68448252908118,False,False,-0.11857252499708991,False
+Daily,Holidays,Energy + Population + Solar + Wind,Energy + Population + Holidays + Solar + Wind,37.669999562633,37.71436759296386,False,False,-0.11778080925402873,False
+Daily,Holidays,Energy + Population + Solar + Heating_Cooling,Energy + Population + Holidays + Solar + Heating_Cooling,36.95383126885617,37.07611766269404,False,False,-0.3309166861432528,False
+Daily,Holidays,Energy + Population + Solar + Heating_Cooling + Wind,Energy + Population + Holidays + Solar + Heating_Cooling + Wind,37.17463929312371,37.311601120254124,False,False,-0.3684281266334911,False
+Daily,Holidays,Energy + Calendar,Energy + Calendar + Holidays,37.512872443839946,37.578753888117504,False,False,-0.1756235659537622,False
+Daily,Holidays,Energy + Calendar + Wind,Energy + Calendar + Holidays + Wind,37.47136598862917,37.54948185361349,False,False,-0.20846815407805225,False
+Daily,Holidays,Energy + Calendar + Heating_Cooling,Energy + Calendar + Holidays + Heating_Cooling,32.91860050733218,33.03716655036047,False,False,-0.36017947665144207,False
+Daily,Holidays,Energy + Calendar + Heating_Cooling + Wind,Energy + Calendar + Holidays + Heating_Cooling + Wind,32.926655391865914,33.04436395095191,False,False,-0.35748714129973774,False
+Daily,Holidays,Energy + Calendar + Solar,Energy + Calendar + Holidays + Solar,37.53708833153264,37.62007349098038,False,False,-0.22107511034102728,False
+Daily,Holidays,Energy + Calendar + Solar + Wind,Energy + Calendar + Holidays + Solar + Wind,37.52084662470263,37.61468491822386,False,False,-0.250096418292038,False
+Daily,Holidays,Energy + Calendar + Solar + Heating_Cooling,Energy + Calendar + Holidays + Solar + Heating_Cooling,32.981325457811124,33.120152418332275,False,False,-0.42092595914234693,False
+Daily,Holidays,Energy + Calendar + Solar + Heating_Cooling + Wind,Energy + Calendar + Holidays + Solar + Heating_Cooling + Wind,33.02213867445154,33.16257478867747,False,False,-0.4252786762553928,False
+Daily,Holidays,Energy + Calendar + Population,Energy + Calendar + Population + Holidays,37.776909839330536,37.84973839242494,False,False,-0.19278589329871493,False
+Daily,Holidays,Energy + Calendar + Population + Wind,Energy + Calendar + Population + Holidays + Wind,37.81751932322538,37.90194498451122,False,False,-0.22324484206446887,False
+Daily,Holidays,Energy + Calendar + Population + Heating_Cooling,Energy + Calendar + Population + Holidays + Heating_Cooling,36.7222091580885,36.8441643581654,False,False,-0.33210202455925775,False
+Daily,Holidays,Energy + Calendar + Population + Heating_Cooling + Wind,Energy + Calendar + Population + Holidays + Heating_Cooling + Wind,37.114386110586345,37.26545698105743,False,False,-0.4070412751027482,False
+Daily,Holidays,Energy + Calendar + Population + Solar,Energy + Calendar + Population + Holidays + Solar,37.87723346118131,37.975378853861116,False,False,-0.25911446985796566,False
+Daily,Holidays,Energy + Calendar + Population + Solar + Wind,Energy + Calendar + Population + Holidays + Solar + Wind,37.88450269789155,37.985215035138914,False,False,-0.26584046265696615,False
+Daily,Holidays,Energy + Calendar + Population + Solar + Heating_Cooling,Energy + Calendar + Population + Holidays + Solar + Heating_Cooling,36.89127757088551,37.0102309853098,False,False,-0.32244319594443827,False
+Daily,Holidays,Energy + Calendar + Population + Solar + Heating_Cooling + Wind,Energy + Calendar + Population + Holidays + Solar + Heating_Cooling + Wind,37.27603964204581,37.416010596864346,False,False,-0.3754984600366604,False
+Daily,Holidays,Energy + Temperature,Energy + Temperature + Holidays,37.03658583030881,37.06474787770091,False,False,-0.07603845430335153,False
+Daily,Holidays,Energy + Temperature + Wind,Energy + Temperature + Holidays + Wind,37.055973858630914,37.0857734075382,False,False,-0.08041766496535853,False
+Daily,Holidays,Energy + Temperature + Heating_Cooling,Energy + Temperature + Holidays + Heating_Cooling,32.901458044312996,32.978186746998965,False,False,-0.2332076061268404,False
+Daily,Holidays,Energy + Temperature + Heating_Cooling + Wind,Energy + Temperature + Holidays + Heating_Cooling + Wind,32.95711838281531,33.031992037879704,False,False,-0.22718507787815298,False
+Daily,Holidays,Energy + Temperature + Solar,Energy + Temperature + Holidays + Solar,36.98905390238599,37.026974231775974,False,False,-0.10251770561651863,False
+Daily,Holidays,Energy + Temperature + Solar + Wind,Energy + Temperature + Holidays + Solar + Wind,37.026683618493564,37.06543201063091,False,False,-0.10464991284822912,False
+Daily,Holidays,Energy + Temperature + Solar + Heating_Cooling,Energy + Temperature + Holidays + Solar + Heating_Cooling,33.024872008479726,33.11880872768197,False,False,-0.2844423414513988,False
+Daily,Holidays,Energy + Temperature + Solar + Heating_Cooling + Wind,Energy + Temperature + Holidays + Solar + Heating_Cooling + Wind,33.11434875076911,33.20647170703055,False,False,-0.2781964910582811,False
+Daily,Holidays,Energy + Temperature + Population,Energy + Temperature + Population + Holidays,37.490060943859504,37.53474734006861,False,False,-0.11919531492900338,False
+Daily,Holidays,Energy + Temperature + Population + Wind,Energy + Temperature + Population + Holidays + Wind,37.472031603633205,37.516975548896745,False,False,-0.11993997480292107,False
+Daily,Holidays,Energy + Temperature + Population + Heating_Cooling,Energy + Temperature + Population + Holidays + Heating_Cooling,36.55755548353428,36.652438311993464,False,False,-0.2595436899546519,False
+Daily,Holidays,Energy + Temperature + Population + Heating_Cooling + Wind,Energy + Temperature + Population + Holidays + Heating_Cooling + Wind,36.67054881598198,36.78858011034165,False,False,-0.3218694515644293,False
+Daily,Holidays,Energy + Temperature + Population + Solar,Energy + Temperature + Population + Holidays + Solar,37.3335479621529,37.387478115150905,False,False,-0.14445493648950408,False
+Daily,Holidays,Energy + Temperature + Population + Solar + Wind,Energy + Temperature + Population + Holidays + Solar + Wind,37.336489631086096,37.38893447300059,False,False,-0.14046537966661968,False
+Daily,Holidays,Energy + Temperature + Population + Solar + Heating_Cooling,Energy + Temperature + Population + Holidays + Solar + Heating_Cooling,36.645547507248914,36.7461625225757,False,False,-0.2745627290924917,False
+Daily,Holidays,Energy + Temperature + Population + Solar + Heating_Cooling + Wind,Energy + Temperature + Population + Holidays + Solar + Heating_Cooling + Wind,36.77191291077022,36.89981911398474,False,False,-0.34783668590996575,False
+Daily,Holidays,Energy + Temperature + Calendar,Energy + Temperature + Calendar + Holidays,37.04296897476513,37.10974147944902,False,False,-0.18025689228467948,False
+Daily,Holidays,Energy + Temperature + Calendar + Wind,Energy + Temperature + Calendar + Holidays + Wind,37.10013629631968,37.16812262909418,False,False,-0.18325089760179564,False
+Daily,Holidays,Energy + Temperature + Calendar + Heating_Cooling,Energy + Temperature + Calendar + Holidays + Heating_Cooling,32.90161577584884,33.00813547601601,False,False,-0.3237521855852413,False
+Daily,Holidays,Energy + Temperature + Calendar + Heating_Cooling + Wind,Energy + Temperature + Calendar + Holidays + Heating_Cooling + Wind,32.93173973648207,33.0251338680877,False,False,-0.2835991428116531,False
+Daily,Holidays,Energy + Temperature + Calendar + Solar,Energy + Temperature + Calendar + Holidays + Solar,36.996013488713736,37.078814148568924,False,False,-0.22380968122537792,False
+Daily,Holidays,Energy + Temperature + Calendar + Solar + Wind,Energy + Temperature + Calendar + Holidays + Solar + Wind,37.088113738686744,37.16650664386583,False,False,-0.21136935065348025,False
+Daily,Holidays,Energy + Temperature + Calendar + Solar + Heating_Cooling,Energy + Temperature + Calendar + Holidays + Solar + Heating_Cooling,33.12043643489177,33.26058251143871,False,False,-0.4231407904978558,False
+Daily,Holidays,Energy + Temperature + Calendar + Solar + Heating_Cooling + Wind,Energy + Temperature + Calendar + Holidays + Solar + Heating_Cooling + Wind,33.203879439883366,33.34604285039101,False,False,-0.4281530137616399,False
+Daily,Holidays,Energy + Temperature + Calendar + Population,Energy + Temperature + Calendar + Population + Holidays,37.54261854600102,37.64146344579641,False,False,-0.26328717501224197,False
+Daily,Holidays,Energy + Temperature + Calendar + Population + Wind,Energy + Temperature + Calendar + Population + Holidays + Wind,37.564462434026204,37.66898399636752,False,False,-0.2782458620960911,False
+Daily,Holidays,Energy + Temperature + Calendar + Population + Heating_Cooling,Energy + Temperature + Calendar + Population + Holidays + Heating_Cooling,36.34443248132581,36.466298295899364,False,False,-0.33530806853613476,False
+Daily,Holidays,Energy + Temperature + Calendar + Population + Heating_Cooling + Wind,Energy + Temperature + Calendar + Population + Holidays + Heating_Cooling + Wind,36.64718604278301,36.80072803923081,False,False,-0.41897349572365544,False
+Daily,Holidays,Energy + Temperature + Calendar + Population + Solar,Energy + Temperature + Calendar + Population + Holidays + Solar,37.48065337047229,37.59358084351552,False,False,-0.30129536944570506,False
+Daily,Holidays,Energy + Temperature + Calendar + Population + Solar + Wind,Energy + Temperature + Calendar + Population + Holidays + Solar + Wind,37.53140946456807,37.653594215628246,False,False,-0.3255533240112515,False
+Daily,Holidays,Energy + Temperature + Calendar + Population + Solar + Heating_Cooling,Energy + Temperature + Calendar + Population + Holidays + Solar + Heating_Cooling,36.49862121519358,36.60521220037557,False,False,-0.2920411282210756,False
+Daily,Holidays,Energy + Temperature + Calendar + Population + Solar + Heating_Cooling + Wind,Energy + Temperature + Calendar + Population + Holidays + Solar + Heating_Cooling + Wind,36.855016913240114,36.990502415573445,False,False,-0.3676175285776588,False
+Daily,Solar,Energy only,Energy + Solar,37.511555677272,37.421493835456964,False,False,0.24009092715289254,True
+Daily,Solar,Energy + Wind,Energy + Solar + Wind,37.36847204772047,37.33878933373859,False,False,0.07943250648294883,True
+Daily,Solar,Energy + Heating_Cooling,Energy + Solar + Heating_Cooling,32.8939621880424,32.878215548015476,False,False,0.04787091301713094,True
+Daily,Solar,Energy + Heating_Cooling + Wind,Energy + Solar + Heating_Cooling + Wind,32.88071093804146,32.920553883978606,False,False,-0.12117422282086125,False
+Daily,Solar,Energy + Holidays,Energy + Holidays + Solar,37.53393090147921,37.453574070542125,False,False,0.21409116766375705,True
+Daily,Solar,Energy + Holidays + Wind,Energy + Holidays + Solar + Wind,37.39442159491157,37.373415852519756,False,False,0.056173465174476064,True
+Daily,Solar,Energy + Holidays + Heating_Cooling,Energy + Holidays + Solar + Heating_Cooling,32.98980857782486,32.995676985102776,False,False,-0.01778854601132926,False
+Daily,Solar,Energy + Holidays + Heating_Cooling + Wind,Energy + Holidays + Solar + Heating_Cooling + Wind,32.976450750537055,33.036284305461606,False,False,-0.18144328319983752,False
+Daily,Solar,Energy + Population,Energy + Population + Solar,37.72483569353152,37.63985200615232,False,False,0.22527251826777803,True
+Daily,Solar,Energy + Population + Wind,Energy + Population + Solar + Wind,37.74438572434243,37.669999562633,False,False,0.19707874504221445,True
+Daily,Solar,Energy + Population + Heating_Cooling,Energy + Population + Solar + Heating_Cooling,36.864380648123166,36.95383126885617,False,False,-0.24264783284120633,False
+Daily,Solar,Energy + Population + Heating_Cooling + Wind,Energy + Population + Solar + Heating_Cooling + Wind,37.031070572072295,37.17463929312371,False,False,-0.3876980028757019,False
+Daily,Solar,Energy + Population + Holidays,Energy + Population + Holidays + Solar,37.752606618570454,37.68448252908118,False,False,0.18044870431744892,True
+Daily,Solar,Energy + Population + Holidays + Wind,Energy + Population + Holidays + Solar + Wind,37.775216428200785,37.71436759296386,False,False,0.16108136760137465,True
+Daily,Solar,Energy + Population + Holidays + Heating_Cooling,Energy + Population + Holidays + Solar + Heating_Cooling,36.96187955908308,37.07611766269404,False,False,-0.30907006075908616,False
+Daily,Solar,Energy + Population + Holidays + Heating_Cooling + Wind,Energy + Population + Holidays + Solar + Heating_Cooling + Wind,37.14127627345139,37.311601120254124,False,False,-0.4585864135328159,False
+Daily,Solar,Energy + Calendar,Energy + Calendar + Solar,37.512872443839946,37.53708833153264,False,False,-0.06455354153149452,False
+Daily,Solar,Energy + Calendar + Wind,Energy + Calendar + Solar + Wind,37.47136598862917,37.52084662470263,False,False,-0.13204919214441374,False
+Daily,Solar,Energy + Calendar + Heating_Cooling,Energy + Calendar + Solar + Heating_Cooling,32.91860050733218,32.981325457811124,False,False,-0.19054561710475365,False
+Daily,Solar,Energy + Calendar + Heating_Cooling + Wind,Energy + Calendar + Solar + Heating_Cooling + Wind,32.926655391865914,33.02213867445154,False,False,-0.28998779696650767,False
+Daily,Solar,Energy + Calendar + Holidays,Energy + Calendar + Holidays + Solar,37.578753888117504,37.62007349098038,False,False,-0.10995469138199089,False
+Daily,Solar,Energy + Calendar + Holidays + Wind,Energy + Calendar + Holidays + Solar + Wind,37.54948185361349,37.61468491822386,False,False,-0.17364571065070697,False
+Daily,Solar,Energy + Calendar + Holidays + Heating_Cooling,Energy + Calendar + Holidays + Solar + Heating_Cooling,33.03716655036047,33.120152418332275,False,False,-0.2511894228135667,False
+Daily,Solar,Energy + Calendar + Holidays + Heating_Cooling + Wind,Energy + Calendar + Holidays + Solar + Heating_Cooling + Wind,33.04436395095191,33.16257478867747,False,False,-0.35773373607982745,False
+Daily,Solar,Energy + Calendar + Population,Energy + Calendar + Population + Solar,37.776909839330536,37.87723346118131,False,False,-0.2655686298256376,False
+Daily,Solar,Energy + Calendar + Population + Wind,Energy + Calendar + Population + Solar + Wind,37.81751932322538,37.88450269789155,False,False,-0.1771226031344362,False
+Daily,Solar,Energy + Calendar + Population + Heating_Cooling,Energy + Calendar + Population + Solar + Heating_Cooling,36.7222091580885,36.89127757088551,False,False,-0.4603982621774368,False
+Daily,Solar,Energy + Calendar + Population + Heating_Cooling + Wind,Energy + Calendar + Population + Solar + Heating_Cooling + Wind,37.114386110586345,37.27603964204581,False,False,-0.4355549111813409,False
+Daily,Solar,Energy + Calendar + Population + Holidays,Energy + Calendar + Population + Holidays + Solar,37.84973839242494,37.975378853861116,False,False,-0.331945389248244,False
+Daily,Solar,Energy + Calendar + Population + Holidays + Wind,Energy + Calendar + Population + Holidays + Solar + Wind,37.90194498451122,37.985215035138914,False,False,-0.21969862143413768,False
+Daily,Solar,Energy + Calendar + Population + Holidays + Heating_Cooling,Energy + Calendar + Population + Holidays + Solar + Heating_Cooling,36.8441643581654,37.0102309853098,False,False,-0.45072708266648265,False
+Daily,Solar,Energy + Calendar + Population + Holidays + Heating_Cooling + Wind,Energy + Calendar + Population + Holidays + Solar + Heating_Cooling + Wind,37.26545698105743,37.416010596864346,False,False,-0.4040031385726518,False
+Daily,Solar,Energy + Temperature,Energy + Temperature + Solar,37.03658583030881,36.98905390238599,False,False,0.12833776887696044,True
+Daily,Solar,Energy + Temperature + Wind,Energy + Temperature + Solar + Wind,37.055973858630914,37.026683618493564,False,False,0.07904323402507865,True
+Daily,Solar,Energy + Temperature + Heating_Cooling,Energy + Temperature + Solar + Heating_Cooling,32.901458044312996,33.024872008479726,False,False,-0.37510180855970254,False
+Daily,Solar,Energy + Temperature + Heating_Cooling + Wind,Energy + Temperature + Solar + Heating_Cooling + Wind,32.95711838281531,33.11434875076911,False,False,-0.47707559297958807,False
+Daily,Solar,Energy + Temperature + Holidays,Energy + Temperature + Holidays + Solar,37.06474787770091,37.026974231775974,False,False,0.10191259373886594,True
+Daily,Solar,Energy + Temperature + Holidays + Wind,Energy + Temperature + Holidays + Solar + Wind,37.0857734075382,37.06543201063091,False,False,0.05484959605333868,True
+Daily,Solar,Energy + Temperature + Holidays + Heating_Cooling,Energy + Temperature + Holidays + Solar + Heating_Cooling,32.978186746998965,33.11880872768197,False,False,-0.42640907385790305,False
+Daily,Solar,Energy + Temperature + Holidays + Heating_Cooling + Wind,Energy + Temperature + Holidays + Solar + Heating_Cooling + Wind,33.031992037879704,33.20647170703055,False,False,-0.5282141899003923,False
+Daily,Solar,Energy + Temperature + Population,Energy + Temperature + Population + Solar,37.490060943859504,37.3335479621529,False,False,0.4174786003708547,True
+Daily,Solar,Energy + Temperature + Population + Wind,Energy + Temperature + Population + Solar + Wind,37.472031603633205,37.336489631086096,False,False,0.3617150358454746,True
+Daily,Solar,Energy + Temperature + Population + Heating_Cooling,Energy + Temperature + Population + Solar + Heating_Cooling,36.55755548353428,36.645547507248914,False,False,-0.2406944954354668,False
+Daily,Solar,Energy + Temperature + Population + Heating_Cooling + Wind,Energy + Temperature + Population + Solar + Heating_Cooling + Wind,36.67054881598198,36.77191291077022,False,False,-0.2764182649594293,False
+Daily,Solar,Energy + Temperature + Population + Holidays,Energy + Temperature + Population + Holidays + Solar,37.53474734006861,37.387478115150905,False,False,0.3923543792194287,True
+Daily,Solar,Energy + Temperature + Population + Holidays + Wind,Energy + Temperature + Population + Holidays + Solar + Wind,37.516975548896745,37.38893447300059,False,False,0.3412883741901786,True
+Daily,Solar,Energy + Temperature + Population + Holidays + Heating_Cooling,Energy + Temperature + Population + Holidays + Solar + Heating_Cooling,36.652438311993464,36.7461625225757,False,False,-0.2557107109339823,False
+Daily,Solar,Energy + Temperature + Population + Holidays + Heating_Cooling + Wind,Energy + Temperature + Population + Holidays + Solar + Heating_Cooling + Wind,36.78858011034165,36.89981911398474,False,False,-0.30237373475531865,False
+Daily,Solar,Energy + Temperature + Calendar,Energy + Temperature + Calendar + Solar,37.04296897476513,36.996013488713736,False,False,0.12675951024169474,True
+Daily,Solar,Energy + Temperature + Calendar + Wind,Energy + Temperature + Calendar + Solar + Wind,37.10013629631968,37.088113738686744,False,False,0.03240569667160911,True
+Daily,Solar,Energy + Temperature + Calendar + Heating_Cooling,Energy + Temperature + Calendar + Solar + Heating_Cooling,32.90161577584884,33.12043643489177,False,False,-0.6650757231307668,False
+Daily,Solar,Energy + Temperature + Calendar + Heating_Cooling + Wind,Energy + Temperature + Calendar + Solar + Heating_Cooling + Wind,32.93173973648207,33.203879439883366,False,False,-0.8263751188942351,False
+Daily,Solar,Energy + Temperature + Calendar + Holidays,Energy + Temperature + Calendar + Holidays + Solar,37.10974147944902,37.078814148568924,False,False,0.08334019491141977,True
+Daily,Solar,Energy + Temperature + Calendar + Holidays + Wind,Energy + Temperature + Calendar + Holidays + Solar + Wind,37.16812262909418,37.16650664386583,False,False,0.004347771999339535,True
+Daily,Solar,Energy + Temperature + Calendar + Holidays + Heating_Cooling,Energy + Temperature + Calendar + Holidays + Solar + Heating_Cooling,33.00813547601601,33.26058251143871,False,False,-0.7648024700035996,False
+Daily,Solar,Energy + Temperature + Calendar + Holidays + Heating_Cooling + Wind,Energy + Temperature + Calendar + Holidays + Solar + Heating_Cooling + Wind,33.0251338680877,33.34604285039101,False,False,-0.9717113746915154,False
+Daily,Solar,Energy + Temperature + Calendar + Population,Energy + Temperature + Calendar + Population + Solar,37.54261854600102,37.48065337047229,False,False,0.16505288636914758,True
+Daily,Solar,Energy + Temperature + Calendar + Population + Wind,Energy + Temperature + Calendar + Population + Solar + Wind,37.564462434026204,37.53140946456807,False,False,0.08798999723790352,True
+Daily,Solar,Energy + Temperature + Calendar + Population + Heating_Cooling,Energy + Temperature + Calendar + Population + Solar + Heating_Cooling,36.34443248132581,36.49862121519358,False,False,-0.4242430637677273,False
+Daily,Solar,Energy + Temperature + Calendar + Population + Heating_Cooling + Wind,Energy + Temperature + Calendar + Population + Solar + Heating_Cooling + Wind,36.64718604278301,36.855016913240114,False,False,-0.5671127660783383,False
+Daily,Solar,Energy + Temperature + Calendar + Population + Holidays,Energy + Temperature + Calendar + Population + Holidays + Solar,37.64146344579641,37.59358084351552,False,False,0.12720706874174523,True
+Daily,Solar,Energy + Temperature + Calendar + Population + Holidays + Wind,Energy + Temperature + Calendar + Population + Holidays + Solar + Wind,37.66898399636752,37.653594215628246,False,False,0.04085531146993696,True
+Daily,Solar,Energy + Temperature + Calendar + Population + Holidays + Heating_Cooling,Energy + Temperature + Calendar + Population + Holidays + Solar + Heating_Cooling,36.466298295899364,36.60521220037557,False,False,-0.3809377725948826,False
+Daily,Solar,Energy + Temperature + Calendar + Population + Holidays + Heating_Cooling + Wind,Energy + Temperature + Calendar + Population + Holidays + Solar + Heating_Cooling + Wind,36.80072803923081,36.990502415573445,False,False,-0.5156810379955732,False
+Daily,Heating_Cooling,Energy only,Energy + Heating_Cooling,37.511555677272,32.8939621880424,False,False,12.309789359195698,True
+Daily,Heating_Cooling,Energy + Wind,Energy + Heating_Cooling + Wind,37.36847204772047,32.88071093804146,False,False,12.009485172281142,True
+Daily,Heating_Cooling,Energy + Solar,Energy + Solar + Heating_Cooling,37.421493835456964,32.878215548015476,False,False,12.140825557147375,True
+Daily,Heating_Cooling,Energy + Solar + Wind,Energy + Solar + Heating_Cooling + Wind,37.33878933373859,32.920553883978606,False,False,11.832829956722119,True
+Daily,Heating_Cooling,Energy + Holidays,Energy + Holidays + Heating_Cooling,37.53393090147921,32.98980857782486,False,False,12.106705091939267,True
+Daily,Heating_Cooling,Energy + Holidays + Wind,Energy + Holidays + Heating_Cooling + Wind,37.39442159491157,32.976450750537055,False,False,11.814518465437875,True
+Daily,Heating_Cooling,Energy + Holidays + Solar,Energy + Holidays + Solar + Heating_Cooling,37.453574070542125,32.995676985102776,False,False,11.90246110302611,True
+Daily,Heating_Cooling,Energy + Holidays + Solar + Wind,Energy + Holidays + Solar + Heating_Cooling + Wind,37.373415852519756,33.036284305461606,False,False,11.60485721768923,True
+Daily,Heating_Cooling,Energy + Population,Energy + Population + Heating_Cooling,37.72483569353152,36.864380648123166,False,False,2.2808715520950265,True
+Daily,Heating_Cooling,Energy + Population + Wind,Energy + Population + Heating_Cooling + Wind,37.74438572434243,37.031070572072295,False,False,1.8898576267200893,True
+Daily,Heating_Cooling,Energy + Population + Solar,Energy + Population + Solar + Heating_Cooling,37.63985200615232,36.95383126885617,False,False,1.8225914841110833,True
+Daily,Heating_Cooling,Energy + Population + Solar + Wind,Energy + Population + Solar + Heating_Cooling + Wind,37.669999562633,37.17463929312371,False,False,1.3149994033996935,True
+Daily,Heating_Cooling,Energy + Population + Holidays,Energy + Population + Holidays + Heating_Cooling,37.752606618570454,36.96187955908308,False,False,2.0944965932456068,True
+Daily,Heating_Cooling,Energy + Population + Holidays + Wind,Energy + Population + Holidays + Heating_Cooling + Wind,37.775216428200785,37.14127627345139,False,False,1.6781906622674791,True
+Daily,Heating_Cooling,Energy + Population + Holidays + Solar,Energy + Population + Holidays + Solar + Heating_Cooling,37.68448252908118,37.07611766269404,False,False,1.6143643896865647,True
+Daily,Heating_Cooling,Energy + Population + Holidays + Solar + Wind,Energy + Population + Holidays + Solar + Heating_Cooling + Wind,37.71436759296386,37.311601120254124,False,False,1.067939086389129,True
+Daily,Heating_Cooling,Energy + Calendar,Energy + Calendar + Heating_Cooling,37.512872443839946,32.91860050733218,False,False,12.247187797697427,True
+Daily,Heating_Cooling,Energy + Calendar + Wind,Energy + Calendar + Heating_Cooling + Wind,37.47136598862917,32.926655391865914,False,False,12.128489252679934,True
+Daily,Heating_Cooling,Energy + Calendar + Solar,Energy + Calendar + Solar + Heating_Cooling,37.53708833153264,32.981325457811124,False,False,12.136697533608357,True
+Daily,Heating_Cooling,Energy + Calendar + Solar + Wind,Energy + Calendar + Solar + Heating_Cooling + Wind,37.52084662470263,33.02213867445154,False,False,11.989889234773477,True
+Daily,Heating_Cooling,Energy + Calendar + Holidays,Energy + Calendar + Holidays + Heating_Cooling,37.578753888117504,33.03716655036047,False,False,12.085518724965219,True
+Daily,Heating_Cooling,Energy + Calendar + Holidays + Wind,Energy + Calendar + Holidays + Heating_Cooling + Wind,37.54948185361349,33.04436395095191,False,False,11.997816428532264,True
+Daily,Heating_Cooling,Energy + Calendar + Holidays + Solar,Energy + Calendar + Holidays + Solar + Heating_Cooling,37.62007349098038,33.120152418332275,False,False,11.961489319596856,True
+Daily,Heating_Cooling,Energy + Calendar + Holidays + Solar + Wind,Energy + Calendar + Holidays + Solar + Heating_Cooling + Wind,37.61468491822386,33.16257478867747,False,False,11.83609576745224,True
+Daily,Heating_Cooling,Energy + Calendar + Population,Energy + Calendar + Population + Heating_Cooling,37.776909839330536,36.7222091580885,False,False,2.791918888357447,True
+Daily,Heating_Cooling,Energy + Calendar + Population + Wind,Energy + Calendar + Population + Heating_Cooling + Wind,37.81751932322538,37.114386110586345,False,False,1.8592790463842335,True
+Daily,Heating_Cooling,Energy + Calendar + Population + Solar,Energy + Calendar + Population + Solar + Heating_Cooling,37.87723346118131,36.89127757088551,False,False,2.603030369961597,True
+Daily,Heating_Cooling,Energy + Calendar + Population + Solar + Wind,Energy + Calendar + Population + Solar + Heating_Cooling + Wind,37.88450269789155,37.27603964204581,False,False,1.60610015313624,True
+Daily,Heating_Cooling,Energy + Calendar + Population + Holidays,Energy + Calendar + Population + Holidays + Heating_Cooling,37.84973839242494,36.8441643581654,False,False,2.6567529313776954,True
+Daily,Heating_Cooling,Energy + Calendar + Population + Holidays + Wind,Energy + Calendar + Population + Holidays + Heating_Cooling + Wind,37.90194498451122,37.26545698105743,False,False,1.6793016920738189,True
+Daily,Heating_Cooling,Energy + Calendar + Population + Holidays + Solar,Energy + Calendar + Population + Holidays + Solar + Heating_Cooling,37.975378853861116,37.0102309853098,False,False,2.5415095192741757,True
+Daily,Heating_Cooling,Energy + Calendar + Population + Holidays + Solar + Wind,Energy + Calendar + Population + Holidays + Solar + Heating_Cooling + Wind,37.985215035138914,37.416010596864346,False,False,1.4984894458225784,True
+Daily,Heating_Cooling,Energy + Temperature,Energy + Temperature + Heating_Cooling,37.03658583030881,32.901458044312996,False,True,11.164981040481978,True
+Daily,Heating_Cooling,Energy + Temperature + Wind,Energy + Temperature + Heating_Cooling + Wind,37.055973858630914,32.95711838281531,False,True,11.06125422975739,True
+Daily,Heating_Cooling,Energy + Temperature + Solar,Energy + Temperature + Solar + Heating_Cooling,36.98905390238599,33.024872008479726,False,True,10.717175693024563,True
+Daily,Heating_Cooling,Energy + Temperature + Solar + Wind,Energy + Temperature + Solar + Heating_Cooling + Wind,37.026683618493564,33.11434875076911,False,True,10.566257858887411,True
+Daily,Heating_Cooling,Energy + Temperature + Holidays,Energy + Temperature + Holidays + Heating_Cooling,37.06474787770091,32.978186746998965,False,True,11.025465879832744,True
+Daily,Heating_Cooling,Energy + Temperature + Holidays + Wind,Energy + Temperature + Holidays + Heating_Cooling + Wind,37.0857734075382,33.031992037879704,False,True,10.93082602083339,True
+Daily,Heating_Cooling,Energy + Temperature + Holidays + Solar,Energy + Temperature + Holidays + Solar + Heating_Cooling,37.026974231775974,33.11880872768197,False,True,10.554914586404616,True
+Daily,Heating_Cooling,Energy + Temperature + Holidays + Solar + Wind,Energy + Temperature + Holidays + Solar + Heating_Cooling + Wind,37.06543201063091,33.20647170703055,False,True,10.41121091612678,True
+Daily,Heating_Cooling,Energy + Temperature + Population,Energy + Temperature + Population + Heating_Cooling,37.490060943859504,36.55755548353428,False,True,2.4873404759774314,True
+Daily,Heating_Cooling,Energy + Temperature + Population + Wind,Energy + Temperature + Population + Heating_Cooling + Wind,37.472031603633205,36.67054881598198,False,True,2.138882663553033,True
+Daily,Heating_Cooling,Energy + Temperature + Population + Solar,Energy + Temperature + Population + Solar + Heating_Cooling,37.3335479621529,36.645547507248914,False,True,1.8428477668435097,True
+Daily,Heating_Cooling,Energy + Temperature + Population + Solar + Wind,Energy + Temperature + Population + Solar + Heating_Cooling + Wind,37.336489631086096,36.77191291077022,False,True,1.5121312311209203,True
+Daily,Heating_Cooling,Energy + Temperature + Population + Holidays,Energy + Temperature + Population + Holidays + Heating_Cooling,37.53474734006861,36.652438311993464,False,True,2.350645976330517,True
+Daily,Heating_Cooling,Energy + Temperature + Population + Holidays + Wind,Energy + Temperature + Population + Holidays + Heating_Cooling + Wind,37.516975548896745,36.78858011034165,False,True,1.9415089513432722,True
+Daily,Heating_Cooling,Energy + Temperature + Population + Holidays + Solar,Energy + Temperature + Population + Holidays + Solar + Heating_Cooling,37.387478115150905,36.7461625225757,False,True,1.7153218802295116,True
+Daily,Heating_Cooling,Energy + Temperature + Population + Holidays + Solar + Wind,Energy + Temperature + Population + Holidays + Solar + Heating_Cooling + Wind,37.38893447300059,36.89981911398474,False,True,1.308182129044222,True
+Daily,Heating_Cooling,Energy + Temperature + Calendar,Energy + Temperature + Calendar + Heating_Cooling,37.04296897476513,32.90161577584884,False,True,11.179863044286531,True
+Daily,Heating_Cooling,Energy + Temperature + Calendar + Wind,Energy + Temperature + Calendar + Heating_Cooling + Wind,37.10013629631968,32.93173973648207,False,True,11.235528965566399,True
+Daily,Heating_Cooling,Energy + Temperature + Calendar + Solar,Energy + Temperature + Calendar + Solar + Heating_Cooling,36.996013488713736,33.12043643489177,False,True,10.475661262812206,True
+Daily,Heating_Cooling,Energy + Temperature + Calendar + Solar + Wind,Energy + Temperature + Calendar + Solar + Heating_Cooling + Wind,37.088113738686744,33.203879439883366,False,True,10.472989611093968,True
+Daily,Heating_Cooling,Energy + Temperature + Calendar + Holidays,Energy + Temperature + Calendar + Holidays + Heating_Cooling,37.10974147944902,33.00813547601601,False,True,11.052639657175833,True
+Daily,Heating_Cooling,Energy + Temperature + Calendar + Holidays + Wind,Energy + Temperature + Calendar + Holidays + Heating_Cooling + Wind,37.16812262909418,33.0251338680877,False,True,11.146618306095077,True
+Daily,Heating_Cooling,Energy + Temperature + Calendar + Holidays + Solar,Energy + Temperature + Calendar + Holidays + Solar + Heating_Cooling,37.078814148568924,33.26058251143871,False,True,10.29760990152264,True
+Daily,Heating_Cooling,Energy + Temperature + Calendar + Holidays + Solar + Wind,Energy + Temperature + Calendar + Holidays + Solar + Heating_Cooling + Wind,37.16650664386583,33.34604285039101,False,True,10.279319038732883,True
+Daily,Heating_Cooling,Energy + Temperature + Calendar + Population,Energy + Temperature + Calendar + Population + Heating_Cooling,37.54261854600102,36.34443248132581,False,True,3.191535676199766,True
+Daily,Heating_Cooling,Energy + Temperature + Calendar + Population + Wind,Energy + Temperature + Calendar + Population + Heating_Cooling + Wind,37.564462434026204,36.64718604278301,False,True,2.4418728015985534,True
+Daily,Heating_Cooling,Energy + Temperature + Calendar + Population + Solar,Energy + Temperature + Calendar + Population + Solar + Heating_Cooling,37.48065337047229,36.49862121519358,False,True,2.620104152326133,True
+Daily,Heating_Cooling,Energy + Temperature + Calendar + Population + Solar + Wind,Energy + Temperature + Calendar + Population + Solar + Heating_Cooling + Wind,37.53140946456807,36.855016913240114,False,True,1.8022039698949037,True
+Daily,Heating_Cooling,Energy + Temperature + Calendar + Population + Holidays,Energy + Temperature + Calendar + Population + Holidays + Heating_Cooling,37.64146344579641,36.466298295899364,False,True,3.12199644306944,True
+Daily,Heating_Cooling,Energy + Temperature + Calendar + Population + Holidays + Wind,Energy + Temperature + Calendar + Population + Holidays + Heating_Cooling + Wind,37.66898399636752,36.80072803923081,False,True,2.3049625050158986,True
+Daily,Heating_Cooling,Energy + Temperature + Calendar + Population + Holidays + Solar,Energy + Temperature + Calendar + Population + Holidays + Solar + Heating_Cooling,37.59358084351552,36.60521220037557,False,True,2.6290888523071683,True
+Daily,Heating_Cooling,Energy + Temperature + Calendar + Population + Holidays + Solar + Wind,Energy + Temperature + Calendar + Population + Holidays + Solar + Heating_Cooling + Wind,37.653594215628246,36.990502415573445,False,True,1.7610318851834397,True
+Daily,Wind,Energy only,Energy + Wind,37.511555677272,37.36847204772047,False,False,0.381438804571413,True
+Daily,Wind,Energy + Heating_Cooling,Energy + Heating_Cooling + Wind,32.8939621880424,32.88071093804146,False,False,0.04028474868788617,True
+Daily,Wind,Energy + Solar,Energy + Solar + Wind,37.421493835456964,37.33878933373859,False,False,0.22100801769707074,True
+Daily,Wind,Energy + Solar + Heating_Cooling,Energy + Solar + Heating_Cooling + Wind,32.878215548015476,32.920553883978606,False,False,-0.12877321733382738,False
+Daily,Wind,Energy + Holidays,Energy + Holidays + Wind,37.53393090147921,37.39442159491157,False,False,0.3716885048193583,True
+Daily,Wind,Energy + Holidays + Heating_Cooling,Energy + Holidays + Heating_Cooling + Wind,32.98980857782486,32.976450750537055,False,False,0.040490769312266695,True
+Daily,Wind,Energy + Holidays + Solar,Energy + Holidays + Solar + Wind,37.453574070542125,37.373415852519756,False,False,0.21402021038471414,True
+Daily,Wind,Energy + Holidays + Solar + Heating_Cooling,Energy + Holidays + Solar + Heating_Cooling + Wind,32.995676985102776,33.036284305461606,False,False,-0.12306860797905265,False
+Daily,Wind,Energy + Population,Energy + Population + Wind,37.72483569353152,37.74438572434243,False,False,-0.05182270631933838,False
+Daily,Wind,Energy + Population + Heating_Cooling,Energy + Population + Heating_Cooling + Wind,36.864380648123166,37.031070572072295,False,False,-0.4521706889374123,False
+Daily,Wind,Energy + Population + Solar,Energy + Population + Solar + Wind,37.63985200615232,37.669999562633,False,False,-0.08009477953249478,False
+Daily,Wind,Energy + Population + Solar + Heating_Cooling,Energy + Population + Solar + Heating_Cooling + Wind,36.95383126885617,37.17463929312371,False,False,-0.597524036577048,False
+Daily,Wind,Energy + Population + Holidays,Energy + Population + Holidays + Wind,37.752606618570454,37.775216428200785,False,False,-0.059889400111541,False
+Daily,Wind,Energy + Population + Holidays + Heating_Cooling,Energy + Population + Holidays + Heating_Cooling + Wind,36.96187955908308,37.14127627345139,False,False,-0.4853560384599646,False
+Daily,Wind,Energy + Population + Holidays + Solar,Energy + Population + Holidays + Solar + Wind,37.68448252908118,37.71436759296386,False,False,-0.07930336806301715,False
+Daily,Wind,Energy + Population + Holidays + Solar + Heating_Cooling,Energy + Population + Holidays + Solar + Heating_Cooling + Wind,37.07611766269404,37.311601120254124,False,False,-0.635135155472412,False
+Daily,Wind,Energy + Calendar,Energy + Calendar + Wind,37.512872443839946,37.47136598862917,False,False,0.11064589967861868,True
+Daily,Wind,Energy + Calendar + Heating_Cooling,Energy + Calendar + Heating_Cooling + Wind,32.91860050733218,32.926655391865914,False,False,-0.024469097742902495,False
+Daily,Wind,Energy + Calendar + Solar,Energy + Calendar + Solar + Wind,37.53708833153264,37.52084662470263,False,False,0.043268424781804454,True
+Daily,Wind,Energy + Calendar + Solar + Heating_Cooling,Energy + Calendar + Solar + Heating_Cooling + Wind,32.981325457811124,33.02213867445154,False,False,-0.12374644158138232,False
+Daily,Wind,Energy + Calendar + Holidays,Energy + Calendar + Holidays + Wind,37.578753888117504,37.54948185361349,False,False,0.07789517074238812,True
+Daily,Wind,Energy + Calendar + Holidays + Heating_Cooling,Energy + Calendar + Holidays + Heating_Cooling + Wind,33.03716655036047,33.04436395095191,False,False,-0.021785768402604145,False
+Daily,Wind,Energy + Calendar + Holidays + Solar,Energy + Calendar + Holidays + Solar + Wind,37.62007349098038,37.61468491822386,False,False,0.014323663556412208,True
+Daily,Wind,Energy + Calendar + Holidays + Solar + Heating_Cooling,Energy + Calendar + Holidays + Solar + Heating_Cooling + Wind,33.120152418332275,33.16257478867747,False,False,-0.12808627753087207,False
+Daily,Wind,Energy + Calendar + Population,Energy + Calendar + Population + Wind,37.776909839330536,37.81751932322538,False,False,-0.10749816241604823,False
+Daily,Wind,Energy + Calendar + Population + Heating_Cooling,Energy + Calendar + Population + Heating_Cooling + Wind,36.7222091580885,37.114386110586345,False,False,-1.0679557725122861,False
+Daily,Wind,Energy + Calendar + Population + Solar,Energy + Calendar + Population + Solar + Wind,37.87723346118131,37.88450269789155,False,False,-0.019191572472382883,False
+Daily,Wind,Energy + Calendar + Population + Solar + Heating_Cooling,Energy + Calendar + Population + Solar + Heating_Cooling + Wind,36.89127757088551,37.27603964204581,False,False,-1.0429621756009773,False
+Daily,Wind,Energy + Calendar + Population + Holidays,Energy + Calendar + Population + Holidays + Wind,37.84973839242494,37.90194498451122,False,False,-0.1379311834206152,False
+Daily,Wind,Energy + Calendar + Population + Holidays + Heating_Cooling,Energy + Calendar + Population + Holidays + Heating_Cooling + Wind,36.8441643581654,37.26545698105743,False,False,-1.1434446410471122,False
+Daily,Wind,Energy + Calendar + Population + Holidays + Solar,Energy + Calendar + Population + Holidays + Solar + Wind,37.975378853861116,37.985215035138914,False,False,-0.02590146978032841,False
+Daily,Wind,Energy + Calendar + Population + Holidays + Solar + Heating_Cooling,Energy + Calendar + Population + Holidays + Solar + Heating_Cooling + Wind,37.0102309853098,37.416010596864346,False,False,-1.09639848428832,False
+Daily,Wind,Energy + Temperature,Energy + Temperature + Wind,37.03658583030881,37.055973858630914,False,False,-0.052348314207295785,False
+Daily,Wind,Energy + Temperature + Heating_Cooling,Energy + Temperature + Heating_Cooling + Wind,32.901458044312996,32.95711838281531,False,False,-0.16917286287844208,False
+Daily,Wind,Energy + Temperature + Solar,Energy + Temperature + Solar + Wind,36.98905390238599,37.026683618493564,False,False,-0.10173203187861672,False
+Daily,Wind,Energy + Temperature + Solar + Heating_Cooling,Energy + Temperature + Solar + Heating_Cooling + Wind,33.024872008479726,33.11434875076911,False,False,-0.27093743850516727,False
+Daily,Wind,Energy + Temperature + Holidays,Energy + Temperature + Holidays + Wind,37.06474787770091,37.0857734075382,False,False,-0.05672648821641668,False
+Daily,Wind,Energy + Temperature + Holidays + Heating_Cooling,Energy + Temperature + Holidays + Heating_Cooling + Wind,32.978186746998965,33.031992037879704,False,False,-0.16315418216750507,False
+Daily,Wind,Energy + Temperature + Holidays + Solar,Energy + Temperature + Holidays + Solar + Wind,37.026974231775974,37.06543201063091,False,False,-0.10386422237529135,False
+Daily,Wind,Energy + Temperature + Holidays + Solar + Heating_Cooling,Energy + Temperature + Holidays + Solar + Heating_Cooling + Wind,33.11880872768197,33.20647170703055,False,False,-0.2646924292156286,False
+Daily,Wind,Energy + Temperature + Population,Energy + Temperature + Population + Wind,37.490060943859504,37.472031603633205,False,False,0.04809098671057778,True
+Daily,Wind,Energy + Temperature + Population + Heating_Cooling,Energy + Temperature + Population + Heating_Cooling + Wind,36.55755548353428,36.67054881598198,False,False,-0.3090833918000716,False
+Daily,Wind,Energy + Temperature + Population + Solar,Energy + Temperature + Population + Solar + Wind,37.3335479621529,37.336489631086096,False,False,-0.007879425058070636,False
+Daily,Wind,Energy + Temperature + Population + Solar + Heating_Cooling,Energy + Temperature + Population + Solar + Heating_Cooling + Wind,36.645547507248914,36.77191291077022,False,False,-0.3448315337526573,False
+Daily,Wind,Energy + Temperature + Population + Holidays,Energy + Temperature + Population + Holidays + Wind,37.53474734006861,37.516975548896745,False,False,0.047347571067558034,True
+Daily,Wind,Energy + Temperature + Population + Holidays + Heating_Cooling,Energy + Temperature + Population + Holidays + Heating_Cooling + Wind,36.652438311993464,36.78858011034165,False,False,-0.37143994947707415,False
+Daily,Wind,Energy + Temperature + Population + Holidays + Solar,Energy + Temperature + Population + Holidays + Solar + Wind,37.387478115150905,37.38893447300059,False,False,-0.003895309133175175,False
+Daily,Wind,Energy + Temperature + Population + Holidays + Solar + Heating_Cooling,Energy + Temperature + Population + Holidays + Solar + Heating_Cooling + Wind,36.7461625225757,36.89981911398474,False,False,-0.4181568383219255,False
+Daily,Wind,Energy + Temperature + Calendar,Energy + Temperature + Calendar + Wind,37.04296897476513,37.10013629631968,False,False,-0.15432705081899847,False
+Daily,Wind,Energy + Temperature + Calendar + Heating_Cooling,Energy + Temperature + Calendar + Heating_Cooling + Wind,32.90161577584884,32.93173973648207,False,False,-0.0915576938180201,False
+Daily,Wind,Energy + Temperature + Calendar + Solar,Energy + Temperature + Calendar + Solar + Wind,36.996013488713736,37.088113738686744,False,False,-0.24894641689192992,False
+Daily,Wind,Energy + Temperature + Calendar + Solar + Heating_Cooling,Energy + Temperature + Calendar + Solar + Heating_Cooling + Wind,33.12043643489177,33.203879439883366,False,False,-0.25193812030715895,False
+Daily,Wind,Energy + Temperature + Calendar + Holidays,Energy + Temperature + Calendar + Holidays + Wind,37.10974147944902,37.16812262909418,False,False,-0.15732028119217228,False
+Daily,Wind,Energy + Temperature + Calendar + Holidays + Heating_Cooling,Energy + Temperature + Calendar + Holidays + Heating_Cooling + Wind,33.00813547601601,33.0251338680877,False,False,-0.051497583327730835,False
+Daily,Wind,Energy + Temperature + Calendar + Holidays + Solar,Energy + Temperature + Calendar + Holidays + Solar + Wind,37.078814148568924,37.16650664386583,False,False,-0.23650296621012837,False
+Daily,Wind,Energy + Temperature + Calendar + Holidays + Solar + Heating_Cooling,Energy + Temperature + Calendar + Holidays + Solar + Heating_Cooling + Wind,33.26058251143871,33.34604285039101,False,False,-0.25694179866785,False
+Daily,Wind,Energy + Temperature + Calendar + Population,Energy + Temperature + Calendar + Population + Wind,37.54261854600102,37.564462434026204,False,False,-0.05818424199264539,False
+Daily,Wind,Energy + Temperature + Calendar + Population + Heating_Cooling,Energy + Temperature + Calendar + Population + Heating_Cooling + Wind,36.34443248132581,36.64718604278301,False,False,-0.8330122133913082,False
+Daily,Wind,Energy + Temperature + Calendar + Population + Solar,Energy + Temperature + Calendar + Population + Solar + Wind,37.48065337047229,37.53140946456807,False,False,-0.13541944851945376,False
+Daily,Wind,Energy + Temperature + Calendar + Population + Solar + Heating_Cooling,Energy + Temperature + Calendar + Population + Solar + Heating_Cooling + Wind,36.49862121519358,36.855016913240114,False,False,-0.9764634558254867,False
+Daily,Wind,Energy + Temperature + Calendar + Population + Holidays,Energy + Temperature + Calendar + Population + Holidays + Wind,37.64146344579641,37.66898399636752,False,False,-0.07311232893678765,False
+Daily,Wind,Energy + Temperature + Calendar + Population + Holidays + Heating_Cooling,Energy + Temperature + Calendar + Population + Holidays + Heating_Cooling + Wind,36.466298295899364,36.80072803923081,False,False,-0.9170926552999065,False
+Daily,Wind,Energy + Temperature + Calendar + Population + Holidays + Solar,Energy + Temperature + Calendar + Population + Holidays + Solar + Wind,37.59358084351552,37.653594215628246,False,False,-0.1596372858508356,False
+Daily,Wind,Energy + Temperature + Calendar + Population + Holidays + Solar + Heating_Cooling,Energy + Temperature + Calendar + Population + Holidays + Solar + Heating_Cooling + Wind,36.60521220037557,36.990502415573445,False,False,-1.0525556117222117,False

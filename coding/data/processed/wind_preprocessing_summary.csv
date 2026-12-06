@@ -1,0 +1,7 @@
+Task,Period,Original_Rows,Removed_Rows,Final_Rows
+Hourly,train,34875,41,34834
+Hourly,validation,8781,6,8775
+Hourly,test,8752,6,8746
+Daily,train,1438,1,1437
+Daily,validation,363,0,363
+Daily,test,359,0,359

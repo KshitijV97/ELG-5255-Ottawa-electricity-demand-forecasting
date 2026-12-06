@@ -1,0 +1,881 @@
+Task,Configuration,Population,Holidays,Solar,HC,Wind,Feature,Importance
+Hourly,Original,False,False,False,False,False,Demand_t,0.9488088940398725
+Hourly,Original,False,False,False,False,False,Demand_t_minus_1,0.008239321559419064
+Hourly,Original,False,False,False,False,False,Demand_t_minus_24,0.0012087764290194
+Hourly,Original,False,False,False,False,False,Demand_t_minus_168,0.001181572312624496
+Hourly,Original,False,False,False,False,False,Temperature_C,0.003469067986851148
+Hourly,Original,False,False,False,False,False,Target_Hour,0.03487309175630861
+Hourly,Original,False,False,False,False,False,DayOfWeek,0.0008452406079198274
+Hourly,Original,False,False,False,False,False,Month,0.0010445303011287284
+Hourly,Original,False,False,False,False,False,IsWeekend,0.0003295050068562305
+Hourly,HC,False,False,False,True,False,Demand_t,0.9487909086744678
+Hourly,HC,False,False,False,True,False,Demand_t_minus_1,0.008247061256005817
+Hourly,HC,False,False,False,True,False,Demand_t_minus_24,0.0011956122011907064
+Hourly,HC,False,False,False,True,False,Demand_t_minus_168,0.001163630797193109
+Hourly,HC,False,False,False,True,False,Temperature_C,0.00174800757681721
+Hourly,HC,False,False,False,True,False,Target_Hour,0.03487150509458019
+Hourly,HC,False,False,False,True,False,DayOfWeek,0.0008392105192965768
+Hourly,HC,False,False,False,True,False,Month,0.0010329364158980527
+Hourly,HC,False,False,False,True,False,IsWeekend,0.0003319090392634797
+Hourly,HC,False,False,False,True,False,HDH,0.0010980200212158432
+Hourly,HC,False,False,False,True,False,CDH,0.000681198404071142
+Hourly,Holidays,False,True,False,False,False,Demand_t,0.9488049694690286
+Hourly,Holidays,False,True,False,False,False,Demand_t_minus_1,0.00823281264385813
+Hourly,Holidays,False,True,False,False,False,Demand_t_minus_24,0.001199361034745286
+Hourly,Holidays,False,True,False,False,False,Demand_t_minus_168,0.0011672699440385924
+Hourly,Holidays,False,True,False,False,False,Temperature_C,0.0034592186294189983
+Hourly,Holidays,False,True,False,False,False,Target_Hour,0.034856915905038394
+Hourly,Holidays,False,True,False,False,False,DayOfWeek,0.0008382173146381471
+Hourly,Holidays,False,True,False,False,False,Month,0.0010508975169053647
+Hourly,Holidays,False,True,False,False,False,IsWeekend,0.00033393551956274433
+Hourly,Holidays,False,True,False,False,False,IsHoliday,5.6402022765834526e-05
+Hourly,Population,True,False,False,False,False,Demand_t,0.9487151674948135
+Hourly,Population,True,False,False,False,False,Demand_t_minus_1,0.008202225110359241
+Hourly,Population,True,False,False,False,False,Demand_t_minus_24,0.0011581164472885366
+Hourly,Population,True,False,False,False,False,Demand_t_minus_168,0.001127444046362439
+Hourly,Population,True,False,False,False,False,Temperature_C,0.0034000490752836175
+Hourly,Population,True,False,False,False,False,Target_Hour,0.03483427497825488
+Hourly,Population,True,False,False,False,False,DayOfWeek,0.0008168775677316467
+Hourly,Population,True,False,False,False,False,Month,0.0010143089222512255
+Hourly,Population,True,False,False,False,False,IsWeekend,0.00033510613806671426
+Hourly,Population,True,False,False,False,False,Population,0.0003964302195879944
+Hourly,Solar,False,False,True,False,False,Demand_t,0.9477496805374108
+Hourly,Solar,False,False,True,False,False,Demand_t_minus_1,0.0056148651714481605
+Hourly,Solar,False,False,True,False,False,Demand_t_minus_24,0.0009269258129392272
+Hourly,Solar,False,False,True,False,False,Demand_t_minus_168,0.000890881753042868
+Hourly,Solar,False,False,True,False,False,Temperature_C,0.0035626315357783255
+Hourly,Solar,False,False,True,False,False,Target_Hour,0.033751188509421506
+Hourly,Solar,False,False,True,False,False,DayOfWeek,0.0007248075475914145
+Hourly,Solar,False,False,True,False,False,Month,0.0006377335306537862
+Hourly,Solar,False,False,True,False,False,IsWeekend,0.0003441842475449459
+Hourly,Solar,False,False,True,False,False,Solar_Radiation_t_minus_1,0.001391472549025562
+Hourly,Solar,False,False,True,False,False,Solar_Radiation_t_minus_24,0.0009856412211410562
+Hourly,Solar,False,False,True,False,False,Solar_Radiation_t_minus_168,0.0034199875840023133
+Hourly,Wind,False,False,False,False,True,Demand_t,0.9484232431890414
+Hourly,Wind,False,False,False,False,True,Demand_t_minus_1,0.00797773254513026
+Hourly,Wind,False,False,False,False,True,Demand_t_minus_24,0.0009394872954798462
+Hourly,Wind,False,False,False,False,True,Demand_t_minus_168,0.0009177286209668847
+Hourly,Wind,False,False,False,False,True,Temperature_C,0.0031211779061059847
+Hourly,Wind,False,False,False,False,True,Target_Hour,0.03465501773117424
+Hourly,Wind,False,False,False,False,True,DayOfWeek,0.0007088318217634404
+Hourly,Wind,False,False,False,False,True,Month,0.0008836223845992366
+Hourly,Wind,False,False,False,False,True,IsWeekend,0.00032544461706840693
+Hourly,Wind,False,False,False,False,True,Wind_Speed_t,0.0007239036520654464
+Hourly,Wind,False,False,False,False,True,Wind_Speed_t_minus_24,0.0006606426931556372
+Hourly,Wind,False,False,False,False,True,Wind_Speed_t_minus_168,0.0006631675434494112
+Hourly,HC + Wind,False,False,False,True,True,Demand_t,0.9484125005368687
+Hourly,HC + Wind,False,False,False,True,True,Demand_t_minus_1,0.007981101868578705
+Hourly,HC + Wind,False,False,False,True,True,Demand_t_minus_24,0.000933085020980106
+Hourly,HC + Wind,False,False,False,True,True,Demand_t_minus_168,0.0009155495225270628
+Hourly,HC + Wind,False,False,False,True,True,Temperature_C,0.001555592618006542
+Hourly,HC + Wind,False,False,False,True,True,Target_Hour,0.03465094442303778
+Hourly,HC + Wind,False,False,False,True,True,DayOfWeek,0.0007028258651311259
+Hourly,HC + Wind,False,False,False,True,True,Month,0.0008736789523990613
+Hourly,HC + Wind,False,False,False,True,True,IsWeekend,0.00032990515444474683
+Hourly,HC + Wind,False,False,False,True,True,HDH,0.0009878843663174326
+Hourly,HC + Wind,False,False,False,True,True,CDH,0.000627198911899923
+Hourly,HC + Wind,False,False,False,True,True,Wind_Speed_t,0.0007159845898346714
+Hourly,HC + Wind,False,False,False,True,True,Wind_Speed_t_minus_24,0.0006581486740950616
+Hourly,HC + Wind,False,False,False,True,True,Wind_Speed_t_minus_168,0.0006555994958790546
+Hourly,Holidays + HC,False,True,False,True,False,Demand_t,0.948798251920187
+Hourly,Holidays + HC,False,True,False,True,False,Demand_t_minus_1,0.00822743236154634
+Hourly,Holidays + HC,False,True,False,True,False,Demand_t_minus_24,0.0011929785867404953
+Hourly,Holidays + HC,False,True,False,True,False,Demand_t_minus_168,0.0011590382041140022
+Hourly,Holidays + HC,False,True,False,True,False,Temperature_C,0.0017279711862024374
+Hourly,Holidays + HC,False,True,False,True,False,Target_Hour,0.03485040520828307
+Hourly,Holidays + HC,False,True,False,True,False,DayOfWeek,0.0008190186417009107
+Hourly,Holidays + HC,False,True,False,True,False,Month,0.0010329021010238035
+Hourly,Holidays + HC,False,True,False,True,False,IsWeekend,0.0003486154809602758
+Hourly,Holidays + HC,False,True,False,True,False,IsHoliday,5.619440298314454e-05
+Hourly,Holidays + HC,False,True,False,True,False,HDH,0.001125505818256589
+Hourly,Holidays + HC,False,True,False,True,False,CDH,0.0006616860880019693
+Hourly,Holidays + Solar,False,True,True,False,False,Demand_t,0.9477500283378812
+Hourly,Holidays + Solar,False,True,True,False,False,Demand_t_minus_1,0.005609315730048591
+Hourly,Holidays + Solar,False,True,True,False,False,Demand_t_minus_24,0.0009270709733463859
+Hourly,Holidays + Solar,False,True,True,False,False,Demand_t_minus_168,0.0008829885345242431
+Hourly,Holidays + Solar,False,True,True,False,False,Temperature_C,0.003555476643393187
+Hourly,Holidays + Solar,False,True,True,False,False,Target_Hour,0.03374624877132405
+Hourly,Holidays + Solar,False,True,True,False,False,DayOfWeek,0.0007432464369430142
+Hourly,Holidays + Solar,False,True,True,False,False,Month,0.0006343641836414112
+Hourly,Holidays + Solar,False,True,True,False,False,IsWeekend,0.00032194609121669694
+Hourly,Holidays + Solar,False,True,True,False,False,IsHoliday,4.698385729057769e-05
+Hourly,Holidays + Solar,False,True,True,False,False,Solar_Radiation_t_minus_1,0.0013868957386141264
+Hourly,Holidays + Solar,False,True,True,False,False,Solar_Radiation_t_minus_24,0.000980961133684762
+Hourly,Holidays + Solar,False,True,True,False,False,Solar_Radiation_t_minus_168,0.0034144735680915325
+Hourly,Holidays + Wind,False,True,False,False,True,Demand_t,0.948422382714615
+Hourly,Holidays + Wind,False,True,False,False,True,Demand_t_minus_1,0.007974705973420395
+Hourly,Holidays + Wind,False,True,False,False,True,Demand_t_minus_24,0.0009367552862813113
+Hourly,Holidays + Wind,False,True,False,False,True,Demand_t_minus_168,0.0009108464356891977
+Hourly,Holidays + Wind,False,True,False,False,True,Temperature_C,0.003116724117369158
+Hourly,Holidays + Wind,False,True,False,False,True,Target_Hour,0.03463928618181332
+Hourly,Holidays + Wind,False,True,False,False,True,DayOfWeek,0.0007107677685953501
+Hourly,Holidays + Wind,False,True,False,False,True,Month,0.0008847955399647338
+Hourly,Holidays + Wind,False,True,False,False,True,IsWeekend,0.0003197593421047956
+Hourly,Holidays + Wind,False,True,False,False,True,IsHoliday,5.444328404977356e-05
+Hourly,Holidays + Wind,False,True,False,False,True,Wind_Speed_t,0.0007122783676719783
+Hourly,Holidays + Wind,False,True,False,False,True,Wind_Speed_t_minus_24,0.0006599376783229158
+Hourly,Holidays + Wind,False,True,False,False,True,Wind_Speed_t_minus_168,0.0006573173101020045
+Hourly,Population + HC,True,False,False,True,False,Demand_t,0.948709552169515
+Hourly,Population + HC,True,False,False,True,False,Demand_t_minus_1,0.008184111408672498
+Hourly,Population + HC,True,False,False,True,False,Demand_t_minus_24,0.0011487443573046353
+Hourly,Population + HC,True,False,False,True,False,Demand_t_minus_168,0.00112056633665156
+Hourly,Population + HC,True,False,False,True,False,Temperature_C,0.0017099778789144249
+Hourly,Population + HC,True,False,False,True,False,Target_Hour,0.03483208797396361
+Hourly,Population + HC,True,False,False,True,False,DayOfWeek,0.0008105984798711309
+Hourly,Population + HC,True,False,False,True,False,Month,0.0010061633913271849
+Hourly,Population + HC,True,False,False,True,False,IsWeekend,0.00033444901396336666
+Hourly,Population + HC,True,False,False,True,False,Population,0.0003933554478048267
+Hourly,Population + HC,True,False,False,True,False,HDH,0.0010787102049818061
+Hourly,Population + HC,True,False,False,True,False,CDH,0.0006716833370297703
+Hourly,Population + Holidays,True,True,False,False,False,Demand_t,0.9486987579369981
+Hourly,Population + Holidays,True,True,False,False,False,Demand_t_minus_1,0.008196172412572254
+Hourly,Population + Holidays,True,True,False,False,False,Demand_t_minus_24,0.0011530895874353475
+Hourly,Population + Holidays,True,True,False,False,False,Demand_t_minus_168,0.001119917458535604
+Hourly,Population + Holidays,True,True,False,False,False,Temperature_C,0.003391607521943673
+Hourly,Population + Holidays,True,True,False,False,False,Target_Hour,0.03482432466787969
+Hourly,Population + Holidays,True,True,False,False,False,DayOfWeek,0.0008084551500209471
+Hourly,Population + Holidays,True,True,False,False,False,Month,0.001017376260086824
+Hourly,Population + Holidays,True,True,False,False,False,IsWeekend,0.0003388080017938043
+Hourly,Population + Holidays,True,True,False,False,False,Population,0.00039569328648932615
+Hourly,Population + Holidays,True,True,False,False,False,IsHoliday,5.579771624428039e-05
+Hourly,Population + Solar,True,False,True,False,False,Demand_t,0.9476895748456645
+Hourly,Population + Solar,True,False,True,False,False,Demand_t_minus_1,0.005586600864382064
+Hourly,Population + Solar,True,False,True,False,False,Demand_t_minus_24,0.0008912674386939323
+Hourly,Population + Solar,True,False,True,False,False,Demand_t_minus_168,0.0008581018179287985
+Hourly,Population + Solar,True,False,True,False,False,Temperature_C,0.003518963612518601
+Hourly,Population + Solar,True,False,True,False,False,Target_Hour,0.033727639169777376
+Hourly,Population + Solar,True,False,True,False,False,DayOfWeek,0.0007134495747048995
+Hourly,Population + Solar,True,False,True,False,False,Month,0.0006237486632624573
+Hourly,Population + Solar,True,False,True,False,False,IsWeekend,0.0003370938597076564
+Hourly,Population + Solar,True,False,True,False,False,Population,0.0003023576462295642
+Hourly,Population + Solar,True,False,True,False,False,Solar_Radiation_t_minus_1,0.0013726000563004002
+Hourly,Population + Solar,True,False,True,False,False,Solar_Radiation_t_minus_24,0.0009663638310997278
+Hourly,Population + Solar,True,False,True,False,False,Solar_Radiation_t_minus_168,0.0034122386197298674
+Hourly,Population + Wind,True,False,False,False,True,Demand_t,0.9483659939775313
+Hourly,Population + Wind,True,False,False,False,True,Demand_t_minus_1,0.007944902814114219
+Hourly,Population + Wind,True,False,False,False,True,Demand_t_minus_24,0.0009058750961096978
+Hourly,Population + Wind,True,False,False,False,True,Demand_t_minus_168,0.0008863389809023558
+Hourly,Population + Wind,True,False,False,False,True,Temperature_C,0.0030826083348544707
+Hourly,Population + Wind,True,False,False,False,True,Target_Hour,0.03464110515555763
+Hourly,Population + Wind,True,False,False,False,True,DayOfWeek,0.0006839225654384713
+Hourly,Population + Wind,True,False,False,False,True,Month,0.0008653342665833263
+Hourly,Population + Wind,True,False,False,False,True,IsWeekend,0.00033579692078215904
+Hourly,Population + Wind,True,False,False,False,True,Population,0.0003038587065059653
+Hourly,Population + Wind,True,False,False,False,True,Wind_Speed_t,0.0007022735149362946
+Hourly,Population + Wind,True,False,False,False,True,Wind_Speed_t_minus_24,0.0006374296809861062
+Hourly,Population + Wind,True,False,False,False,True,Wind_Speed_t_minus_168,0.0006445599856980112
+Hourly,Solar + HC,False,False,True,True,False,Demand_t,0.9477390725998776
+Hourly,Solar + HC,False,False,True,True,False,Demand_t_minus_1,0.005616885890315361
+Hourly,Solar + HC,False,False,True,True,False,Demand_t_minus_24,0.0009252060327520827
+Hourly,Solar + HC,False,False,True,True,False,Demand_t_minus_168,0.0008785132916577694
+Hourly,Solar + HC,False,False,True,True,False,Temperature_C,0.0018192772437134457
+Hourly,Solar + HC,False,False,True,True,False,Target_Hour,0.03374592349067456
+Hourly,Solar + HC,False,False,True,True,False,DayOfWeek,0.0007246433489086693
+Hourly,Solar + HC,False,False,True,True,False,Month,0.0006321945723185212
+Hourly,Solar + HC,False,False,True,True,False,IsWeekend,0.000337758577008063
+Hourly,Solar + HC,False,False,True,True,False,Solar_Radiation_t_minus_1,0.0013917727027308716
+Hourly,Solar + HC,False,False,True,True,False,Solar_Radiation_t_minus_24,0.0009810260060426782
+Hourly,Solar + HC,False,False,True,True,False,Solar_Radiation_t_minus_168,0.0034149350809816095
+Hourly,Solar + HC,False,False,True,True,False,HDH,0.0010019663124257797
+Hourly,Solar + HC,False,False,True,True,False,CDH,0.0007908248505931838
+Hourly,Solar + Wind,False,False,True,False,True,Demand_t,0.9474679667538614
+Hourly,Solar + Wind,False,False,True,False,True,Demand_t_minus_1,0.005421996885470326
+Hourly,Solar + Wind,False,False,True,False,True,Demand_t_minus_24,0.0007501903499564994
+Hourly,Solar + Wind,False,False,True,False,True,Demand_t_minus_168,0.000720717854433156
+Hourly,Solar + Wind,False,False,True,False,True,Temperature_C,0.003344742362106122
+Hourly,Solar + Wind,False,False,True,False,True,Target_Hour,0.03364630385997091
+Hourly,Solar + Wind,False,False,True,False,True,DayOfWeek,0.0006650420189652995
+Hourly,Solar + Wind,False,False,True,False,True,Month,0.0005502052132938181
+Hourly,Solar + Wind,False,False,True,False,True,IsWeekend,0.0003083764153030202
+Hourly,Solar + Wind,False,False,True,False,True,Solar_Radiation_t_minus_1,0.0012898808815456494
+Hourly,Solar + Wind,False,False,True,False,True,Solar_Radiation_t_minus_24,0.0009005615324603563
+Hourly,Solar + Wind,False,False,True,False,True,Solar_Radiation_t_minus_168,0.0033393448520081946
+Hourly,Solar + Wind,False,False,True,False,True,Wind_Speed_t,0.00056544561104148
+Hourly,Solar + Wind,False,False,True,False,True,Wind_Speed_t_minus_24,0.0005141905885842154
+Hourly,Solar + Wind,False,False,True,False,True,Wind_Speed_t_minus_168,0.0005150348209997395
+Hourly,Holidays + HC + Wind,False,True,False,True,True,Demand_t,0.9484245505762676
+Hourly,Holidays + HC + Wind,False,True,False,True,True,Demand_t_minus_1,0.007955394745610495
+Hourly,Holidays + HC + Wind,False,True,False,True,True,Demand_t_minus_24,0.0009261188848743864
+Hourly,Holidays + HC + Wind,False,True,False,True,True,Demand_t_minus_168,0.000911791532735272
+Hourly,Holidays + HC + Wind,False,True,False,True,True,Temperature_C,0.001550296662405781
+Hourly,Holidays + HC + Wind,False,True,False,True,True,Target_Hour,0.03463481484255268
+Hourly,Holidays + HC + Wind,False,True,False,True,True,DayOfWeek,0.0007112769422951839
+Hourly,Holidays + HC + Wind,False,True,False,True,True,Month,0.0008750496714870854
+Hourly,Holidays + HC + Wind,False,True,False,True,True,IsWeekend,0.0003153945427590372
+Hourly,Holidays + HC + Wind,False,True,False,True,True,IsHoliday,5.370477767783875e-05
+Hourly,Holidays + HC + Wind,False,True,False,True,True,HDH,0.0009789964709629687
+Hourly,Holidays + HC + Wind,False,True,False,True,True,CDH,0.0006417613120380315
+Hourly,Holidays + HC + Wind,False,True,False,True,True,Wind_Speed_t,0.0007109286150533909
+Hourly,Holidays + HC + Wind,False,True,False,True,True,Wind_Speed_t_minus_24,0.0006511745001584295
+Hourly,Holidays + HC + Wind,False,True,False,True,True,Wind_Speed_t_minus_168,0.0006587459231218062
+Hourly,Holidays + Solar + HC,False,True,True,True,False,Demand_t,0.9477528114900536
+Hourly,Holidays + Solar + HC,False,True,True,True,False,Demand_t_minus_1,0.005597424416201887
+Hourly,Holidays + Solar + HC,False,True,True,True,False,Demand_t_minus_24,0.0009159098567345831
+Hourly,Holidays + Solar + HC,False,True,True,True,False,Demand_t_minus_168,0.0008761343992256697
+Hourly,Holidays + Solar + HC,False,True,True,True,False,Temperature_C,0.0018072165809686408
+Hourly,Holidays + Solar + HC,False,True,True,True,False,Target_Hour,0.03375146395776816
+Hourly,Holidays + Solar + HC,False,True,True,True,False,DayOfWeek,0.0007441689594452805
+Hourly,Holidays + Solar + HC,False,True,True,True,False,Month,0.0006260903920233389
+Hourly,Holidays + Solar + HC,False,True,True,True,False,IsWeekend,0.000317533778262975
+Hourly,Holidays + Solar + HC,False,True,True,True,False,IsHoliday,4.644725696501765e-05
+Hourly,Holidays + Solar + HC,False,True,True,True,False,Solar_Radiation_t_minus_1,0.0013767133251045087
+Hourly,Holidays + Solar + HC,False,True,True,True,False,Solar_Radiation_t_minus_24,0.0009713171074376226
+Hourly,Holidays + Solar + HC,False,True,True,True,False,Solar_Radiation_t_minus_168,0.0034148176817542088
+Hourly,Holidays + Solar + HC,False,True,True,True,False,HDH,0.0010334644882438783
+Hourly,Holidays + Solar + HC,False,True,True,True,False,CDH,0.0007684863098106004
+Hourly,Holidays + Solar + Wind,False,True,True,False,True,Demand_t,0.9474595143642867
+Hourly,Holidays + Solar + Wind,False,True,True,False,True,Demand_t_minus_1,0.0054289641254658206
+Hourly,Holidays + Solar + Wind,False,True,True,False,True,Demand_t_minus_24,0.0007452397361132561
+Hourly,Holidays + Solar + Wind,False,True,True,False,True,Demand_t_minus_168,0.000718481745086474
+Hourly,Holidays + Solar + Wind,False,True,True,False,True,Temperature_C,0.003338353914585106
+Hourly,Holidays + Solar + Wind,False,True,True,False,True,Target_Hour,0.03364595652023217
+Hourly,Holidays + Solar + Wind,False,True,True,False,True,DayOfWeek,0.0006448314702731367
+Hourly,Holidays + Solar + Wind,False,True,True,False,True,Month,0.0005517565904524204
+Hourly,Holidays + Solar + Wind,False,True,True,False,True,IsWeekend,0.0003265305939073151
+Hourly,Holidays + Solar + Wind,False,True,True,False,True,IsHoliday,4.3375411981137895e-05
+Hourly,Holidays + Solar + Wind,False,True,True,False,True,Solar_Radiation_t_minus_1,0.0012803802360680525
+Hourly,Holidays + Solar + Wind,False,True,True,False,True,Solar_Radiation_t_minus_24,0.00089859442760276
+Hourly,Holidays + Solar + Wind,False,True,True,False,True,Solar_Radiation_t_minus_168,0.003331093902638668
+Hourly,Holidays + Solar + Wind,False,True,True,False,True,Wind_Speed_t,0.0005606021345758138
+Hourly,Holidays + Solar + Wind,False,True,True,False,True,Wind_Speed_t_minus_24,0.0005115212007791532
+Hourly,Holidays + Solar + Wind,False,True,True,False,True,Wind_Speed_t_minus_168,0.0005148036259519855
+Hourly,Population + HC + Wind,True,False,False,True,True,Demand_t,0.9483602957972181
+Hourly,Population + HC + Wind,True,False,False,True,True,Demand_t_minus_1,0.007943640399230782
+Hourly,Population + HC + Wind,True,False,False,True,True,Demand_t_minus_24,0.0009023433205915486
+Hourly,Population + HC + Wind,True,False,False,True,True,Demand_t_minus_168,0.000882418057018487
+Hourly,Population + HC + Wind,True,False,False,True,True,Temperature_C,0.0015174827420221142
+Hourly,Population + HC + Wind,True,False,False,True,True,Target_Hour,0.03462989647429806
+Hourly,Population + HC + Wind,True,False,False,True,True,DayOfWeek,0.0007025360746088065
+Hourly,Population + HC + Wind,True,False,False,True,True,Month,0.000855946300690753
+Hourly,Population + HC + Wind,True,False,False,True,True,IsWeekend,0.0003115556230104763
+Hourly,Population + HC + Wind,True,False,False,True,True,Population,0.00030159479823018093
+Hourly,Population + HC + Wind,True,False,False,True,True,HDH,0.0009857410376430033
+Hourly,Population + HC + Wind,True,False,False,True,True,CDH,0.0006333348026583301
+Hourly,Population + HC + Wind,True,False,False,True,True,Wind_Speed_t,0.0007007769642656503
+Hourly,Population + HC + Wind,True,False,False,True,True,Wind_Speed_t_minus_24,0.0006355828316543487
+Hourly,Population + HC + Wind,True,False,False,True,True,Wind_Speed_t_minus_168,0.0006368547768592452
+Hourly,Population + Holidays + HC,True,True,False,True,False,Demand_t,0.9487029019942814
+Hourly,Population + Holidays + HC,True,True,False,True,False,Demand_t_minus_1,0.008178983949878045
+Hourly,Population + Holidays + HC,True,True,False,True,False,Demand_t_minus_24,0.0011442476683588899
+Hourly,Population + Holidays + HC,True,True,False,True,False,Demand_t_minus_168,0.0011079644833548307
+Hourly,Population + Holidays + HC,True,True,False,True,False,Temperature_C,0.0016736057551100623
+Hourly,Population + Holidays + HC,True,True,False,True,False,Target_Hour,0.03482148641026165
+Hourly,Population + Holidays + HC,True,True,False,True,False,DayOfWeek,0.0008106107075027334
+Hourly,Population + Holidays + HC,True,True,False,True,False,Month,0.001002617611539824
+Hourly,Population + Holidays + HC,True,True,False,True,False,IsWeekend,0.0003274309593831807
+Hourly,Population + Holidays + HC,True,True,False,True,False,Population,0.00039086845077175055
+Hourly,Population + Holidays + HC,True,True,False,True,False,IsHoliday,5.601195063263998e-05
+Hourly,Population + Holidays + HC,True,True,False,True,False,HDH,0.001098820109377281
+Hourly,Population + Holidays + HC,True,True,False,True,False,CDH,0.0006844499495478222
+Hourly,Population + Holidays + Solar,True,True,True,False,False,Demand_t,0.9476759896332664
+Hourly,Population + Holidays + Solar,True,True,True,False,False,Demand_t_minus_1,0.005582259562116907
+Hourly,Population + Holidays + Solar,True,True,True,False,False,Demand_t_minus_24,0.0008947234515138532
+Hourly,Population + Holidays + Solar,True,True,True,False,False,Demand_t_minus_168,0.0008518242545143824
+Hourly,Population + Holidays + Solar,True,True,True,False,False,Temperature_C,0.0035114203245592644
+Hourly,Population + Holidays + Solar,True,True,True,False,False,Target_Hour,0.033727845854960664
+Hourly,Population + Holidays + Solar,True,True,True,False,False,DayOfWeek,0.000710311406781077
+Hourly,Population + Holidays + Solar,True,True,True,False,False,Month,0.0006214445588413605
+Hourly,Population + Holidays + Solar,True,True,True,False,False,IsWeekend,0.0003365943871621481
+Hourly,Population + Holidays + Solar,True,True,True,False,False,Population,0.0003010248446402458
+Hourly,Population + Holidays + Solar,True,True,True,False,False,IsHoliday,4.5733801912206124e-05
+Hourly,Population + Holidays + Solar,True,True,True,False,False,Solar_Radiation_t_minus_1,0.001361745657460999
+Hourly,Population + Holidays + Solar,True,True,True,False,False,Solar_Radiation_t_minus_24,0.0009754154831704778
+Hourly,Population + Holidays + Solar,True,True,True,False,False,Solar_Radiation_t_minus_168,0.0034036667791001634
+Hourly,Population + Holidays + Wind,True,True,False,False,True,Demand_t,0.9483520765796635
+Hourly,Population + Holidays + Wind,True,True,False,False,True,Demand_t_minus_1,0.007952376801656825
+Hourly,Population + Holidays + Wind,True,True,False,False,True,Demand_t_minus_24,0.000905301883667751
+Hourly,Population + Holidays + Wind,True,True,False,False,True,Demand_t_minus_168,0.0008843207478327053
+Hourly,Population + Holidays + Wind,True,True,False,False,True,Temperature_C,0.003076439140071955
+Hourly,Population + Holidays + Wind,True,True,False,False,True,Target_Hour,0.0346213643758522
+Hourly,Population + Holidays + Wind,True,True,False,False,True,DayOfWeek,0.0007015391469393389
+Hourly,Population + Holidays + Wind,True,True,False,False,True,Month,0.000868936342125066
+Hourly,Population + Holidays + Wind,True,True,False,False,True,IsWeekend,0.00031515466427762005
+Hourly,Population + Holidays + Wind,True,True,False,False,True,Population,0.0003027920673615297
+Hourly,Population + Holidays + Wind,True,True,False,False,True,IsHoliday,5.3622839842715205e-05
+Hourly,Population + Holidays + Wind,True,True,False,False,True,Wind_Speed_t,0.0006914669288397408
+Hourly,Population + Holidays + Wind,True,True,False,False,True,Wind_Speed_t_minus_24,0.0006371637894265426
+Hourly,Population + Holidays + Wind,True,True,False,False,True,Wind_Speed_t_minus_168,0.0006374446924426268
+Hourly,Population + Solar + HC,True,False,True,True,False,Demand_t,0.9476885742254972
+Hourly,Population + Solar + HC,True,False,True,True,False,Demand_t_minus_1,0.005571885261824498
+Hourly,Population + Solar + HC,True,False,True,True,False,Demand_t_minus_24,0.0008871523847437276
+Hourly,Population + Solar + HC,True,False,True,True,False,Demand_t_minus_168,0.0008482181172912436
+Hourly,Population + Solar + HC,True,False,True,True,False,Temperature_C,0.0017783550238550066
+Hourly,Population + Solar + HC,True,False,True,True,False,Target_Hour,0.033728261313255584
+Hourly,Population + Solar + HC,True,False,True,True,False,DayOfWeek,0.0007245299863040683
+Hourly,Population + Solar + HC,True,False,True,True,False,Month,0.0006161842349943378
+Hourly,Population + Solar + HC,True,False,True,True,False,IsWeekend,0.00032484060180493316
+Hourly,Population + Solar + HC,True,False,True,True,False,Population,0.0002995438161889216
+Hourly,Population + Solar + HC,True,False,True,True,False,Solar_Radiation_t_minus_1,0.0013705381191394682
+Hourly,Population + Solar + HC,True,False,True,True,False,Solar_Radiation_t_minus_24,0.0009665719788742148
+Hourly,Population + Solar + HC,True,False,True,True,False,Solar_Radiation_t_minus_168,0.0034025638727566538
+Hourly,Population + Solar + HC,True,False,True,True,False,HDH,0.0009840433454469538
+Hourly,Population + Solar + HC,True,False,True,True,False,CDH,0.0008087377180232109
+Hourly,Population + Solar + Wind,True,False,True,False,True,Demand_t,0.9474073885277265
+Hourly,Population + Solar + Wind,True,False,True,False,True,Demand_t_minus_1,0.005422188555497154
+Hourly,Population + Solar + Wind,True,False,True,False,True,Demand_t_minus_24,0.0007261746316676729
+Hourly,Population + Solar + Wind,True,False,True,False,True,Demand_t_minus_168,0.0007051186866505236
+Hourly,Population + Solar + Wind,True,False,True,False,True,Temperature_C,0.00331643915481107
+Hourly,Population + Solar + Wind,True,False,True,False,True,Target_Hour,0.0336326916113665
+Hourly,Population + Solar + Wind,True,False,True,False,True,DayOfWeek,0.0006437734926261381
+Hourly,Population + Solar + Wind,True,False,True,False,True,Month,0.0005399034552650912
+Hourly,Population + Solar + Wind,True,False,True,False,True,IsWeekend,0.00031930020286867
+Hourly,Population + Solar + Wind,True,False,True,False,True,Population,0.0002413284353148634
+Hourly,Population + Solar + Wind,True,False,True,False,True,Solar_Radiation_t_minus_1,0.0012769299823154432
+Hourly,Population + Solar + Wind,True,False,True,False,True,Solar_Radiation_t_minus_24,0.0008925436556779542
+Hourly,Population + Solar + Wind,True,False,True,False,True,Solar_Radiation_t_minus_168,0.003323011419863944
+Hourly,Population + Solar + Wind,True,False,True,False,True,Wind_Speed_t,0.0005528389729931134
+Hourly,Population + Solar + Wind,True,False,True,False,True,Wind_Speed_t_minus_24,0.0004980266223744484
+Hourly,Population + Solar + Wind,True,False,True,False,True,Wind_Speed_t_minus_168,0.0005023425929809272
+Hourly,Solar + HC + Wind,False,False,True,True,True,Demand_t,0.9474616517107243
+Hourly,Solar + HC + Wind,False,False,True,True,True,Demand_t_minus_1,0.005417837445818405
+Hourly,Solar + HC + Wind,False,False,True,True,True,Demand_t_minus_24,0.0007452307320759037
+Hourly,Solar + HC + Wind,False,False,True,True,True,Demand_t_minus_168,0.0007213886832718486
+Hourly,Solar + HC + Wind,False,False,True,True,True,Temperature_C,0.0017067354107224942
+Hourly,Solar + HC + Wind,False,False,True,True,True,Target_Hour,0.03364106128324708
+Hourly,Solar + HC + Wind,False,False,True,True,True,DayOfWeek,0.0006568758974231953
+Hourly,Solar + HC + Wind,False,False,True,True,True,Month,0.0005479238741540599
+Hourly,Solar + HC + Wind,False,False,True,True,True,IsWeekend,0.0003123243791433867
+Hourly,Solar + HC + Wind,False,False,True,True,True,Solar_Radiation_t_minus_1,0.0012879534384707889
+Hourly,Solar + HC + Wind,False,False,True,True,True,Solar_Radiation_t_minus_24,0.0009007121532707944
+Hourly,Solar + HC + Wind,False,False,True,True,True,Solar_Radiation_t_minus_168,0.0033329176550677036
+Hourly,Solar + HC + Wind,False,False,True,True,True,HDH,0.0009298027656407964
+Hourly,Solar + HC + Wind,False,False,True,True,True,CDH,0.0007504151117798224
+Hourly,Solar + HC + Wind,False,False,True,True,True,Wind_Speed_t,0.0005692847784058673
+Hourly,Solar + HC + Wind,False,False,True,True,True,Wind_Speed_t_minus_24,0.0005045665292196733
+Hourly,Solar + HC + Wind,False,False,True,True,True,Wind_Speed_t_minus_168,0.0005133181515636469
+Hourly,Holidays + Solar + HC + Wind,False,True,True,True,True,Demand_t,0.9474563359415831
+Hourly,Holidays + Solar + HC + Wind,False,True,True,True,True,Demand_t_minus_1,0.005416459601046424
+Hourly,Holidays + Solar + HC + Wind,False,True,True,True,True,Demand_t_minus_24,0.0007393902461336908
+Hourly,Holidays + Solar + HC + Wind,False,True,True,True,True,Demand_t_minus_168,0.0007160803411999648
+Hourly,Holidays + Solar + HC + Wind,False,True,True,True,True,Temperature_C,0.0016814634129747373
+Hourly,Holidays + Solar + HC + Wind,False,True,True,True,True,Target_Hour,0.033642773964460394
+Hourly,Holidays + Solar + HC + Wind,False,True,True,True,True,DayOfWeek,0.0006533502889211837
+Hourly,Holidays + Solar + HC + Wind,False,True,True,True,True,Month,0.0005443283018484524
+Hourly,Holidays + Solar + HC + Wind,False,True,True,True,True,IsWeekend,0.0003151419639601384
+Hourly,Holidays + Solar + HC + Wind,False,True,True,True,True,IsHoliday,4.379054812164619e-05
+Hourly,Holidays + Solar + HC + Wind,False,True,True,True,True,Solar_Radiation_t_minus_1,0.0012743453280257616
+Hourly,Holidays + Solar + HC + Wind,False,True,True,True,True,Solar_Radiation_t_minus_24,0.000901445064486061
+Hourly,Holidays + Solar + HC + Wind,False,True,True,True,True,Solar_Radiation_t_minus_168,0.0033246887597846893
+Hourly,Holidays + Solar + HC + Wind,False,True,True,True,True,HDH,0.0009378821155470726
+Hourly,Holidays + Solar + HC + Wind,False,True,True,True,True,CDH,0.0007682738016583269
+Hourly,Holidays + Solar + HC + Wind,False,True,True,True,True,Wind_Speed_t,0.0005630607080214604
+Hourly,Holidays + Solar + HC + Wind,False,True,True,True,True,Wind_Speed_t_minus_24,0.0005020386939628196
+Hourly,Holidays + Solar + HC + Wind,False,True,True,True,True,Wind_Speed_t_minus_168,0.0005191509182641571
+Hourly,Population + Holidays + HC + Wind,True,True,False,True,True,Demand_t,0.9483534947380965
+Hourly,Population + Holidays + HC + Wind,True,True,False,True,True,Demand_t_minus_1,0.007941109220222786
+Hourly,Population + Holidays + HC + Wind,True,True,False,True,True,Demand_t_minus_24,0.0008987935569782578
+Hourly,Population + Holidays + HC + Wind,True,True,False,True,True,Demand_t_minus_168,0.0008769455134776242
+Hourly,Population + Holidays + HC + Wind,True,True,False,True,True,Temperature_C,0.0015081486044661878
+Hourly,Population + Holidays + HC + Wind,True,True,False,True,True,Target_Hour,0.034618023742796135
+Hourly,Population + Holidays + HC + Wind,True,True,False,True,True,DayOfWeek,0.0006755495071554845
+Hourly,Population + Holidays + HC + Wind,True,True,False,True,True,Month,0.0008545474768985013
+Hourly,Population + Holidays + HC + Wind,True,True,False,True,True,IsWeekend,0.0003362679506965149
+Hourly,Population + Holidays + HC + Wind,True,True,False,True,True,Population,0.00029941902284231814
+Hourly,Population + Holidays + HC + Wind,True,True,False,True,True,IsHoliday,5.357385987276514e-05
+Hourly,Population + Holidays + HC + Wind,True,True,False,True,True,HDH,0.0009860972853296293
+Hourly,Population + Holidays + HC + Wind,True,True,False,True,True,CDH,0.000638799102143896
+Hourly,Population + Holidays + HC + Wind,True,True,False,True,True,Wind_Speed_t,0.0006971697837213028
+Hourly,Population + Holidays + HC + Wind,True,True,False,True,True,Wind_Speed_t_minus_24,0.0006303304961878392
+Hourly,Population + Holidays + HC + Wind,True,True,False,True,True,Wind_Speed_t_minus_168,0.0006317301391142807
+Hourly,Population + Holidays + Solar + HC,True,True,True,True,False,Demand_t,0.9476709288118986
+Hourly,Population + Holidays + Solar + HC,True,True,True,True,False,Demand_t_minus_1,0.005584719763642288
+Hourly,Population + Holidays + Solar + HC,True,True,True,True,False,Demand_t_minus_24,0.0008856471801395407
+Hourly,Population + Holidays + Solar + HC,True,True,True,True,False,Demand_t_minus_168,0.0008453134357562056
+Hourly,Population + Holidays + Solar + HC,True,True,True,True,False,Temperature_C,0.0017881237316685259
+Hourly,Population + Holidays + Solar + HC,True,True,True,True,False,Target_Hour,0.03372299140698977
+Hourly,Population + Holidays + Solar + HC,True,True,True,True,False,DayOfWeek,0.0007161738017526467
+Hourly,Population + Holidays + Solar + HC,True,True,True,True,False,Month,0.0006127888415298259
+Hourly,Population + Holidays + Solar + HC,True,True,True,True,False,IsWeekend,0.0003320498109730098
+Hourly,Population + Holidays + Solar + HC,True,True,True,True,False,Population,0.0002984314598867501
+Hourly,Population + Holidays + Solar + HC,True,True,True,True,False,IsHoliday,4.588112335513197e-05
+Hourly,Population + Holidays + Solar + HC,True,True,True,True,False,Solar_Radiation_t_minus_1,0.0013588427879637644
+Hourly,Population + Holidays + Solar + HC,True,True,True,True,False,Solar_Radiation_t_minus_24,0.0009666068771063221
+Hourly,Population + Holidays + Solar + HC,True,True,True,True,False,Solar_Radiation_t_minus_168,0.003393815826612909
+Hourly,Population + Holidays + Solar + HC,True,True,True,True,False,HDH,0.000989969472688219
+Hourly,Population + Holidays + Solar + HC,True,True,True,True,False,CDH,0.0007877156680363747
+Hourly,Population + Holidays + Solar + Wind,True,True,True,False,True,Demand_t,0.9474139635524802
+Hourly,Population + Holidays + Solar + Wind,True,True,True,False,True,Demand_t_minus_1,0.0054021315390361
+Hourly,Population + Holidays + Solar + Wind,True,True,True,False,True,Demand_t_minus_24,0.000726158596707634
+Hourly,Population + Holidays + Solar + Wind,True,True,True,False,True,Demand_t_minus_168,0.0007008618000691446
+Hourly,Population + Holidays + Solar + Wind,True,True,True,False,True,Temperature_C,0.0033164149778876118
+Hourly,Population + Holidays + Solar + Wind,True,True,True,False,True,Target_Hour,0.03362667698537543
+Hourly,Population + Holidays + Solar + Wind,True,True,True,False,True,DayOfWeek,0.0006368283723701036
+Hourly,Population + Holidays + Solar + Wind,True,True,True,False,True,Month,0.0005396226780690225
+Hourly,Population + Holidays + Solar + Wind,True,True,True,False,True,IsWeekend,0.0003210045623903151
+Hourly,Population + Holidays + Solar + Wind,True,True,True,False,True,Population,0.00024144526171053604
+Hourly,Population + Holidays + Solar + Wind,True,True,True,False,True,IsHoliday,4.3296608602117704e-05
+Hourly,Population + Holidays + Solar + Wind,True,True,True,False,True,Solar_Radiation_t_minus_1,0.001269437625575985
+Hourly,Population + Holidays + Solar + Wind,True,True,True,False,True,Solar_Radiation_t_minus_24,0.0008951430200471205
+Hourly,Population + Holidays + Solar + Wind,True,True,True,False,True,Solar_Radiation_t_minus_168,0.003315328277744551
+Hourly,Population + Holidays + Solar + Wind,True,True,True,False,True,Wind_Speed_t,0.0005517839379813197
+Hourly,Population + Holidays + Solar + Wind,True,True,True,False,True,Wind_Speed_t_minus_24,0.0004931562430200089
+Hourly,Population + Holidays + Solar + Wind,True,True,True,False,True,Wind_Speed_t_minus_168,0.0005067459609326743
+Hourly,Population + Solar + HC + Wind,True,False,True,True,True,Demand_t,0.947411247678416
+Hourly,Population + Solar + HC + Wind,True,False,True,True,True,Demand_t_minus_1,0.005408878227280213
+Hourly,Population + Solar + HC + Wind,True,False,True,True,True,Demand_t_minus_24,0.0007217184123757558
+Hourly,Population + Solar + HC + Wind,True,False,True,True,True,Demand_t_minus_168,0.0006995170617205323
+Hourly,Population + Solar + HC + Wind,True,False,True,True,True,Temperature_C,0.0016593149769578582
+Hourly,Population + Solar + HC + Wind,True,False,True,True,True,Target_Hour,0.03363390017095083
+Hourly,Population + Solar + HC + Wind,True,False,True,True,True,DayOfWeek,0.0006233390177716757
+Hourly,Population + Solar + HC + Wind,True,False,True,True,True,Month,0.0005355737206973211
+Hourly,Population + Solar + HC + Wind,True,False,True,True,True,IsWeekend,0.00033567919196959096
+Hourly,Population + Solar + HC + Wind,True,False,True,True,True,Population,0.00023961068247622223
+Hourly,Population + Solar + HC + Wind,True,False,True,True,True,Solar_Radiation_t_minus_1,0.001270371422563443
+Hourly,Population + Solar + HC + Wind,True,False,True,True,True,Solar_Radiation_t_minus_24,0.0008887843811987831
+Hourly,Population + Solar + HC + Wind,True,False,True,True,True,Solar_Radiation_t_minus_168,0.0033229341861039977
+Hourly,Population + Solar + HC + Wind,True,False,True,True,True,HDH,0.0009369534047127732
+Hourly,Population + Solar + HC + Wind,True,False,True,True,True,CDH,0.0007680446452185027
+Hourly,Population + Solar + HC + Wind,True,False,True,True,True,Wind_Speed_t,0.0005513295846979434
+Hourly,Population + Solar + HC + Wind,True,False,True,True,True,Wind_Speed_t_minus_24,0.0004943744238283713
+Hourly,Population + Solar + HC + Wind,True,False,True,True,True,Wind_Speed_t_minus_168,0.0004984288110601643
+Hourly,All features,True,True,True,True,True,Demand_t,0.9474023409513397
+Hourly,All features,True,True,True,True,True,Demand_t_minus_1,0.005403125028644458
+Hourly,All features,True,True,True,True,True,Demand_t_minus_24,0.0007225645129414197
+Hourly,All features,True,True,True,True,True,Demand_t_minus_168,0.0006993814136943478
+Hourly,All features,True,True,True,True,True,Temperature_C,0.0016461524788346372
+Hourly,All features,True,True,True,True,True,Target_Hour,0.033627417129957995
+Hourly,All features,True,True,True,True,True,DayOfWeek,0.0006355506588474282
+Hourly,All features,True,True,True,True,True,Month,0.0005346564139824757
+Hourly,All features,True,True,True,True,True,IsWeekend,0.0003224145322777243
+Hourly,All features,True,True,True,True,True,Population,0.0002386899285458369
+Hourly,All features,True,True,True,True,True,IsHoliday,4.274707451887784e-05
+Hourly,All features,True,True,True,True,True,Solar_Radiation_t_minus_1,0.0012688718426710217
+Hourly,All features,True,True,True,True,True,Solar_Radiation_t_minus_24,0.0008899833569593605
+Hourly,All features,True,True,True,True,True,Solar_Radiation_t_minus_168,0.0033098107240619465
+Hourly,All features,True,True,True,True,True,HDH,0.000959469630350029
+Hourly,All features,True,True,True,True,True,CDH,0.000753176624855517
+Hourly,All features,True,True,True,True,True,Wind_Speed_t,0.000552966002024734
+Hourly,All features,True,True,True,True,True,Wind_Speed_t_minus_24,0.0004862338920503545
+Hourly,All features,True,True,True,True,True,Wind_Speed_t_minus_168,0.0005044478034419894
+Daily,Original,False,False,False,False,False,Baseload_d,0.7302092936805963
+Daily,Original,False,False,False,False,False,Baseload_d_minus_1,0.013993572741955073
+Daily,Original,False,False,False,False,False,Baseload_d_minus_7,0.02097593244814115
+Daily,Original,False,False,False,False,False,Temperature_Mean_C,0.089039595184387
+Daily,Original,False,False,False,False,False,Temperature_Min_C,0.09453265369680686
+Daily,Original,False,False,False,False,False,Temperature_Max_C,0.03580458575202343
+Daily,Original,False,False,False,False,False,DayOfWeek,0.008028570860356068
+Daily,Original,False,False,False,False,False,Month,0.006419275350069973
+Daily,Original,False,False,False,False,False,IsWeekend,0.000996520285663997
+Daily,HC,False,False,False,True,False,Baseload_d,0.7300002883813356
+Daily,HC,False,False,False,True,False,Baseload_d_minus_1,0.01417688788147356
+Daily,HC,False,False,False,True,False,Baseload_d_minus_7,0.02087947696176653
+Daily,HC,False,False,False,True,False,Temperature_Mean_C,0.044623967629090974
+Daily,HC,False,False,False,True,False,Temperature_Min_C,0.09430355130784915
+Daily,HC,False,False,False,True,False,Temperature_Max_C,0.03520389589551966
+Daily,HC,False,False,False,True,False,DayOfWeek,0.008106064844822408
+Daily,HC,False,False,False,True,False,Month,0.006385354425247635
+Daily,HC,False,False,False,True,False,IsWeekend,0.0008804059094721728
+Daily,HC,False,False,False,True,False,HDD,0.03425949721737326
+Daily,HC,False,False,False,True,False,CDD,0.011180609546049106
+Daily,Holidays,False,True,False,False,False,Baseload_d,0.7300280724240251
+Daily,Holidays,False,True,False,False,False,Baseload_d_minus_1,0.0142830729015616
+Daily,Holidays,False,True,False,False,False,Baseload_d_minus_7,0.020857206587674957
+Daily,Holidays,False,True,False,False,False,Temperature_Mean_C,0.08854719520829708
+Daily,Holidays,False,True,False,False,False,Temperature_Min_C,0.09452100877439337
+Daily,Holidays,False,True,False,False,False,Temperature_Max_C,0.03595078380756393
+Daily,Holidays,False,True,False,False,False,DayOfWeek,0.008164151898951828
+Daily,Holidays,False,True,False,False,False,Month,0.00638093582732751
+Daily,Holidays,False,True,False,False,False,IsWeekend,0.0009490159444253216
+Daily,Holidays,False,True,False,False,False,IsHoliday,0.00031855662577922803
+Daily,Population,True,False,False,False,False,Baseload_d,0.7283872683606004
+Daily,Population,True,False,False,False,False,Baseload_d_minus_1,0.013661745488484995
+Daily,Population,True,False,False,False,False,Baseload_d_minus_7,0.019399988790763423
+Daily,Population,True,False,False,False,False,Temperature_Mean_C,0.08818989412959781
+Daily,Population,True,False,False,False,False,Temperature_Min_C,0.09353684770122067
+Daily,Population,True,False,False,False,False,Temperature_Max_C,0.03498796613371207
+Daily,Population,True,False,False,False,False,DayOfWeek,0.00769173800732162
+Daily,Population,True,False,False,False,False,Month,0.0061683878869680945
+Daily,Population,True,False,False,False,False,IsWeekend,0.0010221491299353272
+Daily,Population,True,False,False,False,False,Population,0.006954014371395432
+Daily,Solar,False,False,True,False,False,Baseload_d,0.7272650611156685
+Daily,Solar,False,False,True,False,False,Baseload_d_minus_1,0.011572841140790711
+Daily,Solar,False,False,True,False,False,Baseload_d_minus_7,0.018881416361131127
+Daily,Solar,False,False,True,False,False,Temperature_Mean_C,0.08615427466368226
+Daily,Solar,False,False,True,False,False,Temperature_Min_C,0.09248500604216668
+Daily,Solar,False,False,True,False,False,Temperature_Max_C,0.03372902028830155
+Daily,Solar,False,False,True,False,False,DayOfWeek,0.007026259552106075
+Daily,Solar,False,False,True,False,False,Month,0.004827842971339176
+Daily,Solar,False,False,True,False,False,IsWeekend,0.0008073039145065812
+Daily,Solar,False,False,True,False,False,Solar_Radiation_Max,0.009188973231831285
+Daily,Solar,False,False,True,False,False,Solar_Radiation_Total,0.008062000718476136
+Daily,Wind,False,False,False,False,True,Baseload_d,0.7240956784916073
+Daily,Wind,False,False,False,False,True,Baseload_d_minus_1,0.010660488113324072
+Daily,Wind,False,False,False,False,True,Baseload_d_minus_7,0.016389114363007523
+Daily,Wind,False,False,False,False,True,Temperature_Mean_C,0.0853398846086793
+Daily,Wind,False,False,False,False,True,Temperature_Min_C,0.08980445663055452
+Daily,Wind,False,False,False,False,True,Temperature_Max_C,0.032676325907264894
+Daily,Wind,False,False,False,False,True,DayOfWeek,0.005777147226826984
+Daily,Wind,False,False,False,False,True,Month,0.004552876907768044
+Daily,Wind,False,False,False,False,True,IsWeekend,0.0007683967619838917
+Daily,Wind,False,False,False,False,True,Wind_Speed_Mean,0.014915733656194842
+Daily,Wind,False,False,False,False,True,Wind_Speed_Min,0.0045803756658260855
+Daily,Wind,False,False,False,False,True,Wind_Speed_Max,0.010439521666962652
+Daily,HC + Wind,False,False,False,True,True,Baseload_d,0.7242517065428214
+Daily,HC + Wind,False,False,False,True,True,Baseload_d_minus_1,0.010345617070297655
+Daily,HC + Wind,False,False,False,True,True,Baseload_d_minus_7,0.01637545705138161
+Daily,HC + Wind,False,False,False,True,True,Temperature_Mean_C,0.04200739963545246
+Daily,HC + Wind,False,False,False,True,True,Temperature_Min_C,0.0895716319901727
+Daily,HC + Wind,False,False,False,True,True,Temperature_Max_C,0.03234829759848139
+Daily,HC + Wind,False,False,False,True,True,DayOfWeek,0.0057505521727635334
+Daily,HC + Wind,False,False,False,True,True,Month,0.0045184113582344915
+Daily,HC + Wind,False,False,False,True,True,IsWeekend,0.0008018599201237044
+Daily,HC + Wind,False,False,False,True,True,HDD,0.03466866317591818
+Daily,HC + Wind,False,False,False,True,True,CDD,0.009422378204029552
+Daily,HC + Wind,False,False,False,True,True,Wind_Speed_Mean,0.015075776554627902
+Daily,HC + Wind,False,False,False,True,True,Wind_Speed_Min,0.004458608765734982
+Daily,HC + Wind,False,False,False,True,True,Wind_Speed_Max,0.010403639959960406
+Daily,Holidays + HC,False,True,False,True,False,Baseload_d,0.7299496620386304
+Daily,Holidays + HC,False,True,False,True,False,Baseload_d_minus_1,0.014309081823896399
+Daily,Holidays + HC,False,True,False,True,False,Baseload_d_minus_7,0.020702652186012468
+Daily,Holidays + HC,False,True,False,True,False,Temperature_Mean_C,0.03963337468243691
+Daily,Holidays + HC,False,True,False,True,False,Temperature_Min_C,0.09414074895048216
+Daily,Holidays + HC,False,True,False,True,False,Temperature_Max_C,0.03564945388504316
+Daily,Holidays + HC,False,True,False,True,False,DayOfWeek,0.00794072938658989
+Daily,Holidays + HC,False,True,False,True,False,Month,0.00638292907488339
+Daily,Holidays + HC,False,True,False,True,False,IsWeekend,0.0010060823936962145
+Daily,Holidays + HC,False,True,False,True,False,IsHoliday,0.000322637374149955
+Daily,Holidays + HC,False,True,False,True,False,HDD,0.03948771159496815
+Daily,Holidays + HC,False,True,False,True,False,CDD,0.010474936609211003
+Daily,Holidays + Solar,False,True,True,False,False,Baseload_d,0.7270394776808256
+Daily,Holidays + Solar,False,True,True,False,False,Baseload_d_minus_1,0.011798557405769797
+Daily,Holidays + Solar,False,True,True,False,False,Baseload_d_minus_7,0.018744968755033793
+Daily,Holidays + Solar,False,True,True,False,False,Temperature_Mean_C,0.08613928105221788
+Daily,Holidays + Solar,False,True,True,False,False,Temperature_Min_C,0.0925771035646174
+Daily,Holidays + Solar,False,True,True,False,False,Temperature_Max_C,0.03341675897237516
+Daily,Holidays + Solar,False,True,True,False,False,DayOfWeek,0.0069721620323746
+Daily,Holidays + Solar,False,True,True,False,False,Month,0.004857702683089989
+Daily,Holidays + Solar,False,True,True,False,False,IsWeekend,0.000889340661422204
+Daily,Holidays + Solar,False,True,True,False,False,IsHoliday,0.00028837234610110574
+Daily,Holidays + Solar,False,True,True,False,False,Solar_Radiation_Max,0.009218518518591031
+Daily,Holidays + Solar,False,True,True,False,False,Solar_Radiation_Total,0.00805775632758137
+Daily,Holidays + Wind,False,True,False,False,True,Baseload_d,0.72406725210054
+Daily,Holidays + Wind,False,True,False,False,True,Baseload_d_minus_1,0.010548485848373425
+Daily,Holidays + Wind,False,True,False,False,True,Baseload_d_minus_7,0.016290605738287937
+Daily,Holidays + Wind,False,True,False,False,True,Temperature_Mean_C,0.0852449702707633
+Daily,Holidays + Wind,False,True,False,False,True,Temperature_Min_C,0.08980762160118598
+Daily,Holidays + Wind,False,True,False,False,True,Temperature_Max_C,0.03275336728688781
+Daily,Holidays + Wind,False,True,False,False,True,DayOfWeek,0.005946149335671261
+Daily,Holidays + Wind,False,True,False,False,True,Month,0.0045937866767869805
+Daily,Holidays + Wind,False,True,False,False,True,IsWeekend,0.000699944448391503
+Daily,Holidays + Wind,False,True,False,False,True,IsHoliday,0.00018010317296125958
+Daily,Holidays + Wind,False,True,False,False,True,Wind_Speed_Mean,0.014923516515793952
+Daily,Holidays + Wind,False,True,False,False,True,Wind_Speed_Min,0.0045520709727381314
+Daily,Holidays + Wind,False,True,False,False,True,Wind_Speed_Max,0.01039212603161849
+Daily,Population + HC,True,False,False,True,False,Baseload_d,0.7283133263292462
+Daily,Population + HC,True,False,False,True,False,Baseload_d_minus_1,0.013610786760738377
+Daily,Population + HC,True,False,False,True,False,Baseload_d_minus_7,0.019595089700310295
+Daily,Population + HC,True,False,False,True,False,Temperature_Mean_C,0.039603877912489656
+Daily,Population + HC,True,False,False,True,False,Temperature_Min_C,0.0932996997078135
+Daily,Population + HC,True,False,False,True,False,Temperature_Max_C,0.03437002250805568
+Daily,Population + HC,True,False,False,True,False,DayOfWeek,0.0075971691591736785
+Daily,Population + HC,True,False,False,True,False,Month,0.006155775920122556
+Daily,Population + HC,True,False,False,True,False,IsWeekend,0.0009749629692327163
+Daily,Population + HC,True,False,False,True,False,Population,0.006854797667079666
+Daily,Population + HC,True,False,False,True,False,HDD,0.03911228440577374
+Daily,Population + HC,True,False,False,True,False,CDD,0.010512206959964075
+Daily,Population + Holidays,True,True,False,False,False,Baseload_d,0.7284571735829176
+Daily,Population + Holidays,True,True,False,False,False,Baseload_d_minus_1,0.013446412952113549
+Daily,Population + Holidays,True,True,False,False,False,Baseload_d_minus_7,0.019536185178512327
+Daily,Population + Holidays,True,True,False,False,False,Temperature_Mean_C,0.08801824638367454
+Daily,Population + Holidays,True,True,False,False,False,Temperature_Min_C,0.09345999082600893
+Daily,Population + Holidays,True,True,False,False,False,Temperature_Max_C,0.035009533231051236
+Daily,Population + Holidays,True,True,False,False,False,DayOfWeek,0.007579957858636527
+Daily,Population + Holidays,True,True,False,False,False,Month,0.006245788045293788
+Daily,Population + Holidays,True,True,False,False,False,IsWeekend,0.0010392319466512574
+Daily,Population + Holidays,True,True,False,False,False,Population,0.006925915183423762
+Daily,Population + Holidays,True,True,False,False,False,IsHoliday,0.00028156481171641884
+Daily,Population + Solar,True,False,True,False,False,Baseload_d,0.7256241090941523
+Daily,Population + Solar,True,False,True,False,False,Baseload_d_minus_1,0.01146562070330857
+Daily,Population + Solar,True,False,True,False,False,Baseload_d_minus_7,0.01767567028146261
+Daily,Population + Solar,True,False,True,False,False,Temperature_Mean_C,0.08593851628571095
+Daily,Population + Solar,True,False,True,False,False,Temperature_Min_C,0.09165756911940544
+Daily,Population + Solar,True,False,True,False,False,Temperature_Max_C,0.032680947757211025
+Daily,Population + Solar,True,False,True,False,False,DayOfWeek,0.006756684441080163
+Daily,Population + Solar,True,False,True,False,False,Month,0.004606324512330109
+Daily,Population + Solar,True,False,True,False,False,IsWeekend,0.0009342667553192065
+Daily,Population + Solar,True,False,True,False,False,Population,0.006160630582912781
+Daily,Population + Solar,True,False,True,False,False,Solar_Radiation_Max,0.00877832146842105
+Daily,Population + Solar,True,False,True,False,False,Solar_Radiation_Total,0.007721338998685723
+Daily,Population + Wind,True,False,False,False,True,Baseload_d,0.7229520387634518
+Daily,Population + Wind,True,False,False,False,True,Baseload_d_minus_1,0.010182769201024027
+Daily,Population + Wind,True,False,False,False,True,Baseload_d_minus_7,0.015366693989168456
+Daily,Population + Wind,True,False,False,False,True,Temperature_Mean_C,0.0850183605460364
+Daily,Population + Wind,True,False,False,False,True,Temperature_Min_C,0.08958280608260948
+Daily,Population + Wind,True,False,False,False,True,Temperature_Max_C,0.031861170687475085
+Daily,Population + Wind,True,False,False,False,True,DayOfWeek,0.005759392398727926
+Daily,Population + Wind,True,False,False,False,True,Month,0.004341244379002871
+Daily,Population + Wind,True,False,False,False,True,IsWeekend,0.0006756576673452853
+Daily,Population + Wind,True,False,False,False,True,Population,0.005182726431031352
+Daily,Population + Wind,True,False,False,False,True,Wind_Speed_Mean,0.014711582710555445
+Daily,Population + Wind,True,False,False,False,True,Wind_Speed_Min,0.004434439966611121
+Daily,Population + Wind,True,False,False,False,True,Wind_Speed_Max,0.0099311171769609
+Daily,Solar + HC,False,False,True,True,False,Baseload_d,0.7270538796004836
+Daily,Solar + HC,False,False,True,True,False,Baseload_d_minus_1,0.011707486229927202
+Daily,Solar + HC,False,False,True,True,False,Baseload_d_minus_7,0.018844138802398207
+Daily,Solar + HC,False,False,True,True,False,Temperature_Mean_C,0.04381338283568662
+Daily,Solar + HC,False,False,True,True,False,Temperature_Min_C,0.09205923229405746
+Daily,Solar + HC,False,False,True,True,False,Temperature_Max_C,0.032990757885547305
+Daily,Solar + HC,False,False,True,True,False,DayOfWeek,0.007070163217757463
+Daily,Solar + HC,False,False,True,True,False,Month,0.004762033805512645
+Daily,Solar + HC,False,False,True,True,False,IsWeekend,0.0008318374011857353
+Daily,Solar + HC,False,False,True,True,False,Solar_Radiation_Max,0.009274164237614823
+Daily,Solar + HC,False,False,True,True,False,Solar_Radiation_Total,0.008111420793337555
+Daily,Solar + HC,False,False,True,True,False,HDD,0.03432460780850896
+Daily,Solar + HC,False,False,True,True,False,CDD,0.009156895087982307
+Daily,Solar + Wind,False,False,True,False,True,Baseload_d,0.7227030684235538
+Daily,Solar + Wind,False,False,True,False,True,Baseload_d_minus_1,0.009010004668974924
+Daily,Solar + Wind,False,False,True,False,True,Baseload_d_minus_7,0.01480456473472654
+Daily,Solar + Wind,False,False,True,False,True,Temperature_Mean_C,0.08366765749732093
+Daily,Solar + Wind,False,False,True,False,True,Temperature_Min_C,0.08862902513352221
+Daily,Solar + Wind,False,False,True,False,True,Temperature_Max_C,0.0312881460164929
+Daily,Solar + Wind,False,False,True,False,True,DayOfWeek,0.005194034539364126
+Daily,Solar + Wind,False,False,True,False,True,Month,0.003602306724788427
+Daily,Solar + Wind,False,False,True,False,True,IsWeekend,0.0006746907338805993
+Daily,Solar + Wind,False,False,True,False,True,Solar_Radiation_Max,0.006654382709948948
+Daily,Solar + Wind,False,False,True,False,True,Solar_Radiation_Total,0.006103455129396461
+Daily,Solar + Wind,False,False,True,False,True,Wind_Speed_Mean,0.014007822310663836
+Daily,Solar + Wind,False,False,True,False,True,Wind_Speed_Min,0.003998691292385613
+Daily,Solar + Wind,False,False,True,False,True,Wind_Speed_Max,0.009662150084980574
+Daily,Holidays + HC + Wind,False,True,False,True,True,Baseload_d,0.7242667201672918
+Daily,Holidays + HC + Wind,False,True,False,True,True,Baseload_d_minus_1,0.010406984487221806
+Daily,Holidays + HC + Wind,False,True,False,True,True,Baseload_d_minus_7,0.016155179746756766
+Daily,Holidays + HC + Wind,False,True,False,True,True,Temperature_Mean_C,0.04624872603782003
+Daily,Holidays + HC + Wind,False,True,False,True,True,Temperature_Min_C,0.08966029651375204
+Daily,Holidays + HC + Wind,False,True,False,True,True,Temperature_Max_C,0.03211495185373616
+Daily,Holidays + HC + Wind,False,True,False,True,True,DayOfWeek,0.005875926908274007
+Daily,Holidays + HC + Wind,False,True,False,True,True,Month,0.00451907988383472
+Daily,Holidays + HC + Wind,False,True,False,True,True,IsWeekend,0.0006752518698718082
+Daily,Holidays + HC + Wind,False,True,False,True,True,IsHoliday,0.00018504092900846662
+Daily,Holidays + HC + Wind,False,True,False,True,True,HDD,0.02984169002020194
+Daily,Holidays + HC + Wind,False,True,False,True,True,CDD,0.0101806646944339
+Daily,Holidays + HC + Wind,False,True,False,True,True,Wind_Speed_Mean,0.014886517284029994
+Daily,Holidays + HC + Wind,False,True,False,True,True,Wind_Speed_Min,0.0045653792901156455
+Daily,Holidays + HC + Wind,False,True,False,True,True,Wind_Speed_Max,0.010417590313650889
+Daily,Holidays + Solar + HC,False,True,True,True,False,Baseload_d,0.7272618721342303
+Daily,Holidays + Solar + HC,False,True,True,True,False,Baseload_d_minus_1,0.011520905465306182
+Daily,Holidays + Solar + HC,False,True,True,True,False,Baseload_d_minus_7,0.01860234208311888
+Daily,Holidays + Solar + HC,False,True,True,True,False,Temperature_Mean_C,0.04539944748821495
+Daily,Holidays + Solar + HC,False,True,True,True,False,Temperature_Min_C,0.09214708959682931
+Daily,Holidays + Solar + HC,False,True,True,True,False,Temperature_Max_C,0.03317295661822145
+Daily,Holidays + Solar + HC,False,True,True,True,False,DayOfWeek,0.006941955625996853
+Daily,Holidays + Solar + HC,False,True,True,True,False,Month,0.004813896247367281
+Daily,Holidays + Solar + HC,False,True,True,True,False,IsWeekend,0.0009094583353308016
+Daily,Holidays + Solar + HC,False,True,True,True,False,IsHoliday,0.0002866145276625095
+Daily,Holidays + Solar + HC,False,True,True,True,False,Solar_Radiation_Max,0.009272006202996286
+Daily,Holidays + Solar + HC,False,True,True,True,False,Solar_Radiation_Total,0.007887556241468413
+Daily,Holidays + Solar + HC,False,True,True,True,False,HDD,0.03236180254756916
+Daily,Holidays + Solar + HC,False,True,True,True,False,CDD,0.009422096885687618
+Daily,Holidays + Solar + Wind,False,True,True,False,True,Baseload_d,0.722801347929951
+Daily,Holidays + Solar + Wind,False,True,True,False,True,Baseload_d_minus_1,0.008953171979120727
+Daily,Holidays + Solar + Wind,False,True,True,False,True,Baseload_d_minus_7,0.014797389453291414
+Daily,Holidays + Solar + Wind,False,True,True,False,True,Temperature_Mean_C,0.08359070138379864
+Daily,Holidays + Solar + Wind,False,True,True,False,True,Temperature_Min_C,0.0885900148212414
+Daily,Holidays + Solar + Wind,False,True,True,False,True,Temperature_Max_C,0.03127495339653212
+Daily,Holidays + Solar + Wind,False,True,True,False,True,DayOfWeek,0.005084119782494948
+Daily,Holidays + Solar + Wind,False,True,True,False,True,Month,0.003561532807586278
+Daily,Holidays + Solar + Wind,False,True,True,False,True,IsWeekend,0.0007055880325197037
+Daily,Holidays + Solar + Wind,False,True,True,False,True,IsHoliday,0.0001734304238013169
+Daily,Holidays + Solar + Wind,False,True,True,False,True,Solar_Radiation_Max,0.006700824637773938
+Daily,Holidays + Solar + Wind,False,True,True,False,True,Solar_Radiation_Total,0.006101319671991917
+Daily,Holidays + Solar + Wind,False,True,True,False,True,Wind_Speed_Mean,0.013888170797026901
+Daily,Holidays + Solar + Wind,False,True,True,False,True,Wind_Speed_Min,0.003994949504478946
+Daily,Holidays + Solar + Wind,False,True,True,False,True,Wind_Speed_Max,0.009782485378390642
+Daily,Population + HC + Wind,True,False,False,True,True,Baseload_d,0.7229842343652189
+Daily,Population + HC + Wind,True,False,False,True,True,Baseload_d_minus_1,0.010042490813421316
+Daily,Population + HC + Wind,True,False,False,True,True,Baseload_d_minus_7,0.015360581341331985
+Daily,Population + HC + Wind,True,False,False,True,True,Temperature_Mean_C,0.041944651597855424
+Daily,Population + HC + Wind,True,False,False,True,True,Temperature_Min_C,0.08943371680362501
+Daily,Population + HC + Wind,True,False,False,True,True,Temperature_Max_C,0.03153767323207286
+Daily,Population + HC + Wind,True,False,False,True,True,DayOfWeek,0.005643029741367259
+Daily,Population + HC + Wind,True,False,False,True,True,Month,0.004411551373245511
+Daily,Population + HC + Wind,True,False,False,True,True,IsWeekend,0.0006802549457929035
+Daily,Population + HC + Wind,True,False,False,True,True,Population,0.005236615655170403
+Daily,Population + HC + Wind,True,False,False,True,True,HDD,0.03436085682250317
+Daily,Population + HC + Wind,True,False,False,True,True,CDD,0.00948397301096751
+Daily,Population + HC + Wind,True,False,False,True,True,Wind_Speed_Mean,0.014533214739297962
+Daily,Population + HC + Wind,True,False,False,True,True,Wind_Speed_Min,0.00443779964267005
+Daily,Population + HC + Wind,True,False,False,True,True,Wind_Speed_Max,0.009909355915459656
+Daily,Population + Holidays + HC,True,True,False,True,False,Baseload_d,0.7282915189037715
+Daily,Population + Holidays + HC,True,True,False,True,False,Baseload_d_minus_1,0.013494875160582329
+Daily,Population + Holidays + HC,True,True,False,True,False,Baseload_d_minus_7,0.01947361854661823
+Daily,Population + Holidays + HC,True,True,False,True,False,Temperature_Mean_C,0.04821970618269336
+Daily,Population + Holidays + HC,True,True,False,True,False,Temperature_Min_C,0.09343882946965584
+Daily,Population + Holidays + HC,True,True,False,True,False,Temperature_Max_C,0.034148732504436334
+Daily,Population + Holidays + HC,True,True,False,True,False,DayOfWeek,0.007790891786134942
+Daily,Population + Holidays + HC,True,True,False,True,False,Month,0.006152580411621395
+Daily,Population + Holidays + HC,True,True,False,True,False,IsWeekend,0.0009032116921932337
+Daily,Population + Holidays + HC,True,True,False,True,False,Population,0.006875598459599749
+Daily,Population + Holidays + HC,True,True,False,True,False,IsHoliday,0.0002810072659442925
+Daily,Population + Holidays + HC,True,True,False,True,False,HDD,0.030197363707985477
+Daily,Population + Holidays + HC,True,True,False,True,False,CDD,0.010732065908763513
+Daily,Population + Holidays + Solar,True,True,True,False,False,Baseload_d,0.725798174158169
+Daily,Population + Holidays + Solar,True,True,True,False,False,Baseload_d_minus_1,0.011191884661686698
+Daily,Population + Holidays + Solar,True,True,True,False,False,Baseload_d_minus_7,0.017561809122704164
+Daily,Population + Holidays + Solar,True,True,True,False,False,Temperature_Mean_C,0.08601154186198492
+Daily,Population + Holidays + Solar,True,True,True,False,False,Temperature_Min_C,0.09161890714419796
+Daily,Population + Holidays + Solar,True,True,True,False,False,Temperature_Max_C,0.032719695410571216
+Daily,Population + Holidays + Solar,True,True,True,False,False,DayOfWeek,0.006864518204387111
+Daily,Population + Holidays + Solar,True,True,True,False,False,Month,0.0046066106985002036
+Daily,Population + Holidays + Solar,True,True,True,False,False,IsWeekend,0.0008656435551928967
+Daily,Population + Holidays + Solar,True,True,True,False,False,Population,0.006199616254754207
+Daily,Population + Holidays + Solar,True,True,True,False,False,IsHoliday,0.00026353290318885034
+Daily,Population + Holidays + Solar,True,True,True,False,False,Solar_Radiation_Max,0.008500884500532083
+Daily,Population + Holidays + Solar,True,True,True,False,False,Solar_Radiation_Total,0.007797181524130543
+Daily,Population + Holidays + Wind,True,True,False,False,True,Baseload_d,0.7231485500693345
+Daily,Population + Holidays + Wind,True,True,False,False,True,Baseload_d_minus_1,0.009956691447823282
+Daily,Population + Holidays + Wind,True,True,False,False,True,Baseload_d_minus_7,0.01526262775868854
+Daily,Population + Holidays + Wind,True,True,False,False,True,Temperature_Mean_C,0.0850174672717201
+Daily,Population + Holidays + Wind,True,True,False,False,True,Temperature_Min_C,0.08956696566325531
+Daily,Population + Holidays + Wind,True,True,False,False,True,Temperature_Max_C,0.03179986708006896
+Daily,Population + Holidays + Wind,True,True,False,False,True,DayOfWeek,0.005683914379395103
+Daily,Population + Holidays + Wind,True,True,False,False,True,Month,0.0045003630925024825
+Daily,Population + Holidays + Wind,True,True,False,False,True,IsWeekend,0.0007742750685172418
+Daily,Population + Holidays + Wind,True,True,False,False,True,Population,0.005199742394753986
+Daily,Population + Holidays + Wind,True,True,False,False,True,IsHoliday,0.00017169581142589534
+Daily,Population + Holidays + Wind,True,True,False,False,True,Wind_Speed_Mean,0.014445659143619293
+Daily,Population + Holidays + Wind,True,True,False,False,True,Wind_Speed_Min,0.004441480022270625
+Daily,Population + Holidays + Wind,True,True,False,False,True,Wind_Speed_Max,0.010030700796624688
+Daily,Population + Solar + HC,True,False,True,True,False,Baseload_d,0.7258540224388593
+Daily,Population + Solar + HC,True,False,True,True,False,Baseload_d_minus_1,0.010952417764864063
+Daily,Population + Solar + HC,True,False,True,True,False,Baseload_d_minus_7,0.0176251644965736
+Daily,Population + Solar + HC,True,False,True,True,False,Temperature_Mean_C,0.0422808273100664
+Daily,Population + Solar + HC,True,False,True,True,False,Temperature_Min_C,0.09175014077716982
+Daily,Population + Solar + HC,True,False,True,True,False,Temperature_Max_C,0.032197453126334784
+Daily,Population + Solar + HC,True,False,True,True,False,DayOfWeek,0.0067996887573553285
+Daily,Population + Solar + HC,True,False,True,True,False,Month,0.004578455465855934
+Daily,Population + Solar + HC,True,False,True,True,False,IsWeekend,0.0008788245877709757
+Daily,Population + Solar + HC,True,False,True,True,False,Population,0.006150723199053031
+Daily,Population + Solar + HC,True,False,True,True,False,Solar_Radiation_Max,0.008710360571176537
+Daily,Population + Solar + HC,True,False,True,True,False,Solar_Radiation_Total,0.007638925407755174
+Daily,Population + Solar + HC,True,False,True,True,False,HDD,0.03439542636235456
+Daily,Population + Solar + HC,True,False,True,True,False,CDD,0.010187569734810319
+Daily,Population + Solar + Wind,True,False,True,False,True,Baseload_d,0.7218109898845888
+Daily,Population + Solar + Wind,True,False,True,False,True,Baseload_d_minus_1,0.008666849179959274
+Daily,Population + Solar + Wind,True,False,True,False,True,Baseload_d_minus_7,0.013983045032923516
+Daily,Population + Solar + Wind,True,False,True,False,True,Temperature_Mean_C,0.08328843516574361
+Daily,Population + Solar + Wind,True,False,True,False,True,Temperature_Min_C,0.08833748714273156
+Daily,Population + Solar + Wind,True,False,True,False,True,Temperature_Max_C,0.030610733709248637
+Daily,Population + Solar + Wind,True,False,True,False,True,DayOfWeek,0.005113553029403627
+Daily,Population + Solar + Wind,True,False,True,False,True,Month,0.003512992644229286
+Daily,Population + Solar + Wind,True,False,True,False,True,IsWeekend,0.000642367288446883
+Daily,Population + Solar + Wind,True,False,True,False,True,Population,0.004761968376844726
+Daily,Population + Solar + Wind,True,False,True,False,True,Solar_Radiation_Max,0.006543507952572862
+Daily,Population + Solar + Wind,True,False,True,False,True,Solar_Radiation_Total,0.0058988106244342075
+Daily,Population + Solar + Wind,True,False,True,False,True,Wind_Speed_Mean,0.01367357803704416
+Daily,Population + Solar + Wind,True,False,True,False,True,Wind_Speed_Min,0.003912041943983034
+Daily,Population + Solar + Wind,True,False,True,False,True,Wind_Speed_Max,0.009243639987845945
+Daily,Solar + HC + Wind,False,False,True,True,True,Baseload_d,0.7226504492009743
+Daily,Solar + HC + Wind,False,False,True,True,True,Baseload_d_minus_1,0.00903986798052636
+Daily,Solar + HC + Wind,False,False,True,True,True,Baseload_d_minus_7,0.014792195099904766
+Daily,Solar + HC + Wind,False,False,True,True,True,Temperature_Mean_C,0.04104206745714826
+Daily,Solar + HC + Wind,False,False,True,True,True,Temperature_Min_C,0.08850170766704757
+Daily,Solar + HC + Wind,False,False,True,True,True,Temperature_Max_C,0.030828222680139673
+Daily,Solar + HC + Wind,False,False,True,True,True,DayOfWeek,0.005193254794867147
+Daily,Solar + HC + Wind,False,False,True,True,True,Month,0.0035719096836152467
+Daily,Solar + HC + Wind,False,False,True,True,True,IsWeekend,0.0006355180129144496
+Daily,Solar + HC + Wind,False,False,True,True,True,Solar_Radiation_Max,0.006572187583315987
+Daily,Solar + HC + Wind,False,False,True,True,True,Solar_Radiation_Total,0.006104358431162765
+Daily,Solar + HC + Wind,False,False,True,True,True,HDD,0.03379246773039232
+Daily,Solar + HC + Wind,False,False,True,True,True,CDD,0.00981116065028831
+Daily,Solar + HC + Wind,False,False,True,True,True,Wind_Speed_Mean,0.013835550269784811
+Daily,Solar + HC + Wind,False,False,True,True,True,Wind_Speed_Min,0.003936275791136382
+Daily,Solar + HC + Wind,False,False,True,True,True,Wind_Speed_Max,0.009692806966781419
+Daily,Holidays + Solar + HC + Wind,False,True,True,True,True,Baseload_d,0.7225809993485551
+Daily,Holidays + Solar + HC + Wind,False,True,True,True,True,Baseload_d_minus_1,0.009001857527894877
+Daily,Holidays + Solar + HC + Wind,False,True,True,True,True,Baseload_d_minus_7,0.014835720453556295
+Daily,Holidays + Solar + HC + Wind,False,True,True,True,True,Temperature_Mean_C,0.044043386827276286
+Daily,Holidays + Solar + HC + Wind,False,True,True,True,True,Temperature_Min_C,0.08834314079789642
+Daily,Holidays + Solar + HC + Wind,False,True,True,True,True,Temperature_Max_C,0.03069496919040481
+Daily,Holidays + Solar + HC + Wind,False,True,True,True,True,DayOfWeek,0.005164750579220298
+Daily,Holidays + Solar + HC + Wind,False,True,True,True,True,Month,0.0035701843721915065
+Daily,Holidays + Solar + HC + Wind,False,True,True,True,True,IsWeekend,0.0006337328261795109
+Daily,Holidays + Solar + HC + Wind,False,True,True,True,True,IsHoliday,0.00017292137226375103
+Daily,Holidays + Solar + HC + Wind,False,True,True,True,True,Solar_Radiation_Max,0.00658987928984462
+Daily,Holidays + Solar + HC + Wind,False,True,True,True,True,Solar_Radiation_Total,0.006102245630560326
+Daily,Holidays + Solar + HC + Wind,False,True,True,True,True,HDD,0.031566004006626576
+Daily,Holidays + Solar + HC + Wind,False,True,True,True,True,CDD,0.009135998617696768
+Daily,Holidays + Solar + HC + Wind,False,True,True,True,True,Wind_Speed_Mean,0.013834462781224107
+Daily,Holidays + Solar + HC + Wind,False,True,True,True,True,Wind_Speed_Min,0.004017534453740732
+Daily,Holidays + Solar + HC + Wind,False,True,True,True,True,Wind_Speed_Max,0.00971221192486793
+Daily,Population + Holidays + HC + Wind,True,True,False,True,True,Baseload_d,0.7229592613111289
+Daily,Population + Holidays + HC + Wind,True,True,False,True,True,Baseload_d_minus_1,0.010058227147750624
+Daily,Population + Holidays + HC + Wind,True,True,False,True,True,Baseload_d_minus_7,0.015216649042814178
+Daily,Population + Holidays + HC + Wind,True,True,False,True,True,Temperature_Mean_C,0.040661649437617055
+Daily,Population + Holidays + HC + Wind,True,True,False,True,True,Temperature_Min_C,0.08927032878440784
+Daily,Population + Holidays + HC + Wind,True,True,False,True,True,Temperature_Max_C,0.031351279034221004
+Daily,Population + Holidays + HC + Wind,True,True,False,True,True,DayOfWeek,0.005652571586452437
+Daily,Population + Holidays + HC + Wind,True,True,False,True,True,Month,0.004446964511211853
+Daily,Population + Holidays + HC + Wind,True,True,False,True,True,IsWeekend,0.0007263694316134882
+Daily,Population + Holidays + HC + Wind,True,True,False,True,True,Population,0.005172707330278695
+Daily,Population + Holidays + HC + Wind,True,True,False,True,True,IsHoliday,0.00017920964887957545
+Daily,Population + Holidays + HC + Wind,True,True,False,True,True,HDD,0.035206863930135966
+Daily,Population + Holidays + HC + Wind,True,True,False,True,True,CDD,0.010228841642523714
+Daily,Population + Holidays + HC + Wind,True,True,False,True,True,Wind_Speed_Mean,0.014323743931883242
+Daily,Population + Holidays + HC + Wind,True,True,False,True,True,Wind_Speed_Min,0.004478660901159522
+Daily,Population + Holidays + HC + Wind,True,True,False,True,True,Wind_Speed_Max,0.010066672327921746
+Daily,Population + Holidays + Solar + HC,True,True,True,True,False,Baseload_d,0.7258441033709947
+Daily,Population + Holidays + Solar + HC,True,True,True,True,False,Baseload_d_minus_1,0.011011707042694711
+Daily,Population + Holidays + Solar + HC,True,True,True,True,False,Baseload_d_minus_7,0.017626398022691503
+Daily,Population + Holidays + Solar + HC,True,True,True,True,False,Temperature_Mean_C,0.048956270684756706
+Daily,Population + Holidays + Solar + HC,True,True,True,True,False,Temperature_Min_C,0.09158064258893996
+Daily,Population + Holidays + Solar + HC,True,True,True,True,False,Temperature_Max_C,0.032275412979494746
+Daily,Population + Holidays + Solar + HC,True,True,True,True,False,DayOfWeek,0.006829586179842428
+Daily,Population + Holidays + Solar + HC,True,True,True,True,False,Month,0.004628740507693583
+Daily,Population + Holidays + Solar + HC,True,True,True,True,False,IsWeekend,0.0007469186030003947
+Daily,Population + Holidays + Solar + HC,True,True,True,True,False,Population,0.006140577200207395
+Daily,Population + Holidays + Solar + HC,True,True,True,True,False,IsHoliday,0.00026794387366989634
+Daily,Population + Holidays + Solar + HC,True,True,True,True,False,Solar_Radiation_Max,0.008658184637661959
+Daily,Population + Holidays + Solar + HC,True,True,True,True,False,Solar_Radiation_Total,0.007533677189824021
+Daily,Population + Holidays + Solar + HC,True,True,True,True,False,HDD,0.02814516861864299
+Daily,Population + Holidays + Solar + HC,True,True,True,True,False,CDD,0.009754668499884931
+Daily,Population + Holidays + Solar + Wind,True,True,True,False,True,Baseload_d,0.7217674481659155
+Daily,Population + Holidays + Solar + Wind,True,True,True,False,True,Baseload_d_minus_1,0.00862243543526748
+Daily,Population + Holidays + Solar + Wind,True,True,True,False,True,Baseload_d_minus_7,0.01389463801055756
+Daily,Population + Holidays + Solar + Wind,True,True,True,False,True,Temperature_Mean_C,0.08364293951449621
+Daily,Population + Holidays + Solar + Wind,True,True,True,False,True,Temperature_Min_C,0.08821637733436478
+Daily,Population + Holidays + Solar + Wind,True,True,True,False,True,Temperature_Max_C,0.03039809195246692
+Daily,Population + Holidays + Solar + Wind,True,True,True,False,True,DayOfWeek,0.0051770429447149015
+Daily,Population + Holidays + Solar + Wind,True,True,True,False,True,Month,0.0035188292947671723
+Daily,Population + Holidays + Solar + Wind,True,True,True,False,True,IsWeekend,0.0005922222609386405
+Daily,Population + Holidays + Solar + Wind,True,True,True,False,True,Population,0.004746194755213735
+Daily,Population + Holidays + Solar + Wind,True,True,True,False,True,IsHoliday,0.00016808671319185477
+Daily,Population + Holidays + Solar + Wind,True,True,True,False,True,Solar_Radiation_Max,0.006182241451464034
+Daily,Population + Holidays + Solar + Wind,True,True,True,False,True,Solar_Radiation_Total,0.00603329338290404
+Daily,Population + Holidays + Solar + Wind,True,True,True,False,True,Wind_Speed_Mean,0.013700631336930447
+Daily,Population + Holidays + Solar + Wind,True,True,True,False,True,Wind_Speed_Min,0.003939054737505211
+Daily,Population + Holidays + Solar + Wind,True,True,True,False,True,Wind_Speed_Max,0.009400472709301437
+Daily,Population + Solar + HC + Wind,True,False,True,True,True,Baseload_d,0.7216620953709962
+Daily,Population + Solar + HC + Wind,True,False,True,True,True,Baseload_d_minus_1,0.00866845975920585
+Daily,Population + Solar + HC + Wind,True,False,True,True,True,Baseload_d_minus_7,0.014039413231398321
+Daily,Population + Solar + HC + Wind,True,False,True,True,True,Temperature_Mean_C,0.049252114959852496
+Daily,Population + Solar + HC + Wind,True,False,True,True,True,Temperature_Min_C,0.08814571514019261
+Daily,Population + Solar + HC + Wind,True,False,True,True,True,Temperature_Max_C,0.030217023928337514
+Daily,Population + Solar + HC + Wind,True,False,True,True,True,DayOfWeek,0.005066890481685114
+Daily,Population + Solar + HC + Wind,True,False,True,True,True,Month,0.003470175869986792
+Daily,Population + Solar + HC + Wind,True,False,True,True,True,IsWeekend,0.0006683899008970987
+Daily,Population + Solar + HC + Wind,True,False,True,True,True,Population,0.004723752064136347
+Daily,Population + Solar + HC + Wind,True,False,True,True,True,Solar_Radiation_Max,0.006313305212424758
+Daily,Population + Solar + HC + Wind,True,False,True,True,True,Solar_Radiation_Total,0.005915071158641995
+Daily,Population + Solar + HC + Wind,True,False,True,True,True,HDD,0.025335732071444423
+Daily,Population + Solar + HC + Wind,True,False,True,True,True,CDD,0.009616252638932054
+Daily,Population + Solar + HC + Wind,True,False,True,True,True,Wind_Speed_Mean,0.013687591436135647
+Daily,Population + Solar + HC + Wind,True,False,True,True,True,Wind_Speed_Min,0.003906587511679883
+Daily,Population + Solar + HC + Wind,True,False,True,True,True,Wind_Speed_Max,0.009311429264052722
+Daily,All features,True,True,True,True,True,Baseload_d,0.7217000192127921
+Daily,All features,True,True,True,True,True,Baseload_d_minus_1,0.008643215655737307
+Daily,All features,True,True,True,True,True,Baseload_d_minus_7,0.013888595555006262
+Daily,All features,True,True,True,True,True,Temperature_Mean_C,0.04114299383736757
+Daily,All features,True,True,True,True,True,Temperature_Min_C,0.08809183641836944
+Daily,All features,True,True,True,True,True,Temperature_Max_C,0.030110761697708897
+Daily,All features,True,True,True,True,True,DayOfWeek,0.005125980430433629
+Daily,All features,True,True,True,True,True,Month,0.0034786242893623713
+Daily,All features,True,True,True,True,True,IsWeekend,0.0005804847847681368
+Daily,All features,True,True,True,True,True,Population,0.0046968888599028796
+Daily,All features,True,True,True,True,True,IsHoliday,0.0001726652058219614
+Daily,All features,True,True,True,True,True,Solar_Radiation_Max,0.006292798709531512
+Daily,All features,True,True,True,True,True,Solar_Radiation_Total,0.005955299957728256
+Daily,All features,True,True,True,True,True,HDD,0.03331756968577575
+Daily,All features,True,True,True,True,True,CDD,0.009980584627673662
+Daily,All features,True,True,True,True,True,Wind_Speed_Mean,0.013736103207549425
+Daily,All features,True,True,True,True,True,Wind_Speed_Min,0.0039081138750620865
+Daily,All features,True,True,True,True,True,Wind_Speed_Max,0.009177463989408696

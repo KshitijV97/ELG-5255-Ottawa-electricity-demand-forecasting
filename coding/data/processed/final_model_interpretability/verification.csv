@@ -1,0 +1,5 @@
+Task,Model,MAE_MW,Global_SHAP_Observations,Background_Observations,SHAP_Method,Total_Explained_Observations,Max_SHAP_Reconstruction_Error_MW
+Hourly,Linear Regression,20.09723293051111,1000,100,Independent-background Linear SHAP,1003,9.094947017729282e-13
+Hourly,Random Forest,13.468099855171888,1000,0,Tree-path-dependent Tree SHAP,1003,9.117684385273606e-11
+Daily,Linear Regression,33.82510927159962,359,100,Independent-background Linear SHAP,359,2.2737367544323206e-13
+Daily,Random Forest,28.668503393802837,359,0,Tree-path-dependent Tree SHAP,359,2.3874235921539366e-12

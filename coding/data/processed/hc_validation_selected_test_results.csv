@@ -1,0 +1,5 @@
+Task,Model,Configuration,Period,Population,Holidays,Solar,HC,Number_of_Features,Observations,MAE_MW,RMSE_MW,R2,NMAE_Percent
+Daily,Linear Regression,HC,2025 Test,False,False,False,True,10,359,33.58588544113566,44.17387842458887,0.8760472547573228,4.057030671128717
+Daily,Random Forest,Population + Holidays,2025 Test,True,True,False,False,11,359,31.67020206011834,42.64568224957806,0.8844752014268682,3.825624348774036
+Hourly,Linear Regression,Holidays + Solar + HC,2025 Test,False,True,True,True,14,8752,20.093563366666547,26.37370287042891,0.9810315330699753,1.9472617806727055
+Hourly,Random Forest,Population + Holidays + Solar,2025 Test,True,True,True,False,14,8752,13.579289252271247,17.978734427402486,0.9911852855464184,1.3159652415615393

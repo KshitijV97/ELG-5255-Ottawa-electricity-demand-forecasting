@@ -1,0 +1,181 @@
+Task,Configuration,Feature,Importance
+Hourly,Original,Demand_t,0.9488671815677728
+Hourly,Original,Demand_t_minus_1,0.008223798728346577
+Hourly,Original,Demand_t_minus_24,0.0012265047239099823
+Hourly,Original,Demand_t_minus_168,0.001184667621534483
+Hourly,Original,Temperature_C,0.003491932810822584
+Hourly,Original,Target_Hour,0.03478259930095106
+Hourly,Original,DayOfWeek,0.0008440908876575607
+Hourly,Original,Month,0.0010505926862427364
+Hourly,Original,IsWeekend,0.0003286316727622723
+Hourly,Population only,Demand_t,0.9487720603515387
+Hourly,Population only,Demand_t_minus_1,0.00817764362203255
+Hourly,Population only,Demand_t_minus_24,0.0011801541290220356
+Hourly,Population only,Demand_t_minus_168,0.0011275516232221291
+Hourly,Population only,Temperature_C,0.003431724251130152
+Hourly,Population only,Target_Hour,0.03474680541546329
+Hourly,Population only,DayOfWeek,0.0008059181648798218
+Hourly,Population only,Month,0.001022647329418684
+Hourly,Population only,IsWeekend,0.00033814088047281793
+Hourly,Population only,Population,0.0003973542328198415
+Hourly,Holidays only,Demand_t,0.9488643562951065
+Hourly,Holidays only,Demand_t_minus_1,0.008213081432426795
+Hourly,Holidays only,Demand_t_minus_24,0.0012269762513086235
+Hourly,Holidays only,Demand_t_minus_168,0.0011714904532726979
+Hourly,Holidays only,Temperature_C,0.0034836106310562674
+Hourly,Holidays only,Target_Hour,0.034764653492953455
+Hourly,Holidays only,DayOfWeek,0.0008335849959069062
+Hourly,Holidays only,Month,0.0010503101806104726
+Hourly,Holidays only,IsWeekend,0.0003327550089947722
+Hourly,Holidays only,IsHoliday,5.9181258363444884e-05
+Hourly,Solar only,Demand_t,0.9478147289366398
+Hourly,Solar only,Demand_t_minus_1,0.0056137232071484825
+Hourly,Solar only,Demand_t_minus_24,0.0009246866362750241
+Hourly,Solar only,Demand_t_minus_168,0.0009013809433728077
+Hourly,Solar only,Temperature_C,0.0035506129910066703
+Hourly,Solar only,Target_Hour,0.03359264782943091
+Hourly,Solar only,DayOfWeek,0.0007311413045509788
+Hourly,Solar only,Month,0.0006251524916468422
+Hourly,Solar only,IsWeekend,0.0003376756764058258
+Hourly,Solar only,Solar_Radiation_t_minus_1,0.0014346088047767639
+Hourly,Solar only,Solar_Radiation_t_minus_24,0.0009158135310636707
+Hourly,Solar only,Solar_Radiation_t_minus_168,0.0035578276476824185
+Hourly,Population + Holidays,Demand_t,0.9487609135755664
+Hourly,Population + Holidays,Demand_t_minus_1,0.008166036680279857
+Hourly,Population + Holidays,Demand_t_minus_24,0.0011852215375165568
+Hourly,Population + Holidays,Demand_t_minus_168,0.0011230169303332162
+Hourly,Population + Holidays,Temperature_C,0.0034294988962150904
+Hourly,Population + Holidays,Target_Hour,0.03473045858094227
+Hourly,Population + Holidays,DayOfWeek,0.0007975859425128006
+Hourly,Population + Holidays,Month,0.0010136057841708646
+Hourly,Population + Holidays,IsWeekend,0.0003391405582048594
+Hourly,Population + Holidays,Population,0.00039609686551399356
+Hourly,Population + Holidays,IsHoliday,5.842464874407215e-05
+Hourly,Population + Solar,Demand_t,0.9477443024041915
+Hourly,Population + Solar,Demand_t_minus_1,0.005570887233623071
+Hourly,Population + Solar,Demand_t_minus_24,0.0008953312916813654
+Hourly,Population + Solar,Demand_t_minus_168,0.0008634139554228856
+Hourly,Population + Solar,Temperature_C,0.003508248339379011
+Hourly,Population + Solar,Target_Hour,0.03357852246100463
+Hourly,Population + Solar,DayOfWeek,0.0007220133004355452
+Hourly,Population + Solar,Month,0.0006137223919340618
+Hourly,Population + Solar,IsWeekend,0.0003280818211292434
+Hourly,Population + Solar,Population,0.0003080018987764446
+Hourly,Population + Solar,Solar_Radiation_t_minus_1,0.0014126681931690486
+Hourly,Population + Solar,Solar_Radiation_t_minus_24,0.0009076508559418599
+Hourly,Population + Solar,Solar_Radiation_t_minus_168,0.003547155853311258
+Hourly,Holidays + Solar,Demand_t,0.9478164027931576
+Hourly,Holidays + Solar,Demand_t_minus_1,0.0056022625305136384
+Hourly,Holidays + Solar,Demand_t_minus_24,0.0009217386520564118
+Hourly,Holidays + Solar,Demand_t_minus_168,0.000896085781133776
+Hourly,Holidays + Solar,Temperature_C,0.0035432622945359244
+Hourly,Holidays + Solar,Target_Hour,0.033585344013157076
+Hourly,Holidays + Solar,DayOfWeek,0.0007299989035872666
+Hourly,Holidays + Solar,Month,0.0006295716808464764
+Hourly,Holidays + Solar,IsWeekend,0.00033395295760718055
+Hourly,Holidays + Solar,IsHoliday,5.012073694694238e-05
+Hourly,Holidays + Solar,Solar_Radiation_t_minus_1,0.0014245723614413487
+Hourly,Holidays + Solar,Solar_Radiation_t_minus_24,0.0009149481480377569
+Hourly,Holidays + Solar,Solar_Radiation_t_minus_168,0.003551739146978463
+Hourly,All features,Demand_t,0.9477383747920028
+Hourly,All features,Demand_t_minus_1,0.005568513037247221
+Hourly,All features,Demand_t_minus_24,0.0008968552071685262
+Hourly,All features,Demand_t_minus_168,0.0008600556524470749
+Hourly,All features,Temperature_C,0.0035017595915980836
+Hourly,All features,Target_Hour,0.03357631371863712
+Hourly,All features,DayOfWeek,0.0007045302653332005
+Hourly,All features,Month,0.0006146939226064538
+Hourly,All features,IsWeekend,0.0003430630505932735
+Hourly,All features,Population,0.00029952632914167945
+Hourly,All features,IsHoliday,4.9476044204152815e-05
+Hourly,All features,Solar_Radiation_t_minus_1,0.0014069627881613937
+Hourly,All features,Solar_Radiation_t_minus_24,0.0009033696483400452
+Hourly,All features,Solar_Radiation_t_minus_168,0.0035365059525188742
+Daily,Original,Baseload_d,0.7324683350283916
+Daily,Original,Baseload_d_minus_1,0.013942275190199454
+Daily,Original,Baseload_d_minus_7,0.021233410922909226
+Daily,Original,Temperature_Mean_C,0.08772111310951379
+Daily,Original,Temperature_Min_C,0.0918816168124118
+Daily,Original,Temperature_Max_C,0.03686118791293891
+Daily,Original,DayOfWeek,0.00814233983819945
+Daily,Original,Month,0.006749233063171571
+Daily,Original,IsWeekend,0.001000488122264246
+Daily,Population only,Baseload_d,0.7309383833880126
+Daily,Population only,Baseload_d_minus_1,0.013291294414142778
+Daily,Population only,Baseload_d_minus_7,0.019464743738637064
+Daily,Population only,Temperature_Mean_C,0.08727818564289094
+Daily,Population only,Temperature_Min_C,0.09067126947340742
+Daily,Population only,Temperature_Max_C,0.035967284727041485
+Daily,Population only,DayOfWeek,0.0077060841376892794
+Daily,Population only,Month,0.006574796348510665
+Daily,Population only,IsWeekend,0.0009989729068437
+Daily,Population only,Population,0.007108985222823943
+Daily,Holidays only,Baseload_d,0.7322366189972259
+Daily,Holidays only,Baseload_d_minus_1,0.01406854502915781
+Daily,Holidays only,Baseload_d_minus_7,0.02131467372613705
+Daily,Holidays only,Temperature_Mean_C,0.08769841786351233
+Daily,Holidays only,Temperature_Min_C,0.09162818375734383
+Daily,Holidays only,Temperature_Max_C,0.03701632685600075
+Daily,Holidays only,DayOfWeek,0.008049102180134748
+Daily,Holidays only,Month,0.0066994588401886376
+Daily,Holidays only,IsWeekend,0.0010546181094710908
+Daily,Holidays only,IsHoliday,0.00023405464082796532
+Daily,Solar only,Baseload_d,0.7297155494626819
+Daily,Solar only,Baseload_d_minus_1,0.011973119923518342
+Daily,Solar only,Baseload_d_minus_7,0.01890490296980257
+Daily,Solar only,Temperature_Mean_C,0.08533059542607985
+Daily,Solar only,Temperature_Min_C,0.08946163299443928
+Daily,Solar only,Temperature_Max_C,0.03447132146709331
+Daily,Solar only,DayOfWeek,0.007060474321638144
+Daily,Solar only,Month,0.005083384922545105
+Daily,Solar only,IsWeekend,0.0008283045523323251
+Daily,Solar only,Solar_Radiation_Max,0.008998879592247544
+Daily,Solar only,Solar_Radiation_Total,0.008171834367621722
+Daily,Population + Holidays,Baseload_d,0.7310734193265369
+Daily,Population + Holidays,Baseload_d_minus_1,0.013156124724144815
+Daily,Population + Holidays,Baseload_d_minus_7,0.019540614262844713
+Daily,Population + Holidays,Temperature_Mean_C,0.0870511692042161
+Daily,Population + Holidays,Temperature_Min_C,0.09072294650127469
+Daily,Population + Holidays,Temperature_Max_C,0.03598917646657437
+Daily,Population + Holidays,DayOfWeek,0.007793106568347953
+Daily,Population + Holidays,Month,0.006540949837411345
+Daily,Population + Holidays,IsWeekend,0.0008603259169623649
+Daily,Population + Holidays,Population,0.007082710669809819
+Daily,Population + Holidays,IsHoliday,0.00018945652187686882
+Daily,Population + Solar,Baseload_d,0.728546075356819
+Daily,Population + Solar,Baseload_d_minus_1,0.011411229702714186
+Daily,Population + Solar,Baseload_d_minus_7,0.017494132752426422
+Daily,Population + Solar,Temperature_Mean_C,0.08470612372245799
+Daily,Population + Solar,Temperature_Min_C,0.0884872914415719
+Daily,Population + Solar,Temperature_Max_C,0.03452156002087415
+Daily,Population + Solar,DayOfWeek,0.006745833455997269
+Daily,Population + Solar,Month,0.004850416990797178
+Daily,Population + Solar,IsWeekend,0.0007745229294750467
+Daily,Population + Solar,Population,0.006259700741510914
+Daily,Population + Solar,Solar_Radiation_Max,0.008449926209302953
+Daily,Population + Solar,Solar_Radiation_Total,0.007753186676053126
+Daily,Holidays + Solar,Baseload_d,0.7295903008781655
+Daily,Holidays + Solar,Baseload_d_minus_1,0.012137811753737088
+Daily,Holidays + Solar,Baseload_d_minus_7,0.018928585330346828
+Daily,Holidays + Solar,Temperature_Mean_C,0.08535365245167466
+Daily,Holidays + Solar,Temperature_Min_C,0.08920029288808917
+Daily,Holidays + Solar,Temperature_Max_C,0.03460947668515125
+Daily,Holidays + Solar,DayOfWeek,0.0069334208929851746
+Daily,Holidays + Solar,Month,0.004997796343689446
+Daily,Holidays + Solar,IsWeekend,0.0008653912147923953
+Daily,Holidays + Solar,IsHoliday,0.00021875394957286874
+Daily,Holidays + Solar,Solar_Radiation_Max,0.009109789283525151
+Daily,Holidays + Solar,Solar_Radiation_Total,0.008054728328270755
+Daily,All features,Baseload_d,0.7280665872062131
+Daily,All features,Baseload_d_minus_1,0.011942519104052723
+Daily,All features,Baseload_d_minus_7,0.017386724182261344
+Daily,All features,Temperature_Mean_C,0.08485853911146836
+Daily,All features,Temperature_Min_C,0.08840768964076039
+Daily,All features,Temperature_Max_C,0.034362480968374375
+Daily,All features,DayOfWeek,0.006669940495088267
+Daily,All features,Month,0.004903618205570931
+Daily,All features,IsWeekend,0.0008610729218856715
+Daily,All features,Population,0.0061723627177083535
+Daily,All features,IsHoliday,0.00016526993638015403
+Daily,All features,Solar_Radiation_Max,0.00844710074892151
+Daily,All features,Solar_Radiation_Total,0.007756094761314792

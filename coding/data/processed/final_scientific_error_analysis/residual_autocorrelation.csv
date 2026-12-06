@@ -1,0 +1,601 @@
+Task,Model,Lag,Lag_Unit,Matched_Observations,Autocorrelation
+Hourly,Persistence,0,Hours,8746,1.0
+Hourly,Persistence,1,Hours,8733,0.7522401084298528
+Hourly,Persistence,2,Hours,8734,0.49366800676426725
+Hourly,Persistence,3,Hours,8729,0.2755910651324378
+Hourly,Persistence,4,Hours,8728,0.09603070140426001
+Hourly,Persistence,5,Hours,8727,-0.09664941876259209
+Hourly,Persistence,6,Hours,8726,-0.27889934330375704
+Hourly,Persistence,7,Hours,8725,-0.39510964689562195
+Hourly,Persistence,8,Hours,8724,-0.4011495331938396
+Hourly,Persistence,9,Hours,8723,-0.31584814832059
+Hourly,Persistence,10,Hours,8722,-0.23057514830450895
+Hourly,Persistence,11,Hours,8721,-0.23017161512342402
+Hourly,Persistence,12,Hours,8720,-0.2555400250566519
+Hourly,Persistence,13,Hours,8719,-0.2238773355754246
+Hourly,Persistence,14,Hours,8718,-0.22264083101685828
+Hourly,Persistence,15,Hours,8717,-0.305451620418173
+Hourly,Persistence,16,Hours,8716,-0.38854639398272944
+Hourly,Persistence,17,Hours,8715,-0.3765822129605445
+Hourly,Persistence,18,Hours,8714,-0.2594544534115973
+Hourly,Persistence,19,Hours,8713,-0.0757751652281113
+Hourly,Persistence,20,Hours,8712,0.11269713854341647
+Hourly,Persistence,21,Hours,8711,0.28510979397536645
+Hourly,Persistence,22,Hours,8711,0.48319108665952565
+Hourly,Persistence,23,Hours,8710,0.7103213761507386
+Hourly,Persistence,24,Hours,8712,0.8481191435259838
+Hourly,Persistence,25,Hours,8708,0.7103808450818956
+Hourly,Persistence,26,Hours,8707,0.4808166263773956
+Hourly,Persistence,27,Hours,8705,0.2744624078660135
+Hourly,Persistence,28,Hours,8704,0.09754202857779667
+Hourly,Persistence,29,Hours,8703,-0.08923288320528065
+Hourly,Persistence,30,Hours,8702,-0.2683974830425833
+Hourly,Persistence,31,Hours,8701,-0.38344132946590676
+Hourly,Persistence,32,Hours,8700,-0.3889217617087339
+Hourly,Persistence,33,Hours,8699,-0.31004155917694826
+Hourly,Persistence,34,Hours,8698,-0.2292641189559908
+Hourly,Persistence,35,Hours,8697,-0.22825442833418264
+Hourly,Persistence,36,Hours,8696,-0.25434251892344806
+Hourly,Persistence,37,Hours,8695,-0.22264165819244622
+Hourly,Persistence,38,Hours,8694,-0.22031579047914016
+Hourly,Persistence,39,Hours,8693,-0.2983352194631651
+Hourly,Persistence,40,Hours,8692,-0.37482356626523067
+Hourly,Persistence,41,Hours,8691,-0.3648087845665894
+Hourly,Persistence,42,Hours,8690,-0.2500829440595241
+Hourly,Persistence,43,Hours,8689,-0.07251348037919073
+Hourly,Persistence,44,Hours,8688,0.11203251848284763
+Hourly,Persistence,45,Hours,8687,0.284822665255181
+Hourly,Persistence,46,Hours,8686,0.46924872338560225
+Hourly,Persistence,47,Hours,8685,0.6829711608487194
+Hourly,Persistence,48,Hours,8684,0.8052697310454753
+Hourly,Persistence,49,Hours,8683,0.679226871246395
+Hourly,Persistence,50,Hours,8682,0.46984984703387545
+Hourly,Persistence,51,Hours,8681,0.28100954974850423
+Hourly,Persistence,52,Hours,8680,0.10532984604642619
+Hourly,Persistence,53,Hours,8679,-0.07976529742431035
+Hourly,Persistence,54,Hours,8678,-0.25659952350988324
+Hourly,Persistence,55,Hours,8677,-0.36698024871191853
+Hourly,Persistence,56,Hours,8676,-0.3791341679092144
+Hourly,Persistence,57,Hours,8675,-0.30426116535724984
+Hourly,Persistence,58,Hours,8674,-0.22903160351092866
+Hourly,Persistence,59,Hours,8673,-0.22748596850301078
+Hourly,Persistence,60,Hours,8672,-0.25174088457553273
+Hourly,Persistence,61,Hours,8671,-0.22449779276433598
+Hourly,Persistence,62,Hours,8670,-0.22290314425510044
+Hourly,Persistence,63,Hours,8669,-0.2987461208092065
+Hourly,Persistence,64,Hours,8668,-0.37214284381324364
+Hourly,Persistence,65,Hours,8667,-0.36160493824228657
+Hourly,Persistence,66,Hours,8666,-0.2500931247609859
+Hourly,Persistence,67,Hours,8665,-0.07519317154993586
+Hourly,Persistence,68,Hours,8664,0.11249617817930463
+Hourly,Persistence,69,Hours,8663,0.28373282605180344
+Hourly,Persistence,70,Hours,8662,0.4678774298129327
+Hourly,Persistence,71,Hours,8661,0.671062781493699
+Hourly,Persistence,72,Hours,8660,0.7922468739212998
+Hourly,Persistence,73,Hours,8659,0.6736762124209621
+Hourly,Persistence,74,Hours,8658,0.46853712410553944
+Hourly,Persistence,75,Hours,8657,0.28328101673834183
+Hourly,Persistence,76,Hours,8656,0.11126153555795414
+Hourly,Persistence,77,Hours,8655,-0.075761149988415
+Hourly,Persistence,78,Hours,8654,-0.252691457657683
+Hourly,Persistence,79,Hours,8653,-0.36509487464489465
+Hourly,Persistence,80,Hours,8652,-0.37374488072279594
+Hourly,Persistence,81,Hours,8651,-0.30220550765809134
+Hourly,Persistence,82,Hours,8650,-0.22607582384317015
+Hourly,Persistence,83,Hours,8649,-0.22232504409667722
+Hourly,Persistence,84,Hours,8648,-0.24658281809013513
+Hourly,Persistence,85,Hours,8647,-0.2250401145354643
+Hourly,Persistence,86,Hours,8646,-0.22780353336940726
+Hourly,Persistence,87,Hours,8645,-0.30051989247353633
+Hourly,Persistence,88,Hours,8644,-0.37139423244629544
+Hourly,Persistence,89,Hours,8643,-0.359774160608544
+Hourly,Persistence,90,Hours,8642,-0.25407445447127414
+Hourly,Persistence,91,Hours,8641,-0.07359917826004023
+Hourly,Persistence,92,Hours,8640,0.11591233988764131
+Hourly,Persistence,93,Hours,8639,0.28829661156058645
+Hourly,Persistence,94,Hours,8638,0.4692496645368507
+Hourly,Persistence,95,Hours,8637,0.6670096826792217
+Hourly,Persistence,96,Hours,8636,0.7879654630211633
+Hourly,Persistence,97,Hours,8635,0.6689734390783527
+Hourly,Persistence,98,Hours,8634,0.4660045192452488
+Hourly,Persistence,99,Hours,8633,0.2802545152353172
+Hourly,Persistence,100,Hours,8632,0.11094695026435224
+Hourly,Persistence,101,Hours,8631,-0.07461289161137924
+Hourly,Persistence,102,Hours,8630,-0.25237126193177795
+Hourly,Persistence,103,Hours,8629,-0.35988287341230296
+Hourly,Persistence,104,Hours,8628,-0.37135045740842215
+Hourly,Persistence,105,Hours,8627,-0.29747731964097285
+Hourly,Persistence,106,Hours,8626,-0.2210826642416158
+Hourly,Persistence,107,Hours,8625,-0.21881872637094418
+Hourly,Persistence,108,Hours,8624,-0.24312362884277283
+Hourly,Persistence,109,Hours,8623,-0.22193585684851144
+Hourly,Persistence,110,Hours,8622,-0.22339703929290314
+Hourly,Persistence,111,Hours,8621,-0.2980015857432009
+Hourly,Persistence,112,Hours,8620,-0.37452515254300234
+Hourly,Persistence,113,Hours,8619,-0.36431383631086445
+Hourly,Persistence,114,Hours,8618,-0.2548821310426662
+Hourly,Persistence,115,Hours,8617,-0.0794344950052312
+Hourly,Persistence,116,Hours,8616,0.10456843843044743
+Hourly,Persistence,117,Hours,8615,0.27977484712278455
+Hourly,Persistence,118,Hours,8614,0.46844080884254247
+Hourly,Persistence,119,Hours,8613,0.6711639025524802
+Hourly,Persistence,120,Hours,8612,0.7947783401734009
+Hourly,Persistence,121,Hours,8611,0.6741162210369788
+Hourly,Persistence,122,Hours,8610,0.4665013085962328
+Hourly,Persistence,123,Hours,8609,0.27702368887663703
+Hourly,Persistence,124,Hours,8608,0.1049277491449996
+Hourly,Persistence,125,Hours,8607,-0.07573296155175624
+Hourly,Persistence,126,Hours,8606,-0.24942462648629948
+Hourly,Persistence,127,Hours,8605,-0.36055549519452296
+Hourly,Persistence,128,Hours,8604,-0.371145012955829
+Hourly,Persistence,129,Hours,8603,-0.2943782231365626
+Hourly,Persistence,130,Hours,8602,-0.2147397529188691
+Hourly,Persistence,131,Hours,8601,-0.2167501780965593
+Hourly,Persistence,132,Hours,8600,-0.24431455539210162
+Hourly,Persistence,133,Hours,8599,-0.22637629662542255
+Hourly,Persistence,134,Hours,8598,-0.22180154274129957
+Hourly,Persistence,135,Hours,8597,-0.2994995683206337
+Hourly,Persistence,136,Hours,8596,-0.3758836026150711
+Hourly,Persistence,137,Hours,8595,-0.3709237231680136
+Hourly,Persistence,138,Hours,8594,-0.2608674470598802
+Hourly,Persistence,139,Hours,8593,-0.08613067807074484
+Hourly,Persistence,140,Hours,8592,0.09647645704130034
+Hourly,Persistence,141,Hours,8591,0.2708230857887255
+Hourly,Persistence,142,Hours,8591,0.4679719170202838
+Hourly,Persistence,143,Hours,8589,0.6919068937645407
+Hourly,Persistence,144,Hours,8592,0.8232549450861404
+Hourly,Persistence,145,Hours,8587,0.6947538599965201
+Hourly,Persistence,146,Hours,8587,0.4724660026975509
+Hourly,Persistence,147,Hours,8585,0.27397206356113335
+Hourly,Persistence,148,Hours,8584,0.10177850316750289
+Hourly,Persistence,149,Hours,8583,-0.07822223681209192
+Hourly,Persistence,150,Hours,8582,-0.25198549011092436
+Hourly,Persistence,151,Hours,8581,-0.36854644815465953
+Hourly,Persistence,152,Hours,8580,-0.37951836566603475
+Hourly,Persistence,153,Hours,8579,-0.29693067576240373
+Hourly,Persistence,154,Hours,8578,-0.21517938683765653
+Hourly,Persistence,155,Hours,8577,-0.21278030404087914
+Hourly,Persistence,156,Hours,8576,-0.244080995876737
+Hourly,Persistence,157,Hours,8575,-0.22111571812630473
+Hourly,Persistence,158,Hours,8574,-0.2196555909902224
+Hourly,Persistence,159,Hours,8573,-0.30235526737419915
+Hourly,Persistence,160,Hours,8572,-0.38633130783508235
+Hourly,Persistence,161,Hours,8571,-0.379782305274463
+Hourly,Persistence,162,Hours,8570,-0.26945293671319487
+Hourly,Persistence,163,Hours,8569,-0.09182531387177542
+Hourly,Persistence,164,Hours,8568,0.09072996788587362
+Hourly,Persistence,165,Hours,8567,0.2656744604034537
+Hourly,Persistence,166,Hours,8567,0.4711429694410658
+Hourly,Persistence,167,Hours,8566,0.707736156696909
+Hourly,Persistence,168,Hours,8568,0.8501121205751258
+Hourly,Linear Regression,0,Hours,8746,1.0
+Hourly,Linear Regression,1,Hours,8733,0.018568927699523292
+Hourly,Linear Regression,2,Hours,8734,-0.06902403445812923
+Hourly,Linear Regression,3,Hours,8729,-0.04657227454177249
+Hourly,Linear Regression,4,Hours,8728,0.055600218682944375
+Hourly,Linear Regression,5,Hours,8727,0.004451928373337375
+Hourly,Linear Regression,6,Hours,8726,-0.04936419798416346
+Hourly,Linear Regression,7,Hours,8725,-0.09980694693981575
+Hourly,Linear Regression,8,Hours,8724,-0.12152471459833047
+Hourly,Linear Regression,9,Hours,8723,0.014638214556185237
+Hourly,Linear Regression,10,Hours,8722,0.16378258758529704
+Hourly,Linear Regression,11,Hours,8721,0.05372623042389796
+Hourly,Linear Regression,12,Hours,8720,-0.11623856215272582
+Hourly,Linear Regression,13,Hours,8719,0.05944284026326697
+Hourly,Linear Regression,14,Hours,8718,0.1600976790202622
+Hourly,Linear Regression,15,Hours,8717,0.009140174290330092
+Hourly,Linear Regression,16,Hours,8716,-0.13621423466205482
+Hourly,Linear Regression,17,Hours,8715,-0.10279849563715339
+Hourly,Linear Regression,18,Hours,8714,-0.06641646052260369
+Hourly,Linear Regression,19,Hours,8713,0.001364833251734284
+Hourly,Linear Regression,20,Hours,8712,0.044212596419174015
+Hourly,Linear Regression,21,Hours,8711,-0.037853571505030305
+Hourly,Linear Regression,22,Hours,8711,-0.06835258449863975
+Hourly,Linear Regression,23,Hours,8710,0.1549573222724669
+Hourly,Linear Regression,24,Hours,8712,0.5469834522163052
+Hourly,Linear Regression,25,Hours,8708,0.15443745334034112
+Hourly,Linear Regression,26,Hours,8707,-0.0643589975909817
+Hourly,Linear Regression,27,Hours,8705,-0.057863033357948575
+Hourly,Linear Regression,28,Hours,8704,0.02449841298362152
+Hourly,Linear Regression,29,Hours,8703,-0.012525195361395394
+Hourly,Linear Regression,30,Hours,8702,-0.06362938598082918
+Hourly,Linear Regression,31,Hours,8701,-0.11176911258093009
+Hourly,Linear Regression,32,Hours,8700,-0.1198393503734698
+Hourly,Linear Regression,33,Hours,8699,0.0020826362353158086
+Hourly,Linear Regression,34,Hours,8698,0.14647154574431256
+Hourly,Linear Regression,35,Hours,8697,0.04724309022174194
+Hourly,Linear Regression,36,Hours,8696,-0.12583794262100895
+Hourly,Linear Regression,37,Hours,8695,0.05137150987260941
+Hourly,Linear Regression,38,Hours,8694,0.14413554800584086
+Hourly,Linear Regression,39,Hours,8693,-0.0029689960313303864
+Hourly,Linear Regression,40,Hours,8692,-0.126787268545996
+Hourly,Linear Regression,41,Hours,8691,-0.11101339813194454
+Hourly,Linear Regression,42,Hours,8690,-0.06753332542254281
+Hourly,Linear Regression,43,Hours,8689,-0.009453702204513144
+Hourly,Linear Regression,44,Hours,8688,0.024440765611819373
+Hourly,Linear Regression,45,Hours,8687,-0.019025675773418498
+Hourly,Linear Regression,46,Hours,8686,-0.07743692645383432
+Hourly,Linear Regression,47,Hours,8685,0.1494335053184457
+Hourly,Linear Regression,48,Hours,8684,0.47855858637999127
+Hourly,Linear Regression,49,Hours,8683,0.132336316575753
+Hourly,Linear Regression,50,Hours,8682,-0.06259835939741976
+Hourly,Linear Regression,51,Hours,8681,-0.027227187719273727
+Hourly,Linear Regression,52,Hours,8680,0.021282322157005738
+Hourly,Linear Regression,53,Hours,8679,-0.01452853731343989
+Hourly,Linear Regression,54,Hours,8678,-0.06952186496494546
+Hourly,Linear Regression,55,Hours,8677,-0.09500768333729753
+Hourly,Linear Regression,56,Hours,8676,-0.1215574112914397
+Hourly,Linear Regression,57,Hours,8675,0.0017417501795853152
+Hourly,Linear Regression,58,Hours,8674,0.13598534103972343
+Hourly,Linear Regression,59,Hours,8673,0.04276863457165167
+Hourly,Linear Regression,60,Hours,8672,-0.11223241846501066
+Hourly,Linear Regression,61,Hours,8671,0.04100542556714198
+Hourly,Linear Regression,62,Hours,8670,0.13879911618385293
+Hourly,Linear Regression,63,Hours,8669,-0.002581791688378114
+Hourly,Linear Regression,64,Hours,8668,-0.12364182252149274
+Hourly,Linear Regression,65,Hours,8667,-0.1022764717718952
+Hourly,Linear Regression,66,Hours,8666,-0.06789777076329008
+Hourly,Linear Regression,67,Hours,8665,-0.02176217284759066
+Hourly,Linear Regression,68,Hours,8664,0.03162134647283338
+Hourly,Linear Regression,69,Hours,8663,-0.024408151407686693
+Hourly,Linear Regression,70,Hours,8662,-0.060435566160042066
+Hourly,Linear Regression,71,Hours,8661,0.12805451453533337
+Hourly,Linear Regression,72,Hours,8660,0.4588788519128126
+Hourly,Linear Regression,73,Hours,8659,0.13634746687126575
+Hourly,Linear Regression,74,Hours,8658,-0.06264092358395174
+Hourly,Linear Regression,75,Hours,8657,-0.02636937862577632
+Hourly,Linear Regression,76,Hours,8656,0.02992258162053472
+Hourly,Linear Regression,77,Hours,8655,-0.015484578147255068
+Hourly,Linear Regression,78,Hours,8654,-0.06846769567267147
+Hourly,Linear Regression,79,Hours,8653,-0.10558995653186957
+Hourly,Linear Regression,80,Hours,8652,-0.11250772102244067
+Hourly,Linear Regression,81,Hours,8651,-0.003352457824198881
+Hourly,Linear Regression,82,Hours,8650,0.13032616309545014
+Hourly,Linear Regression,83,Hours,8649,0.04866953137524148
+Hourly,Linear Regression,84,Hours,8648,-0.1037718596444558
+Hourly,Linear Regression,85,Hours,8647,0.04051326023760821
+Hourly,Linear Regression,86,Hours,8646,0.12628927818934108
+Hourly,Linear Regression,87,Hours,8645,-0.0005065776836565776
+Hourly,Linear Regression,88,Hours,8644,-0.11707190442442515
+Hourly,Linear Regression,89,Hours,8643,-0.08924590490889599
+Hourly,Linear Regression,90,Hours,8642,-0.08947582742867155
+Hourly,Linear Regression,91,Hours,8641,-0.015277080896127294
+Hourly,Linear Regression,92,Hours,8640,0.03589555894844358
+Hourly,Linear Regression,93,Hours,8639,-0.019573368482516503
+Hourly,Linear Regression,94,Hours,8638,-0.058117199528287616
+Hourly,Linear Regression,95,Hours,8637,0.11614616290996983
+Hourly,Linear Regression,96,Hours,8636,0.45831690081340437
+Hourly,Linear Regression,97,Hours,8635,0.1305596677101693
+Hourly,Linear Regression,98,Hours,8634,-0.0557408176565107
+Hourly,Linear Regression,99,Hours,8633,-0.03232486509095357
+Hourly,Linear Regression,100,Hours,8632,0.03312668577628198
+Hourly,Linear Regression,101,Hours,8631,-0.010572272565597453
+Hourly,Linear Regression,102,Hours,8630,-0.0797574260084009
+Hourly,Linear Regression,103,Hours,8629,-0.08957527467586779
+Hourly,Linear Regression,104,Hours,8628,-0.12124094406825611
+Hourly,Linear Regression,105,Hours,8627,0.00016461219700435246
+Hourly,Linear Regression,106,Hours,8626,0.1359728421988022
+Hourly,Linear Regression,107,Hours,8625,0.04491589283258507
+Hourly,Linear Regression,108,Hours,8624,-0.0998113047786971
+Hourly,Linear Regression,109,Hours,8623,0.03553767749646507
+Hourly,Linear Regression,110,Hours,8622,0.1334454411793241
+Hourly,Linear Regression,111,Hours,8621,0.007896845673881539
+Hourly,Linear Regression,112,Hours,8620,-0.1247418525135129
+Hourly,Linear Regression,113,Hours,8619,-0.0952089976190878
+Hourly,Linear Regression,114,Hours,8618,-0.07008912547807364
+Hourly,Linear Regression,115,Hours,8617,-0.01624262702808971
+Hourly,Linear Regression,116,Hours,8616,0.018588440090546308
+Hourly,Linear Regression,117,Hours,8615,-0.029831865652973653
+Hourly,Linear Regression,118,Hours,8614,-0.05285420734055168
+Hourly,Linear Regression,119,Hours,8613,0.11980371828669542
+Hourly,Linear Regression,120,Hours,8612,0.4680304051463638
+Hourly,Linear Regression,121,Hours,8611,0.1391552097841444
+Hourly,Linear Regression,122,Hours,8610,-0.05611981514200889
+Hourly,Linear Regression,123,Hours,8609,-0.031937896856738056
+Hourly,Linear Regression,124,Hours,8608,0.021638483587038047
+Hourly,Linear Regression,125,Hours,8607,-0.008022237902376208
+Hourly,Linear Regression,126,Hours,8606,-0.06512468005501623
+Hourly,Linear Regression,127,Hours,8605,-0.09961967090216778
+Hourly,Linear Regression,128,Hours,8604,-0.12703050646044986
+Hourly,Linear Regression,129,Hours,8603,-0.0017146183592031915
+Hourly,Linear Regression,130,Hours,8602,0.1503963993867327
+Hourly,Linear Regression,131,Hours,8601,0.04142379038634568
+Hourly,Linear Regression,132,Hours,8600,-0.10082385111240157
+Hourly,Linear Regression,133,Hours,8599,0.01935247711153778
+Hourly,Linear Regression,134,Hours,8598,0.14977371806328493
+Hourly,Linear Regression,135,Hours,8597,0.0013143381533711799
+Hourly,Linear Regression,136,Hours,8596,-0.11477836147398476
+Hourly,Linear Regression,137,Hours,8595,-0.10775243218523732
+Hourly,Linear Regression,138,Hours,8594,-0.06883307598237727
+Hourly,Linear Regression,139,Hours,8593,-0.01791321786768894
+Hourly,Linear Regression,140,Hours,8592,0.01618112241103458
+Hourly,Linear Regression,141,Hours,8591,-0.04970577266643559
+Hourly,Linear Regression,142,Hours,8591,-0.0785304126106639
+Hourly,Linear Regression,143,Hours,8589,0.14674976451604507
+Hourly,Linear Regression,144,Hours,8592,0.4998922819723304
+Hourly,Linear Regression,145,Hours,8587,0.15305658790972992
+Hourly,Linear Regression,146,Hours,8587,-0.06785086869081848
+Hourly,Linear Regression,147,Hours,8585,-0.04901075516094213
+Hourly,Linear Regression,148,Hours,8584,0.021211861447117494
+Hourly,Linear Regression,149,Hours,8583,-0.008676626885839539
+Hourly,Linear Regression,150,Hours,8582,-0.05399087968354384
+Hourly,Linear Regression,151,Hours,8581,-0.1117767713631088
+Hourly,Linear Regression,152,Hours,8580,-0.13980542314959293
+Hourly,Linear Regression,153,Hours,8579,0.004853723558798515
+Hourly,Linear Regression,154,Hours,8578,0.14493285070832918
+Hourly,Linear Regression,155,Hours,8577,0.05798145651255715
+Hourly,Linear Regression,156,Hours,8576,-0.11988737901047822
+Hourly,Linear Regression,157,Hours,8575,0.03348378830124997
+Hourly,Linear Regression,158,Hours,8574,0.15544051710504964
+Hourly,Linear Regression,159,Hours,8573,0.0029694227781538905
+Hourly,Linear Regression,160,Hours,8572,-0.13442437926216105
+Hourly,Linear Regression,161,Hours,8571,-0.10389293385135248
+Hourly,Linear Regression,162,Hours,8570,-0.0747281594503359
+Hourly,Linear Regression,163,Hours,8569,-0.009015920803200747
+Hourly,Linear Regression,164,Hours,8568,0.013835133567746767
+Hourly,Linear Regression,165,Hours,8567,-0.06008105542597244
+Hourly,Linear Regression,166,Hours,8567,-0.08620589393063507
+Hourly,Linear Regression,167,Hours,8566,0.15150528268079758
+Hourly,Linear Regression,168,Hours,8568,0.5336700372531981
+Hourly,Random Forest,0,Hours,8746,0.9999999999999998
+Hourly,Random Forest,1,Hours,8733,0.15298964486496466
+Hourly,Random Forest,2,Hours,8734,0.05621300102879245
+Hourly,Random Forest,3,Hours,8729,0.00027881453865569297
+Hourly,Random Forest,4,Hours,8728,0.010977805162864491
+Hourly,Random Forest,5,Hours,8727,-0.030622882907777694
+Hourly,Random Forest,6,Hours,8726,-0.05213242195579889
+Hourly,Random Forest,7,Hours,8725,-0.04865454834122458
+Hourly,Random Forest,8,Hours,8724,-0.021931174055509744
+Hourly,Random Forest,9,Hours,8723,0.01961539005609283
+Hourly,Random Forest,10,Hours,8722,0.05371396119552688
+Hourly,Random Forest,11,Hours,8721,0.0407557192112231
+Hourly,Random Forest,12,Hours,8720,0.02073457631570293
+Hourly,Random Forest,13,Hours,8719,0.04792204572346613
+Hourly,Random Forest,14,Hours,8718,0.05790831530664892
+Hourly,Random Forest,15,Hours,8717,0.018432007903890876
+Hourly,Random Forest,16,Hours,8716,-0.028648396945831094
+Hourly,Random Forest,17,Hours,8715,-0.03873845438637491
+Hourly,Random Forest,18,Hours,8714,-0.03348193005673222
+Hourly,Random Forest,19,Hours,8713,0.015819341499304154
+Hourly,Random Forest,20,Hours,8712,0.03669745054095087
+Hourly,Random Forest,21,Hours,8711,0.014189114410399307
+Hourly,Random Forest,22,Hours,8711,0.04884884172649945
+Hourly,Random Forest,23,Hours,8710,0.11114675814614876
+Hourly,Random Forest,24,Hours,8712,0.2280139684910779
+Hourly,Random Forest,25,Hours,8708,0.10496760044629003
+Hourly,Random Forest,26,Hours,8707,0.03503585129982873
+Hourly,Random Forest,27,Hours,8705,-0.012065849067641308
+Hourly,Random Forest,28,Hours,8704,-0.009704706145815617
+Hourly,Random Forest,29,Hours,8703,-0.01975520803018931
+Hourly,Random Forest,30,Hours,8702,-0.033367241347497106
+Hourly,Random Forest,31,Hours,8701,-0.05613654909925563
+Hourly,Random Forest,32,Hours,8700,-0.04147974441196341
+Hourly,Random Forest,33,Hours,8699,-0.0049942231483540815
+Hourly,Random Forest,34,Hours,8698,0.035410614787831106
+Hourly,Random Forest,35,Hours,8697,0.027311879474270082
+Hourly,Random Forest,36,Hours,8696,-0.014499300401384948
+Hourly,Random Forest,37,Hours,8695,0.024323602627756114
+Hourly,Random Forest,38,Hours,8694,0.02241412139573328
+Hourly,Random Forest,39,Hours,8693,-0.011087569853748496
+Hourly,Random Forest,40,Hours,8692,-0.04977017377726099
+Hourly,Random Forest,41,Hours,8691,-0.04610844532888732
+Hourly,Random Forest,42,Hours,8690,-0.027471600732551553
+Hourly,Random Forest,43,Hours,8689,6.55223573378809e-05
+Hourly,Random Forest,44,Hours,8688,0.01402592190994278
+Hourly,Random Forest,45,Hours,8687,0.008952941467622978
+Hourly,Random Forest,46,Hours,8686,0.0009959186278379474
+Hourly,Random Forest,47,Hours,8685,0.07508794253175749
+Hourly,Random Forest,48,Hours,8684,0.1518444187080874
+Hourly,Random Forest,49,Hours,8683,0.051281906655679686
+Hourly,Random Forest,50,Hours,8682,0.011974629884967081
+Hourly,Random Forest,51,Hours,8681,0.006663194799126693
+Hourly,Random Forest,52,Hours,8680,0.008116164753394524
+Hourly,Random Forest,53,Hours,8679,-0.0030775807268392766
+Hourly,Random Forest,54,Hours,8678,-0.020548204673722037
+Hourly,Random Forest,55,Hours,8677,-0.02438050488005277
+Hourly,Random Forest,56,Hours,8676,-0.021577854963533986
+Hourly,Random Forest,57,Hours,8675,0.010822018679419138
+Hourly,Random Forest,58,Hours,8674,0.010944768840548132
+Hourly,Random Forest,59,Hours,8673,0.002416765944443707
+Hourly,Random Forest,60,Hours,8672,-0.018085658297020437
+Hourly,Random Forest,61,Hours,8671,-0.0021629605132560356
+Hourly,Random Forest,62,Hours,8670,0.015790430352204454
+Hourly,Random Forest,63,Hours,8669,-0.004101284404642915
+Hourly,Random Forest,64,Hours,8668,-0.031105830673618107
+Hourly,Random Forest,65,Hours,8667,-0.024942642825546875
+Hourly,Random Forest,66,Hours,8666,-0.023105809372338346
+Hourly,Random Forest,67,Hours,8665,-0.01061765159671263
+Hourly,Random Forest,68,Hours,8664,0.008765657731889876
+Hourly,Random Forest,69,Hours,8663,0.012801743330932197
+Hourly,Random Forest,70,Hours,8662,0.005094151477983805
+Hourly,Random Forest,71,Hours,8661,0.046646721975782214
+Hourly,Random Forest,72,Hours,8660,0.13773273590249793
+Hourly,Random Forest,73,Hours,8659,0.071217746046144
+Hourly,Random Forest,74,Hours,8658,0.024673538373505933
+Hourly,Random Forest,75,Hours,8657,0.015793135042194636
+Hourly,Random Forest,76,Hours,8656,0.02338632210013757
+Hourly,Random Forest,77,Hours,8655,0.006460359603291616
+Hourly,Random Forest,78,Hours,8654,-0.019918990162395272
+Hourly,Random Forest,79,Hours,8653,-0.03898147534526072
+Hourly,Random Forest,80,Hours,8652,-0.031440132490199814
+Hourly,Random Forest,81,Hours,8651,-0.016086392397994104
+Hourly,Random Forest,82,Hours,8650,0.0023381317567742347
+Hourly,Random Forest,83,Hours,8649,0.013513330146398574
+Hourly,Random Forest,84,Hours,8648,-0.004247521635844677
+Hourly,Random Forest,85,Hours,8647,-0.001873036675506454
+Hourly,Random Forest,86,Hours,8646,-0.002415728304571131
+Hourly,Random Forest,87,Hours,8645,0.0015716173398444945
+Hourly,Random Forest,88,Hours,8644,-0.018266891763814734
+Hourly,Random Forest,89,Hours,8643,-0.013224434681801721
+Hourly,Random Forest,90,Hours,8642,-0.03167512733105169
+Hourly,Random Forest,91,Hours,8641,0.00970492623502057
+Hourly,Random Forest,92,Hours,8640,0.03937563180709083
+Hourly,Random Forest,93,Hours,8639,0.028632196679734923
+Hourly,Random Forest,94,Hours,8638,0.01195373252454892
+Hourly,Random Forest,95,Hours,8637,0.03185764141995304
+Hourly,Random Forest,96,Hours,8636,0.11227762878602363
+Hourly,Random Forest,97,Hours,8635,0.04960649280448288
+Hourly,Random Forest,98,Hours,8634,0.01939472941160789
+Hourly,Random Forest,99,Hours,8633,0.010632247172973334
+Hourly,Random Forest,100,Hours,8632,0.024375292874295115
+Hourly,Random Forest,101,Hours,8631,0.014703096258052098
+Hourly,Random Forest,102,Hours,8630,-0.01131290801818127
+Hourly,Random Forest,103,Hours,8629,-0.020110004378489754
+Hourly,Random Forest,104,Hours,8628,-0.0371989634457529
+Hourly,Random Forest,105,Hours,8627,-0.00922541493777479
+Hourly,Random Forest,106,Hours,8626,0.00811293760474516
+Hourly,Random Forest,107,Hours,8625,0.012669549912663756
+Hourly,Random Forest,108,Hours,8624,-0.006583782741906481
+Hourly,Random Forest,109,Hours,8623,0.00899427403053439
+Hourly,Random Forest,110,Hours,8622,0.016366389579589607
+Hourly,Random Forest,111,Hours,8621,0.016153993264743465
+Hourly,Random Forest,112,Hours,8620,-0.021432872512491256
+Hourly,Random Forest,113,Hours,8619,-0.020206005883448164
+Hourly,Random Forest,114,Hours,8618,-0.023663624188217904
+Hourly,Random Forest,115,Hours,8617,-0.005762456693410836
+Hourly,Random Forest,116,Hours,8616,0.0024392384536000076
+Hourly,Random Forest,117,Hours,8615,0.008082323015349547
+Hourly,Random Forest,118,Hours,8614,0.028452511898889664
+Hourly,Random Forest,119,Hours,8613,0.04559112507676234
+Hourly,Random Forest,120,Hours,8612,0.13030033966885304
+Hourly,Random Forest,121,Hours,8611,0.06651015369483602
+Hourly,Random Forest,122,Hours,8610,0.02379284559327953
+Hourly,Random Forest,123,Hours,8609,-0.0014315400460662953
+Hourly,Random Forest,124,Hours,8608,0.0022455294678983885
+Hourly,Random Forest,125,Hours,8607,0.006877295319242456
+Hourly,Random Forest,126,Hours,8606,-0.013415611508392431
+Hourly,Random Forest,127,Hours,8605,-0.03415879425745707
+Hourly,Random Forest,128,Hours,8604,-0.04056874845989865
+Hourly,Random Forest,129,Hours,8603,-0.01188173907037132
+Hourly,Random Forest,130,Hours,8602,0.024996740687006754
+Hourly,Random Forest,131,Hours,8601,0.004131343970232415
+Hourly,Random Forest,132,Hours,8600,-0.004923990548398852
+Hourly,Random Forest,133,Hours,8599,-0.012092985963988499
+Hourly,Random Forest,134,Hours,8598,0.021489230003689307
+Hourly,Random Forest,135,Hours,8597,0.006878443960263839
+Hourly,Random Forest,136,Hours,8596,-0.016046249220960478
+Hourly,Random Forest,137,Hours,8595,-0.03389234225378568
+Hourly,Random Forest,138,Hours,8594,-0.027034652874509336
+Hourly,Random Forest,139,Hours,8593,-0.008116936653659505
+Hourly,Random Forest,140,Hours,8592,-0.004289561949777506
+Hourly,Random Forest,141,Hours,8591,-0.013461633905029831
+Hourly,Random Forest,142,Hours,8591,0.0017426165281681065
+Hourly,Random Forest,143,Hours,8589,0.06494111062876533
+Hourly,Random Forest,144,Hours,8592,0.16606914764663158
+Hourly,Random Forest,145,Hours,8587,0.09414034461763036
+Hourly,Random Forest,146,Hours,8587,0.038133883634859055
+Hourly,Random Forest,147,Hours,8585,0.008313622731717334
+Hourly,Random Forest,148,Hours,8584,0.01663333553026926
+Hourly,Random Forest,149,Hours,8583,0.005437096537894177
+Hourly,Random Forest,150,Hours,8582,-0.005410487438262692
+Hourly,Random Forest,151,Hours,8581,-0.033600021102010276
+Hourly,Random Forest,152,Hours,8580,-0.03781774959303554
+Hourly,Random Forest,153,Hours,8579,0.0015761701858115309
+Hourly,Random Forest,154,Hours,8578,0.015323717350536734
+Hourly,Random Forest,155,Hours,8577,0.018626818743435154
+Hourly,Random Forest,156,Hours,8576,-0.022835308090309613
+Hourly,Random Forest,157,Hours,8575,0.007013549344809548
+Hourly,Random Forest,158,Hours,8574,0.025606496875037854
+Hourly,Random Forest,159,Hours,8573,0.0022127206794210616
+Hourly,Random Forest,160,Hours,8572,-0.038875656404422275
+Hourly,Random Forest,161,Hours,8571,-0.03819795896102255
+Hourly,Random Forest,162,Hours,8570,-0.054224212154223496
+Hourly,Random Forest,163,Hours,8569,-0.013969676311777155
+Hourly,Random Forest,164,Hours,8568,-0.008363851518301105
+Hourly,Random Forest,165,Hours,8567,-0.01918459002886259
+Hourly,Random Forest,166,Hours,8567,0.013966681081048574
+Hourly,Random Forest,167,Hours,8566,0.08172567336812231
+Hourly,Random Forest,168,Hours,8568,0.18332129165945488
+Daily,Persistence,0,Days,359,1.0
+Daily,Persistence,1,Days,354,-0.036192532241620154
+Daily,Persistence,2,Days,352,-0.18200264312506934
+Daily,Persistence,3,Days,350,-0.12681323172503844
+Daily,Persistence,4,Days,349,-0.014885755082817498
+Daily,Persistence,5,Days,348,-0.022860040310741774
+Daily,Persistence,6,Days,348,-0.0069152537516876805
+Daily,Persistence,7,Days,347,-0.014846922842808382
+Daily,Persistence,8,Days,346,-0.049427081149157025
+Daily,Persistence,9,Days,344,-0.09660501769094614
+Daily,Persistence,10,Days,343,0.002598659672712292
+Daily,Persistence,11,Days,342,-0.0016300134714275103
+Daily,Persistence,12,Days,341,0.020663778344398028
+Daily,Persistence,13,Days,340,0.0686716452296266
+Daily,Persistence,14,Days,339,0.08005703456598078
+Daily,Persistence,15,Days,338,0.024850997359397126
+Daily,Persistence,16,Days,337,-0.03933942450445088
+Daily,Persistence,17,Days,336,-0.05760097290824204
+Daily,Persistence,18,Days,335,-0.012957156679067315
+Daily,Persistence,19,Days,334,0.13421619870197937
+Daily,Persistence,20,Days,333,-0.05795628623960129
+Daily,Persistence,21,Days,332,-0.031641716189179186
+Daily,Persistence,22,Days,331,0.055615759439061205
+Daily,Persistence,23,Days,330,-0.03940291760000803
+Daily,Persistence,24,Days,329,-0.02710863155048149
+Daily,Persistence,25,Days,328,-0.049395212453158074
+Daily,Persistence,26,Days,327,0.01788245859397113
+Daily,Persistence,27,Days,326,0.06923611078550482
+Daily,Persistence,28,Days,325,0.06401088204888528
+Daily,Persistence,29,Days,324,-0.05396684288417579
+Daily,Persistence,30,Days,323,-0.037287743537179265
+Daily,Linear Regression,0,Days,359,1.0
+Daily,Linear Regression,1,Days,354,0.08101708641663977
+Daily,Linear Regression,2,Days,352,-0.05867938304099084
+Daily,Linear Regression,3,Days,350,-0.01856138742795695
+Daily,Linear Regression,4,Days,349,0.05529737949893387
+Daily,Linear Regression,5,Days,348,0.07899740514856879
+Daily,Linear Regression,6,Days,348,0.11539544456324526
+Daily,Linear Regression,7,Days,347,0.08700564971038581
+Daily,Linear Regression,8,Days,346,-0.08490411952781085
+Daily,Linear Regression,9,Days,344,-0.10676043831597319
+Daily,Linear Regression,10,Days,343,0.01860420768551869
+Daily,Linear Regression,11,Days,342,0.041022429811036994
+Daily,Linear Regression,12,Days,341,0.06734658999551531
+Daily,Linear Regression,13,Days,340,0.07466540657474506
+Daily,Linear Regression,14,Days,339,0.08488675452554331
+Daily,Linear Regression,15,Days,338,0.06623710255838777
+Daily,Linear Regression,16,Days,337,0.0009571042680678342
+Daily,Linear Regression,17,Days,336,-0.02280519907808216
+Daily,Linear Regression,18,Days,335,0.024019061638898973
+Daily,Linear Regression,19,Days,334,0.12678786393986213
+Daily,Linear Regression,20,Days,333,-0.0208184422388636
+Daily,Linear Regression,21,Days,332,0.04021129933089091
+Daily,Linear Regression,22,Days,331,0.080352243643723
+Daily,Linear Regression,23,Days,330,-0.038698365720743484
+Daily,Linear Regression,24,Days,329,0.020864867088384323
+Daily,Linear Regression,25,Days,328,0.010224685814527054
+Daily,Linear Regression,26,Days,327,0.010199819662041584
+Daily,Linear Regression,27,Days,326,0.07100738720959354
+Daily,Linear Regression,28,Days,325,0.09637601753576562
+Daily,Linear Regression,29,Days,324,-0.05477546139198802
+Daily,Linear Regression,30,Days,323,-0.03218426247476217
+Daily,Random Forest,0,Days,359,0.9999999999999998
+Daily,Random Forest,1,Days,354,0.22028190742401546
+Daily,Random Forest,2,Days,352,0.0927588658277424
+Daily,Random Forest,3,Days,350,0.12359360779790464
+Daily,Random Forest,4,Days,349,0.14516074906206652
+Daily,Random Forest,5,Days,348,0.17275003935052288
+Daily,Random Forest,6,Days,348,0.16994738370532722
+Daily,Random Forest,7,Days,347,0.20232837958984168
+Daily,Random Forest,8,Days,346,0.09569924997040383
+Daily,Random Forest,9,Days,344,0.07958998707081416
+Daily,Random Forest,10,Days,343,0.1858335424061902
+Daily,Random Forest,11,Days,342,0.1959286452767749
+Daily,Random Forest,12,Days,341,0.169848086678821
+Daily,Random Forest,13,Days,340,0.18149625992964533
+Daily,Random Forest,14,Days,339,0.20628044950128846
+Daily,Random Forest,15,Days,338,0.2040674445225517
+Daily,Random Forest,16,Days,337,0.13362984292893465
+Daily,Random Forest,17,Days,336,0.10680211200990841
+Daily,Random Forest,18,Days,335,0.1672568730721852
+Daily,Random Forest,19,Days,334,0.21521555183569915
+Daily,Random Forest,20,Days,333,0.08604450122725463
+Daily,Random Forest,21,Days,332,0.15828632207439758
+Daily,Random Forest,22,Days,331,0.16603920626171503
+Daily,Random Forest,23,Days,330,0.040721222107118274
+Daily,Random Forest,24,Days,329,0.10457688327193339
+Daily,Random Forest,25,Days,328,0.12006641082613935
+Daily,Random Forest,26,Days,327,0.12234990675782847
+Daily,Random Forest,27,Days,326,0.13645202661757425
+Daily,Random Forest,28,Days,325,0.17308273342760946
+Daily,Random Forest,29,Days,324,0.07015222112711053
+Daily,Random Forest,30,Days,323,0.08833248560779397

@@ -1,0 +1,5 @@
+Task,Model,Training_Time_Seconds
+Hourly,Linear Regression,0.041306199971586466
+Hourly,Random Forest,1.9176136000314727
+Daily,Linear Regression,0.0019103001104667783
+Daily,Random Forest,0.29776389990001917
