@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Glossary | Ottawa load</title><link rel="stylesheet" href="style.css"></head><body><nav><a href="./">Home</a><a href="results.html">Results</a><a href="learning.html" aria-current="page">How it was built</a></nav><main><details class="contents"><summary>On this page</summary><ul><li><a href="#ac">A–C</a></li><li><a href="#dl">D–L</a></li><li><a href="#mr">M–R</a></li><li><a href="#sz">S–Z</a></li></ul></details><h1 id="glossary-load-forecasting-and-machine-learning">Glossary: load forecasting and machine learning</h1>
+<p>Use this reference alongside the <a href="learning.html">learning track</a>. Each entry points to its first substantial explanation by chapter number.</p>
+<h2 id="ac">A–C</h2>
+<p><strong>Absolute error</strong> — Size of a residual without regard to sign; chapter 6.</p>
+<p><strong>Baseline</strong> — Simple comparison model, such as persistence; chapter 6.</p>
+<p><strong>Baseload</strong> — In this repository, a day&#x27;s minimum hourly demand, not a separately metered component; chapter 1.</p>
+<p><strong>Bias</strong> — Systematic prediction error, or a model&#x27;s restrictive tendency, depending on context; chapter 4.</p>
+<p><strong>Bootstrap</strong> — Sampling with replacement to form a training sample for a tree; chapter 8.</p>
+<p><strong>Calendar feature</strong> — Input describing a time or date, such as month or weekend; chapter 9.</p>
+<p><strong>Conditional expectation</strong> — Mean outcome given specified information; chapter 3.</p>
+<p><strong>Correlation</strong> — Standardized linear association, not proof of causation; chapter 4.</p>
+<p><strong>Covariance</strong> — Measure of how deviations of two variables vary together; chapter 4.</p>
+<p><strong>Coverage</strong> — Fraction of targets falling inside prediction intervals; chapter 6.</p>
+<p><strong>Cross-validation</strong> — Repeated training and validation across multiple splits; for time series the order must respect time; chapter 5.</p>
+<h2 id="dl">D–L</h2>
+<p><strong>DataFrame</strong> — pandas table with rows and named columns; chapter 2.</p>
+<p><strong>Decision tree</strong> — Model that recursively partitions rows using questions; chapter 7.</p>
+<p><strong>Degree day</strong> — Temperature-derived measure of distance above or below a reference; chapter 9.</p>
+<p><strong>Distribution</strong> — Description of probabilities of possible outcomes; chapter 3.</p>
+<p><strong>Expectation</strong> — Probability-weighted mean; chapter 3.</p>
+<p><strong>Feature</strong> — Input column used to make a prediction; chapter 5.</p>
+<p><strong>Fit</strong> — Learn model parameters or rules from data; chapter 2.</p>
+<p><strong>Forecast horizon</strong> — Time between the decision and the target; chapter 1.</p>
+<p><strong>Impurity</strong> — Measure of variation within a tree node that a split seeks to reduce; chapter 7.</p>
+<p><strong>Imputation</strong> — Filling in a missing value with an estimate; chapter 2.</p>
+<p><strong>Lag</strong> — Earlier value used as an input; chapter 9.</p>
+<p><strong>Leakage</strong> — Using information unavailable at the decision time, or letting evaluation information influence model selection; chapter 5.</p>
+<p><strong>Leaf</strong> — Terminal tree node whose training targets determine its prediction; chapter 7.</p>
+<p><strong>Linear regression</strong> — Model predicting a weighted sum of features and an intercept; chapter 6.</p>
+<p><strong>Load</strong> — Demand for electrical power, here measured in MW; chapter 1.</p>
+<h2 id="mr">M–R</h2>
+<p><strong>MAE</strong> — Mean absolute error, the average size of a residual; chapter 6.</p>
+<p><strong>MAPE</strong> — Mean absolute percentage error, sensitive to actual values near zero; chapter 6.</p>
+<p><strong>MW / MWh</strong> — Megawatt measures power; megawatt-hour measures energy; chapter 1.</p>
+<p><strong>NMAE</strong> — Here, MAE divided by mean actual load, expressed as a percentage; chapter 6.</p>
+<p><strong>Noise</strong> — Variation not explained by the chosen information and model; chapter 4.</p>
+<p><strong>Out-of-bag error</strong> — Evaluation using trees whose bootstrap sample omitted the evaluated row; chapter 8.</p>
+<p><strong>Overfitting</strong> — Learning details of training data that do not generalize; chapter 7.</p>
+<p><strong>Peak</strong> — A high observed demand value; chapter 1.</p>
+<p><strong>Permutation importance</strong> — Change in model error after shuffling an input; chapter 11.</p>
+<p><strong>Persistence</strong> — Baseline predicting the next value as the current value; chapter 6.</p>
+<p><strong>Prediction interval</strong> — A lower and upper bound intended to contain a future outcome at a specified frequency; chapter 6.</p>
+<p><strong>Random Forest</strong> — Average of decision trees trained with randomization; chapter 8.</p>
+<p><strong>Residual</strong> — Actual minus predicted value in this project; chapter 6.</p>
+<p><strong>RMSE</strong> — Root mean squared error, which gives large errors more influence than MAE; chapter 6.</p>
+<p><strong>R²</strong> — Comparison of squared forecast errors with using the actual sample mean; chapter 6.</p>
+<h2 id="sz">S–Z</h2>
+<p><strong>Sample</strong> — Observed subset of cases of interest; chapter 4.</p>
+<p><strong>Seasonality</strong> — Pattern recurring at a characteristic interval; chapter 1.</p>
+<p><strong>SHAP value</strong> — Feature attribution of a model prediction under a specified explanation method; chapter 11.</p>
+<p><strong>Standard deviation</strong> — Square root of variance, expressed in the original units; chapter 4.</p>
+<p><strong>Target</strong> — Quantity the model is asked to predict; chapter 5.</p>
+<p><strong>Test set</strong> — Held-out cases used to assess a frozen model; chapter 5.</p>
+<p><strong>Time series</strong> — Values indexed by time; chapter 1.</p>
+<p><strong>Training set</strong> — Cases used to fit a model; chapter 5.</p>
+<p><strong>Validation set</strong> — Cases used to compare and choose model settings; chapter 5.</p>
+<p><strong>Variance</strong> — Expected squared deviation from a mean, or a sample-based estimate; chapter 4.</p>
+<p><strong>Weather forecast versus observation</strong> — A forecast is issued before the weather occurs; an observation is measured later or as it occurs; chapter 9.</p>
+<p><strong>Where this lives:</strong> <code>docs/learning-pathway.md</code>, <code>coding/39_final_model_evaluation.py</code>.</p></main></body></html>
