@@ -19,5 +19,5 @@ for line in source.splitlines():
     elif line.startswith('# '): out.append('<h1>' + inline(line[2:]) + '</h1>')
     elif line.startswith('## '): out.append('<h2>' + inline(line[3:]) + '</h2>')
     elif line.strip(): out.append('<p>' + inline(line) + '</p>')
-page = '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How it was built | Ottawa load</title><link rel="stylesheet" href="style.css"><nav><a href="./">Home</a><a href="learning.html" aria-current="page">How it was built</a><a href="results.html">Results</a></nav><main>' + '\n'.join(out) + '</main></html>'
+page = '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How it was built | Ottawa load</title><link rel="stylesheet" href="style.css"><nav><a href="./">Home</a><a href="results.html">Results</a><a href="learning.html" aria-current="page">How it was built</a></nav><main>' + '\n'.join(out) + '</main></html>'
 (root / 'docs/learning.html').write_text(page, encoding='utf-8')
