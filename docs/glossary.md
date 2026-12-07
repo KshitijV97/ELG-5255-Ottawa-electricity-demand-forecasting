@@ -114,4 +114,22 @@ Use this reference alongside the [learning track](learning.html). Each entry poi
 
 **Weather forecast versus observation** — A forecast is issued before the weather occurs; an observation is measured later or as it occurs; chapter 9.
 
+## Terms used in the defense
+
+**Ablation** means removing an input or group, refitting, and comparing scores. Chapter 10 holds the other group choices fixed.
+
+**Autocorrelation** measures association between a series and its own earlier values. Chapter 11 compares residuals at matched clock times.
+
+**Confidence interval** describes uncertainty in an estimated quantity under a sampling procedure. Here that quantity is a difference in mean errors.
+
+**Design matrix and rank** describe the table of numeric regression inputs and the number of linearly independent column directions. The temperature identity in chapter 9 explains a rank deficiency.
+
+**Interaction** means that the effect of a predictor depends on another input's value. Splitting on hour only within a hot-weather branch is an example.
+
+**Moving-block bootstrap** resamples consecutive runs to preserve short-range dependence. Chapter 11 uses it to compare frozen models.
+
+**Quantile** is an ordered cutoff in a distribution. The 95th percentile of absolute error describes the upper tail in chapter 10.
+
+**Regime change** means the relationship learned in one period can change in a later one. A single test year samples only the conditions it contains.
+
 **Where this lives:** `docs/learning-pathway.md`, `coding/39_final_model_evaluation.py`.

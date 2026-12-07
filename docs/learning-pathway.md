@@ -1,8 +1,12 @@
-# Learning track: Ottawa electricity forecasting from first principles
+# Defending the Ottawa electricity forecast
 
 **Who this is for:** a reader with no assumed Python, probability, statistics or machine-learning background. The goal is to make the project understandable at a whiteboard: what is predicted, which information is available, how a forest makes a prediction, how its error was measured, and what the numbers do—and do not—support.
 
 **How to read it:** work through the chapters in order. Each introduces ideas that later chapters reuse. Small examples are deliberately invented for arithmetic and are labeled illustrative; project figures come from the committed files. Open the named scripts as you go. The [glossary](glossary.html) is a quick reference.
+
+**Your opening minute.** “We forecast two quantities for the IESO Ottawa zone. For the next hour we predict demand, and for tomorrow we predict its lowest hourly reading. Copying the latest observation gives a surprisingly strong reference. On the retained 2025 hours, that reference missed by 36.17 MW on average. Our forest reduced that to 13.47 MW. The harder question is where we would still hesitate to use it. At the highest observed test load it undershot by 98.83 MW.” Chapters 1–9 explain how to reconstruct the comparison. Chapters 10–12 give the evidence to defend it.
+
+For a short rehearsal, start with [the feature decisions](#which-feature-groups-earned-a-place), [the hottest hours](#where-the-ranking-reverses), and [the oral examination](#oral-examination). Then follow the derivations behind any answer you could not reproduce on paper.
 
 ## Reading order
 
@@ -37,6 +41,17 @@ flowchart LR
 
 A **timestamp** labels a time. A **time series** is a sequence of values indexed by time. A **forecast horizon** is how far ahead the target lies. **Seasonality** is a recurring pattern, such as a weekday/weekend cycle; a **trend** is a longer-term change in level. A **peak** is a high observed value. Holidays may change activity and demand, but a calendar label alone does not tell us its effect.
 
+### Put the forecast on a clock
+
+Let $L_t$ be the zonal demand for the hour ending at time $t$, in MW. Let $L_{d,h}$ be the reading labeled hour $h$ of IESO date $d$. The two supervised targets are
+
+$$
+Y_t^{\mathrm{hour}}=L_{t+1}, \qquad
+B_d=\min_{1\le h\le24}L_{d,h}, \qquad Y_d^{\mathrm{day}}=B_{d+1}.
+$$
+
+For the hourly model, the forecast origin is the end of hour $t$. For the daily model, forming $B_d$ requires the last hour of day $d$ to have arrived. If asked whether this delivers a next-day minimum at noon, point to that last reading. Moving the issue time to noon would require reconstructing every daily predictor as it stood at noon and retesting the resulting task. Knowing tomorrow's date is harmless. Knowing today's full-day minimum six hours before the day ends would change the experiment.
+
 ### Two questions, two answers
 
 The hourly target is demand in the next hour. The daily target is the next day's minimum of its 24 hourly readings, called `Baseload` by the scripts. It is not a separately measured constant background component. Both targets use MW but answer different questions and should be compared separately.
@@ -55,6 +70,14 @@ flowchart LR
 
 **In the code:** `coding/01_load_ieso.py`, `coding/02_prepare_featuresv1.py`, `coding/03_prepare_baseloadv1.py`, `coding/06_merge_eccc_ieso.py`, `coding/39_final_model_evaluation.py`.
 
+### How the proposal became this experiment
+
+The final report gives a specific reason for narrowing the scope. The proposal contemplated simulated wind and solar farms, residential and industrial allocation, EV charging and net-load scenarios. The authors could not identify measured generation and charging series with consistent zonal coverage and resolution. Subtracting a hypothetical solar farm from measured demand would estimate a scenario under assumed capacity and output. Scoring that scenario against the original demand series would give the wrong answer to the original forecasting question.
+
+The proposal's Open-Meteo inputs gave way to ECCC station observations and NASA POWER irradiation. Irradiation measures sunlight reaching a surface. Converting it to zonal PV generation would also require installed capacity, orientation, efficiency and availability. The final pipeline uses irradiation as an input. The report documents the source substitution but supplies no head-to-head weather-provider score. Likewise it discusses LSTM and boosting as future comparisons. The available leaderboard supports a ranking among three implemented approaches. A claim about the best algorithm for Ottawa generally would require more competitors, including seasonal persistence, on the same timestamps.
+
+[Project report, “Evolution of Research Scope from Phase 1”](https://github.com/KshitijV97/ELG-5255-Ottawa-electricity-demand-forecasting/blob/main/ELG5255_Research_V4.docx).
+
 ## 2. Python and tabular data
 
 ### Reading a script
@@ -70,6 +93,16 @@ A pandas **DataFrame** is a table with named columns and labeled rows. One row c
 Example: a load table has `(date, hour, demand)` and a weather table has `(date, hour, temperature)`. Joining on both date and hour places the matching temperature on each load row. Joining on date alone can match each hour to many weather rows, duplicating observations. Think of a key as the address printed on a parcel: a city name alone is not enough to identify one apartment.
 
 A **missing value** means a value was not recorded or cannot be used; it is not automatically zero. **Interpolation** estimates a missing value from neighboring observations. If 100 and 120 surround one missing hourly value, linear interpolation gives 110. This borrows information from the future neighbor, so it is unsuitable as a real-time observation unless that neighbor is already available. The preparation scripts flag imputation and remove affected model rows; later joins and exclusions still deserve auditing.
+
+### Follow one join across New Year's Eve
+
+Start with the first hourly test feature row. Its IESO source date is December 31, 2024. Hour-ending 24 places the origin at January 1, 2025, 00:00 fixed EST. Script 06 joins the airport temperature to this **origin** timestamp and requests a one-to-one match. Script 25 subtracts five hours from the NASA POWER UTC timestamps to get the project's fixed EST convention. Applying Toronto's summer daylight-saving offset to just one source would align different physical hours for part of the year.
+
+At that origin, the model has demand history $[942,974,943,1036]$ MW in the order current, one hour back, one day back, one week back. Temperature is $1.5^\circ\mathrm C$. Target hour is 1, weekday code is 2, month is 1 and the weekend flag is zero. All three selected solar lags are zero. The row also contains a holiday flag and wind speed. The hourly forest reads only the twelve columns in its frozen configuration. That distinction matters when someone points at a column in the CSV and asks whether it affected this prediction.
+
+At 01:00 the observed answer is 897 MW. The persistence, linear and forest forecasts were 942.00, 928.52 and 900.58 MW respectively. The forest's signed residual is $897-900.58=-3.58$ MW. On the **next** row, persistence predicts 897 against 880, while the forest predicts 862.72. Persistence wins that hour by 0.28 MW of absolute error. Keep these two cases in mind when reading the annual leaderboard.
+
+Sources: [hourly features](https://github.com/KshitijV97/ELG-5255-Ottawa-electricity-demand-forecasting/blob/main/coding/data/processed/hourly_test_population_holidays_solar_hc_wind.csv) and [saved forecasts](https://github.com/KshitijV97/ELG-5255-Ottawa-electricity-demand-forecasting/blob/main/coding/data/processed/final_model_evaluation/hourly_test_2025_predictions.csv).
 
 ### Fit and predict
 
@@ -87,11 +120,23 @@ Illustration: suppose tomorrow's simplified load is 800 MW with probability 0.25
 
 ### Expectation and conditional expectation
 
-The **expectation** E[Y] is a probability-weighted mean. For possible values y₁, …, yₖ with probabilities p₁, …, pₖ, E[Y] = Σᵢ pᵢyᵢ. The symbol Σ means add the indicated terms; i is an index identifying a possibility. In the example, E[Y] = 0.25 × 800 + 0.75 × 1,000 = 950 MW. The expectation need not itself be a possible outcome, just as an average family size can be fractional.
+Treat the four cards as four equally likely outcomes. The expected reading balances them like weights on a ruler.
 
-Information changes a distribution. Let X denote available features, and x a particular feature row. The **conditional expectation** E[Y | X = x] is the average outcome under the conditional distribution for that information. For example, suppose the two-card distribution on cold days is 800 or 1,000 MW with equal probability: its conditional mean is 900 MW. This is a hypothetical calculation, not evidence about cold Ottawa days. A weather forecast narrows what you expect to wear; it does not remove uncertainty. Similarly, a load prediction can use known information while future demand remains uncertain.
+$$
+\mu=\mathbb E[Y]=\sum_{j=1}^{k}p_j y_j
+       =\tfrac14(800)+\tfrac34(1000)=950\ \mathrm{MW}.
+$$
 
-Under squared-error loss, the conditional mean minimizes expected squared error. Under absolute-error loss, a conditional median—a value with at least half the probability at or below it and at least half at or above it—minimizes expected absolute error; it need not coincide with the mean. The forest is trained using squared-error tree splits by default, while the report prominently evaluates MAE, or mean absolute error. These are related but distinct choices.
+Here $p_j$ is the probability assigned to the possible load $y_j$. Knowing that the hour is cold changes which historical cases you compare. Write $\mu(x)=\mathbb E[Y\mid X=x]$ for the mean after conditioning on feature values $x$. If the two loads were equally likely under those conditions, the mean would become 900 MW. Both distributions in this example are illustrative.
+
+**Why does a leaf predict a mean?** Choose a single forecast $a$ for all cases that reach the leaf. Under squared loss the expected penalty can be expanded around the conditional mean.
+
+$$
+\mathbb E[(Y-a)^2\mid X=x]
+=\operatorname{Var}(Y\mid X=x)+(\mu(x)-a)^2.
+$$
+
+The cross term vanishes because the average of $Y-\mu(x)$ within the group is zero. You cannot change the first term by moving $a$. Choosing $a=\mu(x)$ makes the second term zero. For the original four cards, predicting 950 costs an average of 7,500 MW². Predicting 1,000 costs 10,000 MW². Now score the same decisions by absolute loss. Their costs are respectively 75 and 50 MW. A **median**, the value crossing the halfway point in ordered observations, minimizes absolute loss. The forest fits mean-valued leaves and the project selects configurations by their validation MAE. Fitting an individual tree and choosing a forecasting procedure answer different optimization questions.
 
 **In the code:** `coding/39_final_model_evaluation.py` constructs `X` from selected columns and `y` from the target; the toy probabilities above are explanatory only.
 
@@ -101,15 +146,32 @@ Under squared-error loss, the conditional mean minimizes expected squared error.
 
 A **population** in statistics means all cases of interest; it is different from the human-population feature in this project. A **sample** is the subset observed. Imagine tasting one spoonful of soup: the spoonful may be representative, but it can miss ingredients settled at the bottom. A year of test data is a sample of possible future conditions, not all possible years.
 
-For n observations y₁, …, yₙ, the sample mean is ȳ = (1/n) Σᵢ₌₁ⁿ yᵢ. An observation's **deviation** is yᵢ − ȳ. The population variance of a random variable is Var(Y) = E[(Y − E[Y])²]. A common sample estimate divides the sum of squared deviations by n − 1; this correction estimates population variance under standard independent sampling assumptions. A descriptive mean squared deviation instead divides by n. **Standard deviation** is the square root of variance and returns to the original units.
+For $n$ observations, the sample mean $\bar y$ estimates the population mean $\mu$. The sample variance $s^2$ estimates the population variance $\sigma^2$ under independent, identically distributed sampling.
+
+$$
+\bar y=\frac{1}{n}\sum_{i=1}^{n}y_i,\qquad
+s^2=\frac{1}{n-1}\sum_{i=1}^{n}(y_i-\bar y)^2,\qquad
+\sigma^2=\mathbb E[(Y-\mu)^2].
+$$
+
+Once you fit the mean, the deviations must sum to zero. Knowing all but one therefore determines the last. This explains the one lost degree of freedom. To describe the spread of the observed values themselves, divide their squared deviations by $n$. Taking the square root restores the original units.
 
 Illustration: for 2, 4 and 6 MW, ȳ = 4 MW. Deviations are −2, 0, 2; squared deviations sum to 8 MW². The descriptive variance is 8/3 MW²; the sample variance is 8/2 = 4 MW² and sample standard deviation is 2 MW. Squaring prevents positive and negative deviations from canceling. Time-series observations can be dependent, so independent-sample formulas cannot be blindly used for uncertainty about forecasts.
 
 ### Covariance and correlation
 
-For random variables X and Y, covariance is Cov(X,Y) = E[(X − E[X])(Y − E[Y])]. It is positive when above-average values tend to occur together and negative when one tends to be above average while the other is below. Correlation is Corr(X,Y) = Cov(X,Y)/(σₓσᵧ), where σₓ and σᵧ are their standard deviations; it is undefined if either is zero. It rescales linear association to −1 through 1.
+For random variables X and Y, covariance is $\operatorname{Cov}(X,Y)=\mathbb E[(X-\mathbb E[X])(Y-\mathbb E[Y])]$. It is positive when above-average values tend to occur together and negative when one tends to be above average while the other is below. Correlation is $\operatorname{Corr}(X,Y)=\operatorname{Cov}(X,Y)/(\sigma_X\sigma_Y)$, where σₓ and σᵧ are their standard deviations; it is undefined if either is zero. It rescales linear association to −1 through 1.
 
 Illustration: temperatures [10, 20, 30] and ice-cream sales [1, 2, 3] rise in lockstep and have correlation 1. That alone does not establish that ice cream changes temperature. Both may be affected by season. Correlation is like two clocks whose hands move together: it does not identify which mechanism drives them, and a nonlinear relationship can have small linear correlation.
+
+For the three paired observations above, the centered temperatures are $(-10,0,10)$ and the centered sales are $(-1,0,1)$. Pairwise products sum to 20. Dividing by $3-1$ gives sample covariance 10 in temperature-times-sales units. The sample standard deviations are 10 and 1, so the units cancel in the correlation.
+
+$$
+s_{xy}=\frac{\sum_{i=1}^{n}(x_i-\bar x)(y_i-\bar y)}{n-1},
+\qquad r=\frac{s_{xy}}{s_xs_y}.
+$$
+
+Replacing Celsius with Fahrenheit multiplies the centered temperatures and their standard deviation by the same positive factor. Covariance changes scale while correlation stays the same. For load, a different trap is a U-shaped temperature response. High demand on both hot and cold days can yield weak linear correlation even when temperature is highly informative.
 
 ### Noise, bias and variance
 
@@ -121,7 +183,7 @@ Analogy: an archer whose shots cluster away from the center has systematic bias;
 
 ## 5. Learning, splits and leakage
 
-A **feature** is an input available to a prediction; a **target** is the value to predict. A model learns a function f from historical examples: ŷ = f(x), where x is a feature row and ŷ (y-hat) is the predicted target. **Training** fits the function. **Validation** compares configurations and choices. The **test** assesses a frozen choice on later cases. An untouched test is like an exam whose questions were not used to practice; repeated decisions based on exam answers turn it into practice material.
+A **feature** is an input available to a prediction; a **target** is the value to predict. A model learns a function f from historical examples: $\hat y=f(x)$, where x is a feature row and ŷ (y-hat) is the predicted target. **Training** fits the function. **Validation** compares configurations and choices. The **test** assesses a frozen choice on later cases. An untouched test is like an exam whose questions were not used to practice; repeated decisions based on exam answers turn it into practice material.
 
 For time series, random row splits can train on the future and test on the past. Adjacent rows may also share lagged measurements. **Leakage** is information entering a prediction or decision that would not have been available at the stated forecast time. Examples include a target-day weather measurement treated as an earlier forecast, a rolling average that includes the target hour, or choosing features after inspecting test outcomes.
 
@@ -150,12 +212,35 @@ A model can look good merely because load changes slowly. Comparing it with pers
 
 Let n be the number of test cases, |eᵢ| the absolute value of a residual, and ȳ the mean of the actual test values. The metrics below use the same test cases for all compared models.
 
-- MAE = (1/n) Σᵢ |eᵢ|. It is the average error magnitude in MW; every additional MW of error contributes equally.
-- RMSE = √[(1/n) Σᵢ eᵢ²]. Squaring gives larger errors more influence; the square root returns the result to MW.
-- MAPE = (100/n) Σᵢ |eᵢ/yᵢ|%, when every yᵢ is nonzero. It can explode near zero and is undefined at zero.
-- sMAPE = (100/n) Σᵢ [2|eᵢ|/(|yᵢ| + |ŷᵢ|)]%, when each denominator is nonzero. Its conventions vary, especially at zero.
-- R² = 1 − Σᵢ eᵢ² / Σᵢ(yᵢ − ȳ)², provided the denominator is nonzero. It compares squared error with predicting the actual sample mean; it can be negative.
-- This project's NMAE = 100 × MAE / ȳ, not MAPE. It divides one aggregate by another rather than averaging individual percentage errors.
+The vertical bars denote magnitude, and the hat denotes a prediction. Bias reports a direction. MAE discards direction so that an overshoot cannot cancel an undershoot.
+
+$$
+e_i=y_i-\hat y_i,\qquad
+\mathrm{Bias}=-\frac{1}{n}\sum_{i=1}^{n}e_i,\qquad
+\mathrm{MAE}=\frac{1}{n}\sum_{i=1}^{n}|e_i|.
+$$
+
+RMSE penalizes large errors quadratically before restoring MW units. The denominator of the coefficient of determination measures how much the actual observations varied around their own mean.
+
+$$
+\mathrm{RMSE}=\sqrt{\frac{1}{n}\sum_{i=1}^{n}e_i^2},\qquad
+R^2=1-\frac{\sum_{i=1}^{n}e_i^2}{\sum_{i=1}^{n}(y_i-\bar y)^2}.
+$$
+
+A constant target makes the theoretical $R^2$ denominator zero. For a varying target, a model can score below zero if its squared error exceeds the denominator. Percent metrics require a second choice about the reference scale. The following expressions give numerical values in percent.
+
+$$
+\mathrm{MAPE}=\frac{100}{n}\sum_{i=1}^{n}\frac{|e_i|}{|y_i|},
+\qquad
+\mathrm{NMAE}=100\,\frac{\mathrm{MAE}}{\bar y}.
+$$
+
+$$
+\mathrm{sMAPE}=\frac{100}{n}\sum_{i=1}^{n}
+\frac{2|e_i|}{|y_i|+|\hat y_i|}.
+$$
+
+MAPE gives unusually small actual loads disproportionate weight. At zero actual load its ratio is undefined. The symmetric version needs a convention when both values are zero. The evaluation CSV records NMAE. The site additionally derives MAPE from the saved positive loads.
 
 Illustration: actual [100, 200] and predictions [90, 220] MW give residuals [10, −20] MW. MAE = (10 + 20)/2 = 15 MW; RMSE = √[(100 + 400)/2] ≈ 15.81 MW. MAPE = (10% + 10%)/2 = 10%. Actual mean is 150 MW; NMAE = 100 × 15/150 = 10%. The percentages happen to agree here; they generally do not. The squared-error denominator is (100−150)² + (200−150)² = 5,000, so R² = 1 − 500/5,000 = 0.9. These are toy numbers.
 
@@ -181,11 +266,33 @@ flowchart TD
     C --> E[Predict group mean]
 ```
 
+### Compare the fitted rules on the same inputs
+
+Linear regression fits an intercept $\beta_0$ and one coefficient $\beta_j$ for each of $p$ features. For row $i$, $x_{ij}$ is its value in column $j$. Ordinary least squares chooses coefficients that minimize the training sum of squared residuals.
+
+$$
+\hat y_i=\beta_0+\sum_{j=1}^{p}\beta_j x_{ij},
+\qquad
+\hat{\boldsymbol\beta}=\arg\min_{\boldsymbol\beta}
+\sum_{i=1}^{n}\left(y_i-\beta_0-\sum_{j=1}^{p}\beta_jx_{ij}\right)^2.
+$$
+
+Read “arg min” as “the settings that give the smallest value.” With an intercept and a single straight temperature slope, a one-degree increase changes the prediction by the same amount at every temperature. Heating and cooling features let a linear model have different slopes on either side of 18 °C. A tree can first branch on temperature and then on hour **inside only the hot branch**. That is an interaction. The effect of changing the hour depends on the branch already reached.
+
 ### How a split is selected
 
-For a node containing a set S of targets, define its squared-error impurity as SSE(S) = Σᵢ∈S(yᵢ − ȳₛ)², where ȳₛ is the mean of targets in that node and ∈ means “belongs to.” For a candidate split into left L and right R, the reduction is SSE(S) − SSE(L) − SSE(R). The algorithm searches candidate features and thresholds and greedily chooses a large reduction. **Greedy** means choosing the best immediate step; it does not guarantee the best whole tree. For regression, this is variance reduction; Gini and entropy are classification criteria, not the regression criterion here.
+For a node containing a set S of targets, define its squared-error impurity as $\mathrm{SSE}(S)=\sum_{i\in S}(y_i-\bar y_S)^2$, where ȳₛ is the mean of targets in that node and ∈ means “belongs to.” For a candidate split into left L and right R, the reduction is SSE(S) − SSE(L) − SSE(R). The algorithm searches candidate features and thresholds and greedily chooses a large reduction. **Greedy** means choosing the best immediate step; it does not guarantee the best whole tree. For regression, this is variance reduction; Gini and entropy are classification criteria, not the regression criterion here.
 
 Illustration: ordered targets [2, 4, 8, 10] have mean 6 and SSE 16 + 4 + 4 + 16 = 40. Splitting after the second gives [2, 4] and [8, 10], with means 3 and 9. Each child has SSE 2, total 4, so the reduction is 36. The feature threshold must actually separate those rows; target order alone is not a valid feature.
+
+Put numbers on the split search. Suppose the four feature values, in increasing order, are 760, 800, 900 and 940 MW and the response is the next-hour **change** in MW, with toy targets 2, 4, 8 and 10. The Ottawa model itself fits demand levels. The three distinct midpoints available to this toy tree are 780, 850 and 920. A threshold of 780 leaves a singleton and a group with targets 4, 8 and 10. Their mean is $22/3$ and the two children together have squared error $56/3$. The threshold of 920 gives the same total by symmetry. At 850 the total is just 4. The tree chooses 850 and predicts 3 MW change for a new 810 MW input.
+
+$$
+\mathcal S(A)=\sum_{i\in A}(y_i-\bar y_A)^2,\qquad
+\Delta(s)=\mathcal S(A)-\mathcal S(A_L(s))-\mathcal S(A_R(s)).
+$$
+
+Here $s$ is a candidate threshold, $A$ indexes the parent rows, and $A_L,A_R$ index the children. Dividing every candidate gain by the same parent size yields the usual weighted variance reduction and preserves the ordering. Averaging the two child variances with equal weights would give a one-row child the same influence as a hundred-row child.
 
 ### Overfitting and controls
 
@@ -207,7 +314,13 @@ A second source of diversity is **random feature subsampling**: at each split, t
 
 Let each tree's error have variance σ², and let the correlation between any two tree errors be ρ. Under those equal-variance and equal-correlation assumptions, the average of B trees has variance:
 
-Var(mean error) = ρσ² + (1 − ρ)σ²/B.
+$$
+\operatorname{Var}\!\left(\frac1B\sum_{b=1}^{B}E_b\right)
+=\frac{B\sigma^2+B(B-1)\rho\sigma^2}{B^2}
+=\rho\sigma^2+\frac{1-\rho}{B}\sigma^2.
+$$
+
+$E_b$ denotes tree $b$'s error for a case across repeated fits. Expanding the variance gives $B$ diagonal variance terms and $B(B-1)$ ordered cross-tree covariance terms. Drawing different rows and offering different split features can reduce those covariances. If three trees predict 890, 903 and 910 MW, their forest predicts 901 MW. Increasing the tree count stabilizes that average while the shared component of error persists.
 
 For example, if σ² = 100 MW², ρ = 0.2 and B = 10, the variance is 20 + 8 = 28 MW². If ρ = 1 it stays 100 no matter how many trees are averaged. This is a simplified model of dependence, not a measured value for this project. It explains why adding trees reduces the independent part of variation but not shared error or systematic bias.
 
@@ -229,13 +342,13 @@ A regression leaf predicts an average of training targets; averaging those leaf 
 
 Feature engineering turns raw records into columns usable by a model. Every column should answer: what does it measure, when was it known, and can it be reproduced for future predictions? A model can learn a statistical relationship from a feature that is not operationally available.
 
-A **lag** is an earlier value. If yₜ is load at time t, lag 1 is yₜ₋₁; lag 24 is yₜ₋₂₄. The hourly forest uses current demand and lags of 1, 24 and 168 hours, representing recent, daily and weekly history. The daily forest uses current daily minimum and values 1 and 7 days earlier. A **rolling mean** of the previous k values would be (1/k)Σⱼ₌₁ᵏ yₜ₋ⱼ; the index j starts at 1 to exclude the target at t. The frozen feature lists do not include rolling means. If a row is missing, shifting by rows can differ from shifting by actual hours, so continuity matters.
+A **lag** is an earlier value. If yₜ is load at time t, lag 1 is yₜ₋₁; lag 24 is yₜ₋₂₄. The hourly forest uses current demand and lags of 1, 24 and 168 hours, representing recent, daily and weekly history. The daily forest uses current daily minimum and values 1 and 7 days earlier. A **rolling mean** of the previous k values would be $\frac1k\sum_{j=1}^{k}y_{t-j}$; the index j starts at 1 to exclude the target at t. The frozen feature lists do not include rolling means. If a row is missing, shifting by rows can differ from shifting by actual hours, so continuity matters.
 
 Illustration from a committed hourly test row: current demand is 942 MW, demand one hour earlier is 974 MW, current temperature is 1.5 °C, and the next-hour target is 897 MW. The lagged demand and target play different roles; revealing 897 to the model before prediction would be leakage. This is an example row, not an error statistic.
 
 ### Calendar, weather and other signals
 
-Target hour, day of week, month and weekend encode recurring human routines. The daily forest also includes holiday and population; the hourly forest does not include holiday in its frozen feature list. Calendar values may be known ahead, while holiday definitions and population revisions should be versioned to what was known at the decision time. A model can treat neighboring hour labels 1 and 24 as far apart; cyclic encodings can use sin(2πh/24) and cos(2πh/24), where h is hour and π is the circle constant. The final forests do not use those encodings or Fourier terms.
+Target hour, day of week, month and weekend encode recurring human routines. The daily forest also includes holiday and population; the hourly forest does not include holiday in its frozen feature list. Calendar values may be known ahead, while holiday definitions and population revisions should be versioned to what was known at the decision time. A model can treat neighboring hour labels 1 and 24 as far apart; cyclic encodings can use $\sin(2\pi h/24)$ and $\cos(2\pi h/24)$, where h is hour and π is the circle constant. The final forests do not use those encodings or Fourier terms.
 
 Hourly features include observed temperature and lagged solar radiation; daily features include previous-day mean/min/max temperature, solar summaries, wind summaries and heating/cooling degree days. Using base temperature 18 °C, a heating degree value is max(18 − T, 0) and a cooling degree value is max(T − 18, 0), where T is the relevant temperature. At 12 °C the heating value is 6 and cooling is 0; at 23 °C they are 0 and 5. This threshold is a modeling convention, not a physical switch in every building. For daily HDD and CDD the script uses daily mean temperature. Frozen forest lists contain no humidity, cloud or precipitation columns.
 
@@ -243,7 +356,62 @@ Observed weather is not a weather forecast. The daily weather is joined on the f
 
 **In the code:** `coding/02_prepare_featuresv1.py`, `coding/03_prepare_baseloadv1.py`, `coding/11_prepare_daily_weather.py`, `coding/12_merge_daily_baseload_weather.py`, `coding/28_prepare_heating_cooling_features.py`, `coding/data/processed/final_model_evaluation/final_frozen_model_configurations.csv`.
 
+### Why a temperature column disappeared from some linear fits
+
+Think of a thermostat with two counters. At 12 °C the heating counter reads 6 and cooling reads zero. At 23 °C they read zero and 5. With $T$ in degrees Celsius, both counters together determine $T$ exactly.
+
+$$
+H(T)=\max(18-T,0),\qquad C(T)=\max(T-18,0),\qquad T=18+C(T)-H(T).
+$$
+
+With an intercept, the columns for one, temperature, heating and cooling are linearly dependent. For any real number $k$, adding $k[T-18-C(T)+H(T)]$ to a regression equation changes its coefficients but changes every prediction by zero. The table cannot identify a unique allocation of those slopes. Script 38 removes raw hourly temperature or daily **mean** temperature when both groups are requested and checks matrix rank. The daily minimum and maximum can still supply additional information. A forest can split on redundant features, but they then compete for split opportunities and attribution.
+
+There is a separate model-selection decision here. The best hourly linear configuration used energy, calendar, holidays, solar and heating/cooling (14 predictors). The daily linear winner used energy, solar and heating/cooling (7). Each competed using its own selected inputs. This makes the final test a comparison of two **forecasting procedures**. To isolate the contribution of the model class alone, refit both on an identical feature matrix and tune them under the same validation protocol.
+
+[Regression selection code](https://github.com/KshitijV97/ELG-5255-Ottawa-electricity-demand-forecasting/blob/main/coding/38_linear_regression_feature_selection.py) · [Winning linear configurations](https://github.com/KshitijV97/ELG-5255-Ottawa-electricity-demand-forecasting/blob/main/coding/data/processed/lr_feature_selection/lr_best_feature_configurations.csv).
+
 ## 10. Reconstructing the experiment and its results
+
+### Which decision actually improved the forecast?
+
+Read down each column. Each cell is scored on the same validation year for its target. “Energy-only” in the experiment names means load-history inputs. The measured targets are still power in MW.
+
+| 2024 validation stage | Hourly MAE (MW) | Daily MAE (MW) |
+|---|---:|---:|
+| Persistence | 36.445 | 38.617 |
+| Original Energy-Only RF | 22.872 | 39.091 |
+| RF Step 1 - Baseline Optimization | 22.289 | 37.314 |
+| RF Step 2 - Feature Selection | 17.350 | 32.221 |
+| RF Step 3 - Reoptimization | 14.797 | 28.362 |
+| RF Step 4 - Final Feature Selection | 14.338 | 26.966 |
+
+The original daily forest **lost to copying yesterday**. Its 39.091 MW MAE exceeded 38.617 MW for persistence. This is a counterexample to the claim that adding trees automatically improves a forecast. Tuning on load history alone cut daily MAE to 37.314 MW. The winning load-only daily configuration used depth 4, at least 16 samples per leaf and at least 80 to split. The hourly winner at this stage used depth 12, leaf minimum 8 and split minimum 40. These settings were conditional on a restricted set of predictors.
+
+The first group search kept historical demand in every candidate. It added combinations of seven optional groups. At this stage the hourly winner used temperature and calendar alongside history (17.350 MW). The daily winner added temperature, calendar, population, holidays and degree terms (32.221 MW). Script 36 then retuned **on those selected inputs**. Hourly MAE dropped by another 2.554 MW to 14.797. A deeper tree can exploit an hour-of-day split that was impossible when hour was absent. That mechanism explains why it is reasonable to search again. The results measure the combined change in settings and cannot assign the entire gain to depth.
+
+The last search reran the group combinations using the revised settings. Solar entered the hourly winner and solar and wind entered the daily winner. The hourly forest now had a leaf minimum of one, and the daily depth limit became 15. The staged procedure searched alternating slices of the possible group-by-settings combinations. Its minimum is the best **observed** score along that search path. A full joint search or another validation year could select differently.
+
+[Stage-by-stage scores](https://github.com/KshitijV97/ELG-5255-Ottawa-electricity-demand-forecasting/blob/main/coding/data/processed/rf_final_feature_selection/rf_complete_optimization_progress.csv) · [Tuned load-only settings](https://github.com/KshitijV97/ELG-5255-Ottawa-electricity-demand-forecasting/blob/main/coding/data/processed/hyperparameter_optimization/rf_best_simultaneous_hyperparameters.csv).
+
+### Which feature groups earned a place?
+
+**Why keep solar but omit wind hourly?** Ask a question the experiment actually answers. Keep the other six group switches at the winner's values, flip the seventh, refit and compare the 2024 validation MAE. Each cell below gives the alternative's MAE in MW and its increase over the winner. Energy is mandatory in all 128 combinations per task. The implementation caps candidate split features at the number of available columns.
+
+| Optional group | Hourly change from winner | Daily change from winner |
+|---|---|---|
+| Temperature | Remove → 14.936 (+0.598) | Remove → 29.257 (+2.291) |
+| Calendar | Remove → 17.967 (+3.629) | Remove → 27.744 (+0.777) |
+| Population | Add → 14.440 (+0.102) | Remove → 28.498 (+1.532) |
+| Holidays | Add → 14.376 (+0.038) | Remove → 27.221 (+0.255) |
+| Solar | Remove → 14.797 (+0.459) | Remove → 27.167 (+0.200) |
+| Heating / Cooling | Add → 14.498 (+0.160) | Remove → 27.724 (+0.758) |
+| Wind | Add → 14.582 (+0.244) | Remove → 28.185 (+1.219) |
+
+Read the calendar row as the cost of dropping the whole calendar bundle from that selected model. It cannot identify the individual value of hour versus weekday. Read a small increase as a close contest on one year. Keeping all groups daily was the numerical winner under the specified MAE rule. The table supplies no uncertainty interval for that selection margin. This is especially important for population, which changes across years but is constant inside the 2025 test year.
+
+Rolling means, Fourier terms and separate humidity or precipitation groups have no switch in this table. Their omission establishes the boundary of the search. Attributing a loss to them would require a new experiment. For a defensible extension, introduce one predeclared group, compare on historical chronological folds, and reserve a later period for the final assessment.
+
+[All final candidate fits](https://github.com/KshitijV97/ELG-5255-Ottawa-electricity-demand-forecasting/blob/main/coding/data/processed/rf_final_feature_selection/rf_final_feature_selection_results.csv).
 
 ### Training, validation and test
 
@@ -259,6 +427,14 @@ The script compares persistence, ordinary linear regression and Random Forest. T
 | Daily persistence | 39.65 | 53.82 | 0.8160 |
 
 The hourly forest's MAE is about 22.70 MW lower than persistence on these rows; the daily forest's is about 10.99 MW lower. The table does not mean that every forecast beats persistence or that this difference will recur in every year. For the 2024 validation period, hourly forest MAE was 14.34 MW and daily forest MAE was 26.97 MW. Those are validation results, not another untouched test.
+
+### Where the ranking reverses
+
+For hourly RF on 2025, the median absolute error is 10.38 MW, the 95th percentile is 35.94 MW and the largest error is 112.06 MW. A percentile is an ordered cutoff. Roughly one in twenty retained cases had an absolute error at or above the 95th-percentile threshold. The peak-load miss answers a different question because ordering by observed load selects different rows from ordering by error.
+
+In the 1,834 retained hours with temperatures from 10 to 18 °C, RF MAE was 11.95 MW. In the 117 hours at or above 30 °C, it rose to 22.12 MW, with mean signed bias −8.94 MW. Linear regression scored **18.90 MW** in that hottest group. A linear function can continue a slope beyond observed inputs, while terminal leaves predict bounded averages. That is a plausible mechanism to investigate. These subgroup scores alone cannot determine whether extrapolation, the mix of hours or another correlated input produced the reversal. Switching models above 30 °C after seeing these figures would require evaluating that new rule on fresh data.
+
+[Error percentiles](https://github.com/KshitijV97/ELG-5255-Ottawa-electricity-demand-forecasting/blob/main/coding/data/processed/final_scientific_error_analysis/absolute_error_statistics.csv) · [Errors by operating condition](https://github.com/KshitijV97/ELG-5255-Ottawa-electricity-demand-forecasting/blob/main/coding/data/processed/final_scientific_error_analysis/grouped_error_analysis.csv).
 
 ### Peaks and uncertainty
 
@@ -278,6 +454,50 @@ Analogy: removing one road from a map can reveal whether drivers use it, but it 
 
 The interpretability script also produces SHAP values and SHAP dependence plots. A SHAP value allocates a model prediction's difference from a reference across features according to a chosen explanatory setup; a dependence plot compares a feature's value with its contribution. Correlated features and background choices affect interpretation. A SHAP contribution is not an intervention or causal effect. The existing dependence plots are not a claim of partial dependence or a measurement of what would happen if temperature were changed.
 
+### Why two importance measures disagree about population
+
+A shuffled column asks an operational question about a **fixed model**. Let $X^{\pi,j}$ be the test table with column $j$ reordered by a permutation $\pi$. Across 20 shuffles the code averages the following increase in test MAE.
+
+$$
+I_j=\frac{1}{20}\sum_{r=1}^{20}
+\left[\mathrm{MAE}\!\left(y,f(X^{\pi_r,j})\right)-\mathrm{MAE}(y,f(X))\right].
+$$
+
+Shuffling current hourly demand alone raised MAE by 160.97 MW from a 13.47 MW baseline. The operation can pair a winter-evening load with another season's temperature and hour. Shuffling the four history columns **together** preserves their within-row associations but breaks their connection to the target and other predictors. The grouped increase was 191.46 MW. These numbers answer different questions from the validation refits in chapter 10, where a new forest could learn substitutes for an omitted column.
+
+SHAP instead asks how to allocate a particular model prediction relative to a reference. Think of dividing a shared bill among contributors. Contributions may be positive or negative, but the allocation must add back to the total.
+
+$$
+f(x)=\phi_0+\sum_{j=1}^{p}\phi_j(x).
+$$
+
+Here $\phi_0$ is the reference prediction in MW and $\phi_j(x)$ the contribution credited to feature $j$ for row $x$. For daily RF the report gives a mean absolute population attribution of about 6.68 MW, while shuffling population within 2025 changes essentially nothing. Every 2025 row has the same population. Reordering identical values preserves the column, but the historical paths in the forest include several annual population values. Both results follow from the questions asked. Neither identifies how many MW an additional resident consumes.
+
+Script 41 first tried interventional explanations with a background sample. The RF explanations failed the numerical reconstruction check under that setup. The recorded RF method uses tree-path-dependent explanations. The largest reconstruction discrepancy for hourly RF was about $9.12\times10^{-11}$ MW. That check establishes arithmetic consistency of the attribution. Evidence about a real-world intervention would require a different design.
+
+[Permutation results](https://github.com/KshitijV97/ELG-5255-Ottawa-electricity-demand-forecasting/blob/main/coding/data/processed/final_model_interpretability/permutation_importance.csv) · [SHAP verification](https://github.com/KshitijV97/ELG-5255-Ottawa-electricity-demand-forecasting/blob/main/coding/data/processed/final_model_interpretability/verification.csv).
+
+### Can consecutive test hours count as independent evidence?
+
+Wind, temperature and demand ramps persist across neighboring hours. Script 40 matches clock times at each lag so gaps do not turn two nonadjacent hours into neighbors. Lag-one residual correlation was 0.153 for the hourly forest over 8,733 matched pairs. Compare the two models on the **same** case first, then resample contiguous runs of those paired differences.
+
+$$
+d_t=|y_t-\hat y_t^{\mathrm{LR}}|-|y_t-\hat y_t^{\mathrm{RF}}|,
+\qquad \bar d=\frac1n\sum_{t=1}^{n} d_t.
+$$
+
+For the first 2025 hour, $d_t=31.52-3.58=27.94$ MW in favor of the forest. A different hour may favor linear regression. The annual average was 6.63 MW. Resampling isolated hours would break serial dependence. The primary hourly comparison sampled contiguous 24-hour blocks with replacement, excluded blocks crossing gaps and formed 5,000 resampled means. If $q_{.025}$ and $q_{.975}$ are the lower and upper bootstrap quantiles, the basic interval reflects them about the observed mean.
+
+$$
+[\,2\bar d-q_{.975},\;2\bar d-q_{.025}\,].
+$$
+
+The 95% interval for hourly LR minus RF MAE was **6.23 to 7.02 MW**. With a 168-hour block it widened to 5.84 to 7.05 MW. For daily baseload, the primary seven-day blocks gave 5.16 MW with an interval of 3.10 to 7.21 MW. All three intervals favor the forest under those resampling assumptions. They quantify uncertainty in a **mean difference between methods**. They cannot tell an operator the range for tomorrow's individual load. They also condition on the fitted models and the available year, so they do not capture repeated tuning or future regime changes.
+
+**Was 2025 untouched?** Script 39 verifies the frozen 2024 validation scores before its final 2025 scoring loop. Earlier numbered scripts, including 10 and 16, also evaluate 2025, and earlier test outputs are committed. The implementation supports chronological separation of training, validation and test rows. It cannot establish that nobody saw earlier 2025 results during development. A prospective evaluation would log predictions and their input vintages before the outcomes arrive.
+
+[Block comparisons](https://github.com/KshitijV97/ELG-5255-Ottawa-electricity-demand-forecasting/blob/main/coding/data/processed/final_scientific_error_analysis/bootstrap_model_comparisons.csv) · [Analysis implementation](https://github.com/KshitijV97/ELG-5255-Ottawa-electricity-demand-forecasting/blob/main/coding/40_final_scientific_error_analysis.py).
+
 ### What a stronger follow-up would require
 
 A future operational evaluation would archive weather forecasts with issue times, define precisely when demand readings become available, preserve data revisions, and evaluate rolling-origin forecasts after each information cutoff. A fresh later test is needed after decisions based on 2025 interpretation. Test intervals for coverage and check errors in extreme temperatures, holidays and abrupt changes. Compare with seasonal naive baselines where appropriate. These are proposals, not results already established by the repository.
@@ -295,8 +515,49 @@ A future operational evaluation would archive weather forecasts with issue times
 | σ², ρ, B | Tree error variance, pairwise correlation, tree count |
 | Σ, √, ∈ | Sum, square root, membership |
 
-**Formula sheet:** E[Y] = Σᵢpᵢyᵢ; Var(Y) = E[(Y − E[Y])²]; Cov(X,Y) = E[(X − E[X])(Y − E[Y])]; Corr(X,Y) = Cov(X,Y)/(σₓσᵧ). MAE = Σᵢ|yᵢ − ŷᵢ|/n; RMSE = √[Σᵢ(yᵢ − ŷᵢ)²/n]; R² = 1 − Σᵢ(yᵢ − ŷᵢ)²/Σᵢ(yᵢ − ȳ)²; MAPE and sMAPE are in chapter 6. Under the equal-variance and equal-correlation assumptions, Var(mean tree error) = ρσ² + (1 − ρ)σ²/B.
+### Equations to put on the whiteboard
 
-**Reproduce the website:** from the repository root, run `python3 scripts/export_results.py` and `python3 scripts/build_site.py`. These read the committed prediction and interpretation tables; they do not train models. To refit, `python3 coding/39_final_model_evaluation.py` requires pandas, NumPy, matplotlib, scikit-learn and joblib and overwrites its output files. Versions are not pinned, so exact reproduction is not guaranteed. Interpretability additionally uses SHAP. Do not download source data without checking permissions and terms. The [previous short pathway](learning-pathway-original.md) is preserved as an appendix.
+Start with the two baseline rules. Write the target time on the left and the latest available measurement on the right. For comparison, a weekly seasonal baseline would copy the same target hour one week earlier. The final three-way comparison scores the first rule for each horizon.
+
+$$
+\hat L_{t+1}^{\mathrm{pers}}=L_t,\qquad
+\hat B_{d+1}^{\mathrm{pers}}=B_d,\qquad
+\hat L_{t+1}^{\mathrm{weekly}}=L_{t+1-168}.
+$$
+
+For a fitted forest, let $A_b(x)$ be the training observations in the leaf reached by input $x$ in tree $b$, counting bootstrap duplicates. The inner average explains the leaf prediction. The outer average explains why the overall prediction lies between training target extremes.
+
+$$
+\hat f(x)=\frac1B\sum_{b=1}^{B}
+\left(\frac{1}{|A_b(x)|}\sum_{i\in A_b(x)}y_i\right).
+$$
+
+To express improvement over persistence, take the error saved **relative to the reference error**. Using the hourly test MAEs gives the reported relative gain. Each denominator has a different meaning from the mean load used in NMAE.
+
+$$
+100\left(1-\frac{\mathrm{MAE}_{\mathrm{RF}}}{\mathrm{MAE}_{\mathrm{pers}}}\right)
+\approx100\left(1-\frac{13.4681}{36.1721}\right)=62.77\%.
+$$
+
+### Oral examination
+
+1. **Trace a forecast you could have issued.** Start at midnight fixed EST on January 1. Draw a line between the last known 942 MW reading and the later 897 MW answer. Name the two timestamp keys used in the weather join. Explain which extra assumption about reporting delay you would verify before deploying.
+2. **Why did tuning twice help?** Reconstruct the four selection stages in chapter 10. Compare the preferred hourly leaf minimum with load-only inputs and after the first feature search. Explain why extra calendar information can support finer partitions and why the experiment cannot establish a globally optimal forest.
+3. **Could the linear model use both raw temperature and both degree terms?** Write the identity in chapter 9. Show how it makes one column redundant in a regression with an intercept. Explain why a tree faces a different problem with redundant columns.
+4. **Does the apparent improvement survive temporal dependence?** Define the per-hour paired loss difference, explain why hours from the same day can move together, and interpret the interval in chapter 11. Identify the outcome for which the study supplies no interval.
+5. **Would you use the forecast for capacity planning?** Compare annual MAE, the signed miss at the highest retained hour and the hottest-group ranking. Name the cost of a missed peak that would have to be specified to optimize for the planner's decision.
+6. **Would you promise similar performance next year?** Describe the hold-out design, the earlier scripts' access to 2025, and the retrospective weather measurements. Propose a dated forecast log and a later prospective evaluation as an empirical check.
+
+### Three follow-up answers to practise aloud
+
+**“You report an hourly $R^2$ above 0.99. Why do I need the other metrics?”** “The denominator of $R^2$ uses the variability across the entire year's actual demand. A model can track the seasonal level well while still missing rapid changes. Persistence alone reached 0.9447. The forest's 22.70 MW reduction in MAE against persistence tells me what the extra complexity bought. The 98.83 MW shortfall at the year's highest retained hour tells me what that annual average conceals.”
+
+**“If I gave you an extra hour to improve the experiment, what would you test?”** “I would build the weekly seasonal reference from the original chronological hour grid. I would join each target to the reading 168 hours earlier, flag missing or imputed reference values, and score all models on their common rows. That would measure how much of the hourly gain simple weekly repetition can reproduce. The final comparison has no score for that alternative.”
+
+**“Why retain population if shuffling it does nothing?”** “During validation, removing the population group from the winning daily configuration and refitting raised MAE by 1.532 MW. During 2025 the frozen model received the same annual population on every row. A within-year shuffle could not alter its predictions. Those are two different experiments. Identifying demand growth attributable to population would require independent variation and a strategy for separating it from other year-to-year changes.”
+
+A rehearsal works best with the annual score table covered. Draw the timeline and the split first, derive a metric from a prediction row, and then use the table to check your conclusion.
+
+**Reproduce the website:** from the repository root, with Pandoc on the build machine, run `python3 scripts/export_results.py` and `python3 scripts/build_site.py`. These read the committed prediction and interpretation tables; they do not train models. To refit, `python3 coding/39_final_model_evaluation.py` requires pandas, NumPy, matplotlib, scikit-learn and joblib and overwrites its output files. Versions are not pinned, so exact reproduction is not guaranteed. Interpretability additionally uses SHAP. Do not download source data without checking permissions and terms. The [previous short pathway](learning-pathway-original.md) is preserved as an appendix.
 
 **In the code:** `scripts/export_results.py`, `scripts/build_site.py`, `coding/39_final_model_evaluation.py`, `coding/data/processed/final_model_evaluation/`, `coding/data/processed/final_model_interpretability/`.
