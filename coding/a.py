@@ -1,1 +1,0 @@
-ok kshitij this is the plan i will code on in all the features and we talk more on it friday capiche
