@@ -179,6 +179,8 @@ Analogy: an archer whose shots cluster away from the center has systematic bias;
 
 **In the code:** `coding/39_final_model_evaluation.py` computes mean bias and errors; `coding/40_final_scientific_error_analysis.py` investigates error patterns.
 
+**In the live forecast:** the stepped-forward forest showed a prediction bias of about −20 MW (too low) in 2025, because demand has grown since the 2020–2023 training years and a random forest cannot forecast above the values it was trained on. The live job adds back the forest's median miss at each distance ahead, measured on 2024. On 2025 that cut the average miss from 41.0 to 37.3 MW and the bias to −3.6 MW. It is a correction of prediction bias, not model bias: the model itself is unchanged. See [why the forecast is corrected for bias](live/#bias-correction).
+
 ## 5. Learning, splits and leakage
 
 A **feature** is an input available to a prediction; a **target** is the value to predict. A model learns a function f from historical examples: $\hat y=f(x)$, where x is a feature row and ŷ (y-hat) is the predicted target. **Training** fits the function. **Validation** compares configurations and choices. The **test** assesses a frozen choice on later cases. An untouched test is like an exam whose questions were not used to practice; repeated decisions based on exam answers turn it into practice material.

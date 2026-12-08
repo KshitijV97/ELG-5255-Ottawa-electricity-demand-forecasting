@@ -35,6 +35,9 @@
     #compare-chart .grid { stroke: var(--viz-grid); }
     #compare-chart .axis { fill: var(--viz-text); font-size: 12px; }
     #compare-chart .axis-title { fill: #172c36; font-size: 13px; font-weight: 600; }
+    #bias-table { border-collapse: collapse; margin: 1rem 0; }
+    #bias-table th, #bias-table td { padding: .3rem .8rem; text-align: right; }
+    #bias-table caption { text-align: left; font-size: .9rem; padding-bottom: .3rem; }
     #compare-table { border-collapse: collapse; margin-top: 1rem; }
     #compare-table th, #compare-table td { padding: .3rem .8rem; text-align: right; }
     #compare-table th:first-child, #compare-table td:last-child { text-align: left; }
@@ -92,12 +95,41 @@
        been published by the start of that hour.</p>
     <p id="compare-status" role="status">Loading comparison…</p>
     <p id="compare-bias" class="note" hidden></p>
+    <p class="note"><a href="#bias-correction">Why the forecast is corrected for bias</a></p>
     <div id="compare-legend" aria-hidden="true">
       <span><i style="border-top:3px solid var(--viz-actual)"></i>Actual demand</span>
       <span><i style="border-top:3px dashed var(--viz-forest)"></i>Forecast</span>
     </div>
     <div id="compare-chart"></div>
     <table id="compare-table"></table>
+  </section>
+  <section id="bias-correction" aria-labelledby="bias-heading">
+    <h2 id="bias-heading">Why the forecast is corrected for bias</h2>
+    <p><strong>The problem.</strong> Before the correction, the forecast was too low far more often than too high.
+       In 2025 it averaged about 20 MW below actual from 6 to 72 hours ahead. That is a steady lean, not random
+       scatter, and it has two causes:</p>
+    <ul>
+      <li><strong>Demand has grown since training.</strong> The models learned from 2020–2023. Ottawa's average
+          daily minimum rose from 770 MW in 2020 to 827 MW in 2025. A random forest forecasts by averaging past
+          hours that looked similar, so it can never forecast higher than anything it saw in training. On busy
+          hours today it runs out of room and comes out low.</li>
+      <li><strong>Errors carry forward.</strong> IESO publishes demand once a day, so the page steps forward
+          from the latest published hour: each forecast hour becomes the next hour's "latest demand". A
+          forecast that starts low stays low, and the lean builds up with distance ahead.</li>
+    </ul>
+    <p><strong>The fix.</strong> Every miss has two parts. One is <em>noise</em>, which nothing can remove. The
+       other is <em>bias</em>, the part that repeats every time. Because bias repeats, it can be measured and added
+       back. For each distance ahead (1 hour, 2 hours … 72 hours) we took the forest's typical miss
+       (the median of forecast minus actual) on 2024 and now add it to every forecast that far ahead. The
+       daily minimum gets the same treatment for 1, 2 and 3 days ahead.</p>
+    <p><strong>Why 2024.</strong> The correction is measured on 2024 and scored on 2025, a year it never saw.
+       Measuring and scoring on the same year would make it look better than it is. The table shows the 2025
+       results:</p>
+    <table id="bias-table"><caption>Loading…</caption></table>
+    <p><strong>What it cannot fix.</strong> It is a fixed shift learned from an average year. On an unusually
+       cold day, demand can climb far above anything in the training years, and the forecast will still come out
+       low. Retraining on recent years would address that properly. The likely range around the forecast, and the
+       accuracy figures under each card, are measured on the corrected forecast.</p>
   </section>
   <section id="history">
     <h2>How the one-hour-ahead forecast did in the last 7 days</h2>

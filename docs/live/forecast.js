@@ -60,9 +60,14 @@
     return { clock: c, next, today: day(c.today), tomorrow: day(c.tomorrow) };
   }
 
-  /** Typical error band at a distance ahead (1-based), from the backtest. */
+  /**
+   * Typical error band at a distance ahead (1-based), from the backtest. Uses the
+   * bias-corrected forest's errors when the backtest has them, because the published
+   * forecast is corrected.
+   */
   function band(backtest, kind, ahead) {
-    const rows = backtest && backtest[kind] && backtest[kind].random_forest;
+    const table = backtest && backtest[kind];
+    const rows = table && (table.random_forest_corrected || table.random_forest);
     if (!rows || !rows.length) return null;
     return rows[Math.min(ahead, rows.length) - 1];
   }
@@ -288,6 +293,19 @@
   }
 
   /**
+   * The backtest as it applies to this forecast: a forecast made before the bias
+   * correction existed (no ``random_forest_uncorrected``) is compared with the
+   * uncorrected backtest.
+   */
+  function matchBacktest(doc, backtest) {
+    if (!backtest) return backtest;
+    const corrected = doc && doc.hourly && doc.hourly.length && "random_forest_uncorrected" in doc.hourly[0];
+    if (corrected) return backtest;
+    const strip = (table) => table && Object.fromEntries(Object.entries(table).filter(([k]) => k !== "random_forest_corrected"));
+    return { ...backtest, bias_correction: undefined, hourly: strip(backtest.hourly), daily: strip(backtest.daily) };
+  }
+
+  /**
    * One line explaining a consistent lean in the compared hours, using the backtest's
    * mean bias at the same distances ahead. Empty when there is no clear lean.
    */
@@ -306,19 +324,66 @@
       if (b && typeof b.bias === "number") bands.push(b.bias);
     }
     const past = bands.length ? bands.reduce((a, b) => a + b, 0) / bands.length : null;
+    const causes =
+      `Ottawa demand has grown since the 2020–2023 training years (the average daily minimum rose from ${GROWTH.from} MW in 2020 to ${GROWTH.to} MW in 2025), and a random forest cannot forecast above the levels it was trained on. ` +
+      "Each forecast hour is also fed back as the next hour's \"latest demand\", so an early shortfall carries forward.";
+    const fix = backtest && backtest.bias_correction;
     if (low >= 0.75 * rows.length) {
+      const head = `Why is the forecast mostly below actual? It was low in ${low} of ${rows.length} hours, by ${Math.round(-mean)} MW on average.`;
+      if (fix) {
+        const added = [];
+        for (let a = lo; a <= hi; a++) added.push(fix.hourly[Math.min(a, fix.hourly.length) - 1]);
+        const avg = added.reduce((a, b) => a + b, 0) / added.length;
+        return `${head} That is after the bias correction, which already adds ${Math.round(avg)} MW on average at ${range} ahead (the forest's usual shortfall, measured on 2024). ` +
+          `The rest is beyond the usual lean. That happens when demand climbs above the training years' levels, as on cold days: ${causes}`;
+      }
       const backtestText = past !== null && past < 0
         ? ` At ${range} after the latest published reading, the 2025 backtest was also low on average, by ${Math.round(-past)} MW, so some lean is expected${-mean > 2 * -past ? "; this miss is larger than usual" : ""}.`
         : "";
-      return `Why is the forecast mostly below actual? It was low in ${low} of ${rows.length} hours, by ${Math.round(-mean)} MW on average.${backtestText} ` +
-        `Two causes: Ottawa demand has grown since the 2020–2023 training years (the average daily minimum rose from ${GROWTH.from} MW in 2020 to ${GROWTH.to} MW in 2025), and a random forest cannot forecast above the levels it was trained on. ` +
-        "Each forecast hour is also fed back as the next hour's \"latest demand\", so an early shortfall carries forward. A bias correction is not applied yet.";
+      return `${head}${backtestText} Two causes: ${causes}`;
     }
     if (high >= 0.75 * rows.length) {
       return `The forecast was above actual in ${high} of ${rows.length} hours, by ${Math.round(mean)} MW on average. ` +
         "In the 2025 backtest the forecast leaned low rather than high, so an over-forecast like this usually comes from weather: a forecast colder or hotter than what happened.";
     }
     return "";
+  }
+
+  /** Rows for the bias-correction table: what is added and the 2025 effect. */
+  function biasRows(backtest, aheads = [1, 6, 12, 24, 48, 72]) {
+    const fix = backtest && backtest.bias_correction;
+    const raw = backtest && backtest.hourly && backtest.hourly.random_forest;
+    const fixed = backtest && backtest.hourly && backtest.hourly.random_forest_corrected;
+    if (!fix || !raw || !fixed) return [];
+    return aheads.filter((a) => a <= raw.length).map((a) => ({
+      ahead: a,
+      added: fix.hourly[a - 1],
+      maeBefore: raw[a - 1].mae,
+      maeAfter: fixed[a - 1].mae,
+      biasBefore: raw[a - 1].bias,
+      biasAfter: fixed[a - 1].bias,
+    }));
+  }
+
+  function drawBiasTable(backtest) {
+    const table = document.getElementById("bias-table");
+    if (!table) return;
+    const rows = biasRows(backtest);
+    if (!rows.length) {
+      table.innerHTML = "<caption>Bias-correction figures are not available.</caption>";
+      return;
+    }
+    const raw = backtest.hourly.random_forest, fixed = backtest.hourly.random_forest_corrected;
+    const mean = (list, key) => list.reduce((a, r) => a + r[key], 0) / list.length;
+    const better = raw.filter((r, i) => fixed[i].mae < r.mae).length;
+    const signed = (v) => `${v > 0 ? "+" : ""}${v.toFixed(1)}`;
+    table.innerHTML =
+      `<caption>2025 test year, ${backtest.origins} forecasts from each midnight. Average miss over 1–${raw.length} hours ahead: ` +
+      `${mean(raw, "mae").toFixed(1)} MW before, ${mean(fixed, "mae").toFixed(1)} MW after; lower at ${better} of ${raw.length} distances ahead. ` +
+      "Lean = average of forecast minus actual (negative: too low).</caption>" +
+      "<thead><tr><th>Hours ahead</th><th>Added (MW)</th><th>Average miss before → after (MW)</th><th>Lean before → after (MW)</th></tr></thead><tbody>" +
+      rows.map((r) => `<tr><th scope="row">${r.ahead}</th><td>${signed(r.added)}</td><td>${r.maeBefore.toFixed(1)} → ${r.maeAfter.toFixed(1)}</td><td>${signed(r.biasBefore)} → ${signed(r.biasAfter)}</td></tr>`).join("") +
+      "</tbody>";
   }
 
   function drawComparison(doc, backtest) {
@@ -376,7 +441,9 @@
     const base = section.dataset.base || "";
     const note = document.getElementById("forecast-status");
     try {
-      const [doc, backtest] = await Promise.all([loadForecast(base), getJson(`${base}models/forward_backtest.json`).catch(() => null)]);
+      const [doc, loaded] = await Promise.all([loadForecast(base), getJson(`${base}models/forward_backtest.json`).catch(() => null)]);
+      const backtest = matchBacktest(doc, loaded);
+      drawBiasTable(loaded);
       const now = Date.now();
       drawCards(document.getElementById("forecast-cards"), doc, backtest, now);
       const chart = document.getElementById("forecast-chart");
@@ -393,9 +460,10 @@
       }
       const compareNote = document.getElementById("compare-status");
       if (compareNote) compareNote.textContent = "Appears with the first published forecast.";
+      getJson(`${base}models/forward_backtest.json`).then(drawBiasTable, () => drawBiasTable(null));
       note.textContent = "No forecast has been published yet. It appears after the first hourly run of the forecast job, and refreshes every hour after that.";
     }
   }
 
-  return { clock, headline, band, compareSummary, biasNote, estLabel, estToMs, niceLabel, dataBranchUrl, init };
+  return { clock, headline, band, compareSummary, biasNote, matchBacktest, biasRows, estLabel, estToMs, niceLabel, dataBranchUrl, init };
 });
