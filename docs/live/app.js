@@ -1,0 +1,57 @@
+/* Page wiring for docs/live/index.html. Model maths lives in model.js. */
+(async function () {
+  "use strict";
+  const status = document.getElementById("status");
+  const form = document.getElementById("inputs");
+  const picker = document.getElementById("sample");
+  try {
+    const get = (name) => fetch(`models/${name}`);
+    const [meta, lr, samples] = await Promise.all([
+      get("hourly_random_forest.json").then((r) => r.json()),
+      get("hourly_linear_regression.json").then((r) => r.json()),
+      get("sample_inputs.json").then((r) => r.json()),
+    ]);
+    const blob = await get("hourly_random_forest.bin").then((r) => r.arrayBuffer());
+    const forest = OttawaModel.loadForest(meta, blob);
+    const linear = OttawaModel.loadLinear(lr);
+    const names = [...new Set([...meta.features, ...lr.features])];
+
+    for (const name of names) {
+      const label = document.createElement("label");
+      label.textContent = name;
+      const input = document.createElement("input");
+      input.type = "number";
+      input.step = "any";
+      input.name = name;
+      label.append(input);
+      form.append(label);
+    }
+    samples.forEach((row, i) => {
+      const option = document.createElement("option");
+      option.value = i;
+      option.textContent = `${row.DateTime_EST} (EST)`;
+      picker.append(option);
+    });
+
+    const show = (id, v) => {
+      document.getElementById(id).textContent = v.toFixed(1);
+    };
+    const predict = () => {
+      const row = Object.fromEntries(names.map((n) => [n, Number(form.elements[n].value)]));
+      show("forest", forest.predict(row));
+      show("linear", linear.predict(row));
+    };
+    const load = () => {
+      const row = samples[Number(picker.value)];
+      for (const n of names) form.elements[n].value = row[n];
+      show("actual", row.Target_Next_Hour);
+      predict();
+    };
+    form.addEventListener("input", predict);
+    picker.addEventListener("change", load);
+    load();
+    status.textContent = `Model loaded: ${meta.n_trees} trees, ${(meta.bytes / 1e6).toFixed(1)} MB.`;
+  } catch (error) {
+    status.textContent = `Could not load the model: ${error.message}`;
+  }
+})();
