@@ -1,0 +1,498 @@
+"""Forecast Ottawa demand forward from the latest published data.
+
+Covers every hour to the end of tomorrow, plus today's and tomorrow's minimum hourly
+demand.
+
+Run hourly by ``.github/workflows/live-forecast.yml``.
+
+Why "forward from the latest data" rather than one hour ahead of now: IESO publishes
+Ottawa-zone demand once a day (around 07:30 EST), up to the end of the previous day.
+So when this runs, the newest known reading is usually 8 to 32 hours old. The frozen
+models forecast one step (one hour, or one day) ahead; to reach the hour after "now"
+they are stepped forward, each forecast becoming the next step's "latest demand".
+Future weather comes from Open-Meteo's forecast. The typical error at each distance
+ahead is measured by ``--backtest`` on the 2025 test year and shipped with the output.
+
+Sources (all public, no keys): IESO ``PUB_DemandZonal`` (demand), ECCC Ottawa Intl A
+hourly observations (temperature, wind), Open-Meteo (temperature and wind forecast,
+shortwave radiation).
+
+Usage::
+
+    python3 scripts/live_forecast.py --out forecast.json
+    python3 scripts/live_forecast.py --backtest docs/live/models/forward_backtest.json
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import io
+import json
+import sys
+from datetime import UTC, date, datetime, timedelta
+from pathlib import Path
+
+import holidays
+import numpy as np
+import pandas as pd
+from sklearn.ensemble import RandomForestRegressor
+from sklearn.linear_model import LinearRegression
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+sys.path.insert(0, str(SCRIPT_DIR))
+import daily_forecast_check as check  # noqa: E402
+import export_hourly_model as exporter  # noqa: E402
+
+DAILY_SUFFIX = "_population_holidays_solar_hc_wind.csv"
+DAILY_TARGET = "Target_Next_Day_Baseload"
+OPEN_METEO_LIVE_URL = (
+    "https://api.open-meteo.com/v1/forecast?latitude=45.4215&longitude=-75.6972"
+    "&hourly=temperature_2m,wind_speed_10m,shortwave_radiation"
+    "&past_days={past_days}&forecast_days=3&timezone=GMT&wind_speed_unit=kmh"
+)
+# ECCC reports in LST (fixed UTC-5); Open-Meteo instantaneous values are labelled in GMT.
+GMT_TO_LST = pd.Timedelta(hours=-5)
+BACKTEST_HOURS = 72  # data can be up to 32 h old and we forecast to the end of tomorrow
+BACKTEST_DAYS = 3
+RECENT_ACTUAL_HOURS = 72
+HOUR = pd.Timedelta(hours=1)
+
+
+# --------------------------------------------------------------------------- models
+
+
+def frozen_daily(kind: str) -> tuple[list[str], pd.Series]:
+    """Frozen daily feature list and configuration row (``"rf"`` or ``"lr"``)."""
+    path = {
+        "rf": exporter.PROCESSED
+        / "rf_final_feature_selection"
+        / "rf_final_best_feature_configurations.csv",
+        "lr": exporter.PROCESSED / "lr_feature_selection" / "lr_best_feature_configurations.csv",
+    }[kind]
+    row = pd.read_csv(path).query("Task == 'Daily'").iloc[0]
+    return json.loads(row["Features"]), row
+
+
+def load_daily(name: str) -> pd.DataFrame:
+    """One frozen daily split (``train``/``validation``/``test``)."""
+    return pd.read_csv(exporter.PROCESSED / f"daily_{name}{DAILY_SUFFIX}", parse_dates=["Date"])
+
+
+def train_models() -> dict:
+    """Hourly: the browser forest and frozen linear model. Daily: the frozen models."""
+    hourly = check.train_models()
+    train = load_daily("train")
+    rf_features, row = frozen_daily("rf")
+    depth = row["max_depth"]
+    daily_rf = RandomForestRegressor(
+        n_estimators=int(row["n_estimators"]),
+        max_depth=None if pd.isna(depth) else int(depth),
+        min_samples_leaf=int(row["min_samples_leaf"]),
+        min_samples_split=int(row["min_samples_split"]),
+        max_features=int(row["max_features"]),
+        random_state=42,
+        n_jobs=-1,
+    ).fit(train[rf_features], train[DAILY_TARGET])
+    lr_features, _ = frozen_daily("lr")
+    daily_lr = LinearRegression().fit(train[lr_features], train[DAILY_TARGET])
+    return {
+        **hourly,
+        "daily_rf": daily_rf,
+        "daily_rf_features": rf_features,
+        "daily_lr": daily_lr,
+        "daily_lr_features": lr_features,
+    }
+
+
+# ------------------------------------------------------------------- stepping forward
+
+
+def step_hourly(model, features: list[str], actual: pd.Series, origins, exog, steps: int):
+    """Forecast ``steps`` hours ahead from each origin, feeding forecasts back in.
+
+    ``actual`` holds known demand by hour-ending time; values after an origin are never
+    read for that origin. ``exog`` holds the non-demand inputs by forecast origin time.
+    Returns an array ``[len(origins), steps]``; column ``k`` is ``k + 1`` hours ahead.
+    """
+    origins = pd.DatetimeIndex(origins)
+    preds = np.full((len(origins), steps), np.nan)
+
+    def demand_at(offset: int) -> np.ndarray:
+        # Demand at origin + offset hours: known if offset <= 0, else a forecast.
+        if offset <= 0:
+            return actual.reindex(origins + offset * HOUR).to_numpy(dtype=float)
+        return preds[:, offset - 1]
+
+    for k in range(steps):
+        t = origins + k * HOUR  # origin of this one-hour step
+        row = exog.reindex(t).reset_index(drop=True)
+        row["Demand_t"] = demand_at(k)
+        for lag in check.LAG_HOURS:
+            row[f"Demand_t_minus_{lag}"] = demand_at(k - lag)
+        ok = row[features].notna().all(axis=1).to_numpy()
+        if ok.any():
+            preds[ok, k] = model.predict(row.loc[ok, features])
+    return preds
+
+
+def step_daily(model, features: list[str], baseload: pd.Series, rows: pd.DataFrame, last: date):
+    """Forecast the minimum of each day after ``last``, feeding forecasts back in.
+
+    ``baseload`` is the known daily minimum by date (through ``last``). ``rows`` holds
+    the non-demand daily inputs indexed by feature date ``D`` (weather of ``D``,
+    calendar of ``D + 1``); each row forecasts the minimum of ``D + 1``.
+    Returns {target date: forecast} for every feature date in ``rows`` from ``last``.
+    """
+    known = baseload.copy()
+    out = {}
+    for d in sorted(x for x in rows.index if x.date() >= last):
+        row = rows.loc[[d]].copy()
+        row["Baseload_d"] = known.get(d, np.nan)
+        row["Baseload_d_minus_1"] = known.get(d - pd.Timedelta(days=1), np.nan)
+        row["Baseload_d_minus_7"] = known.get(d - pd.Timedelta(days=7), np.nan)
+        if row[features].isna().any(axis=None):
+            break
+        target = d + pd.Timedelta(days=1)
+        value = float(model.predict(row[features])[0])
+        out[target] = value
+        known[target] = value  # becomes "today's minimum" for the next step
+    return out
+
+
+# ----------------------------------------------------------------------------- inputs
+
+
+def parse_eccc_hourly(text: str) -> pd.DataFrame:
+    """ECCC hourly bulk CSV -> temperature (deg C) and wind speed (km/h) by LST hour."""
+    rows = list(csv.DictReader(io.StringIO(text.lstrip("﻿"))))
+    index, temp, wind = [], [], []
+    for row in rows:
+        if not row.get("Date/Time (LST)"):
+            continue
+        index.append(pd.Timestamp(row["Date/Time (LST)"]))
+        temp.append(float(row["Temp (°C)"]) if row.get("Temp (°C)") else np.nan)
+        wind.append(float(row["Wind Spd (km/h)"]) if row.get("Wind Spd (km/h)") else np.nan)
+    frame = pd.DataFrame(
+        {"Temperature_C": temp, "Wind_Speed_kmh": wind}, index=pd.DatetimeIndex(index)
+    )
+    return frame[~frame.index.duplicated(keep="last")].sort_index()
+
+
+def parse_open_meteo_live(payload: dict) -> tuple[pd.DataFrame, pd.Series]:
+    """Open-Meteo hourly -> (temperature and wind by LST hour, solar by training label)."""
+    hourly = payload["hourly"]
+    gmt = pd.to_datetime(hourly["time"])
+    weather = pd.DataFrame(
+        {
+            "Temperature_C": pd.to_numeric(hourly["temperature_2m"], errors="coerce"),
+            "Wind_Speed_kmh": pd.to_numeric(hourly["wind_speed_10m"], errors="coerce"),
+        },
+        index=gmt + GMT_TO_LST,
+    )
+    solar = pd.Series(
+        pd.to_numeric(hourly["shortwave_radiation"], errors="coerce"),
+        index=gmt + check.OPEN_METEO_TO_EST,
+        name="Solar",
+    )
+    return weather, solar
+
+
+def blend_weather(observed: pd.DataFrame, forecast: pd.DataFrame) -> pd.DataFrame:
+    """Observed values where present (short gaps interpolated), Open-Meteo elsewhere.
+
+    Adds ``Observed`` (True where the temperature is an observation).
+    """
+    hours = pd.date_range(
+        min(observed.index.min(), forecast.index.min()),
+        max(observed.index.max(), forecast.index.max()),
+        freq="h",
+    )
+    obs = observed.reindex(hours).interpolate(
+        limit=check.MAX_TEMPERATURE_GAP_HOURS, limit_area="inside"
+    )
+    out = obs.combine_first(forecast.reindex(hours))
+    out["Observed"] = obs["Temperature_C"].notna()
+    return out
+
+
+def daily_inputs(
+    days: pd.DatetimeIndex, weather: pd.DataFrame, solar: pd.Series, population: pd.Series
+) -> pd.DataFrame:
+    """Non-demand daily inputs for feature dates ``days``, as in scripts 11-31.
+
+    Weather and solar are aggregated over hours 00-23 of the feature date; calendar,
+    holiday and population describe the target date (the next day).
+    """
+    rows = {}
+    years = range(days.min().year, days.max().year + 2)
+    ontario = holidays.Canada(subdiv="ON", years=years, observed=True)
+    for d in days:
+        hours = pd.date_range(d, periods=24, freq="h")
+        w = weather.reindex(hours)
+        s = solar.reindex(hours)
+        if w[["Temperature_C", "Wind_Speed_kmh"]].isna().any(axis=None) or s.isna().any():
+            continue
+        target = d + pd.Timedelta(days=1)
+        mean = float(w["Temperature_C"].mean())
+        rows[d] = {
+            "Temperature_Mean_C": mean,
+            "Temperature_Min_C": float(w["Temperature_C"].min()),
+            "Temperature_Max_C": float(w["Temperature_C"].max()),
+            "Solar_Radiation_Max": float(s.max()),
+            "Solar_Radiation_Total": float(s.sum()),
+            "Wind_Speed_Mean": float(w["Wind_Speed_kmh"].mean()),
+            "Wind_Speed_Min": float(w["Wind_Speed_kmh"].min()),
+            "Wind_Speed_Max": float(w["Wind_Speed_kmh"].max()),
+            "HDD": max(0.0, check.BASE_TEMPERATURE_C - mean),
+            "CDD": max(0.0, mean - check.BASE_TEMPERATURE_C),
+            "DayOfWeek": target.dayofweek,
+            "Month": target.month,
+            "IsWeekend": int(target.dayofweek >= 5),
+            "IsHoliday": int(target.date() in ontario),
+            # Population is annual and ends at 2025; later years reuse the latest value.
+            "Population": float(population.get(target.year, population.iloc[-1])),
+        }
+    return pd.DataFrame.from_dict(rows, orient="index")
+
+
+def load_population() -> pd.Series:
+    """Annual population used in training, by year."""
+    frame = pd.read_csv(exporter.PROCESSED / "ottawa_ontario_population_2020_2025.csv")
+    return frame.set_index("Year")["Population"].astype(float).sort_index()
+
+
+def fetch_live(today: date) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.Series]:
+    """Download demand, observed weather and Open-Meteo for the forecast."""
+    session = check.http_session()
+    start = today - timedelta(days=check.SOLAR_LOOKBACK_DAYS + 3)
+    ieso = []
+    for year in sorted({start.year, today.year}):
+        suffix = "" if year == today.year else f"_{year}"
+        response = session.get(check.IESO_URL.format(suffix=suffix), timeout=90)
+        response.raise_for_status()
+        ieso.append(check.parse_ieso(response.text))
+    observed = []
+    for year, month in sorted({(d.year, d.month) for d in pd.date_range(start, today)}):
+        response = session.get(check.ECCC_URL.format(year=year, month=month), timeout=90)
+        response.raise_for_status()
+        observed.append(parse_eccc_hourly(response.text))
+    response = session.get(
+        OPEN_METEO_LIVE_URL.format(past_days=(today - start).days + 2), timeout=90
+    )
+    response.raise_for_status()
+    forecast, solar = parse_open_meteo_live(response.json())
+    return pd.concat(ieso, ignore_index=True), pd.concat(observed), forecast, solar
+
+
+# ------------------------------------------------------------------------- forecast
+
+
+def hour_label(stamp: pd.Timestamp) -> str:
+    """Hour-ending timestamp as ``YYYY-MM-DD HH:MM`` (hour 24 shows as next day 00:00)."""
+    return stamp.strftime("%Y-%m-%d %H:%M")
+
+
+def make_forecast(ieso, observed, forecast_weather, solar, models, now: datetime) -> dict:
+    """Build the forecast document from fetched inputs."""
+    today = pd.Timestamp((now + check.EST).date())
+    end = today + pd.Timedelta(days=2)  # end of tomorrow, as an hour-ending time
+    demand = check.demand_series(ieso).dropna()
+    origin = demand.index.max()  # latest published hour (hour-ending)
+    steps = int((end - origin) / HOUR)
+    weather = blend_weather(observed, forecast_weather)
+    origins_needed = pd.date_range(origin, end - HOUR, freq="h")
+    exog = check.exogenous_features(origins_needed, weather["Temperature_C"], solar)
+
+    rf = step_hourly(models["rf"], models["rf_features"], demand, [origin], exog, steps)[0]
+    lr = step_hourly(models["lr"], models["lr_features"], demand, [origin], exog, steps)[0]
+    hourly = []
+    for k in range(steps):
+        target = origin + (k + 1) * HOUR
+        start_hour = target - HOUR
+        hourly.append(
+            {
+                "time": hour_label(target),
+                "hours_ahead": k + 1,
+                "random_forest": None if np.isnan(rf[k]) else round(float(rf[k]), 1),
+                "linear_regression": None if np.isnan(lr[k]) else round(float(lr[k]), 1),
+                "same_hour_last_known_day": _round(demand.get(target - same_hour_lag(k + 1))),
+                "temperature_c": _round(weather["Temperature_C"].get(start_hour)),
+                "weather": "observed" if bool(weather["Observed"].get(start_hour)) else "forecast",
+            }
+        )
+
+    # Daily: today's minimum may already be partly known; it is still forecast here
+    # because the day's full set of readings is not.
+    path = pd.Series(rf, index=[origin + (k + 1) * HOUR for k in range(steps)])
+    hour_dates = pd.DatetimeIndex(demand.index - HOUR).normalize()
+    baseload = demand.groupby(hour_dates).min()
+    full_days = demand.groupby(hour_dates).count()
+    baseload = baseload[full_days == 24]
+    last_day = baseload.index.max()
+    days = pd.date_range(last_day - pd.Timedelta(days=7), end - pd.Timedelta(days=2), freq="D")
+    rows = daily_inputs(days, weather, solar, load_population())
+    daily = []
+    rf_days = step_daily(
+        models["daily_rf"], models["daily_rf_features"], baseload, rows, last_day.date()
+    )
+    lr_days = step_daily(
+        models["daily_lr"], models["daily_lr_features"], baseload, rows, last_day.date()
+    )
+    for target, value in rf_days.items():
+        hours = path[(path.index > target) & (path.index <= target + pd.Timedelta(days=1))]
+        daily.append(
+            {
+                "date": target.strftime("%Y-%m-%d"),
+                "days_ahead": int((target - last_day).days),
+                "random_forest": round(value, 1),
+                "linear_regression": _round(lr_days.get(target)),
+                "hourly_path_min": round(float(hours.min()), 1) if len(hours) == 24 else None,
+            }
+        )
+
+    recent = demand[demand.index > origin - RECENT_ACTUAL_HOURS * HOUR]
+    return {
+        "generated_at": now.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "latest_demand_hour": hour_label(origin),
+        "latest_full_day": last_day.strftime("%Y-%m-%d"),
+        "hourly": hourly,
+        "daily": daily,
+        "recent_actual": [{"time": hour_label(t), "actual": float(v)} for t, v in recent.items()],
+        "model": {
+            "hourly": dict(exporter.BROWSER_FOREST),
+            "daily": "frozen Random Forest (300 trees, depth 15)",
+            "trained_on": "2020-2023 (frozen split); not retrained on new data",
+        },
+        "sources": {
+            "demand": "IESO Hourly Zonal Demand, Ottawa zone (published daily)",
+            "temperature": "ECCC Ottawa Intl A observations; Open-Meteo forecast after that",
+            "wind": "ECCC Ottawa Intl A observations; Open-Meteo forecast after that",
+            "solar": "Open-Meteo shortwave radiation (training used NASA POWER)",
+        },
+    }
+
+
+def _round(value) -> float | None:
+    return None if value is None or pd.isna(value) else round(float(value), 1)
+
+
+# ------------------------------------------------------------------------- backtest
+
+
+def same_hour_lag(hours_ahead: int) -> pd.Timedelta:
+    """Shift back to the same clock hour on the latest day already known."""
+    return pd.Timedelta(days=-(-hours_ahead // 24))
+
+
+def _error_stats(errors: np.ndarray) -> dict:
+    """MAE and the 10th/90th percentiles of forecast minus actual, in MW."""
+    errors = errors[~np.isnan(errors)]
+    return {
+        "n": int(len(errors)),
+        "mae": round(float(np.mean(np.abs(errors))), 2),
+        "p10": round(float(np.percentile(errors, 10)), 2),
+        "p90": round(float(np.percentile(errors, 90)), 2),
+    }
+
+
+def backtest(models: dict, split: str = "test") -> dict:
+    """Measure error by distance ahead on a frozen split, stepping from each midnight.
+
+    Each origin is the end of an IESO day (what the live job sees after IESO publishes).
+    Weather inputs are the observations in the split, so the error excludes weather
+    forecast error and is a lower bound for the live forecast.
+    """
+    frames = [exporter.load_split(s) for s in ("train", "validation", "test")]
+    rows = pd.concat(frames, ignore_index=True)
+    rows["DateTime_EST"] = pd.to_datetime(rows["DateTime_EST"])
+    rows = rows.drop_duplicates("DateTime_EST").set_index("DateTime_EST").sort_index()
+    actual = rows["Demand_t"]
+    target = rows[exporter.TARGET]
+    actual = actual.combine_first(pd.Series(target.to_numpy(), index=target.index + HOUR))
+    split_rows = exporter.load_split(split)
+    times = pd.to_datetime(split_rows["DateTime_EST"])
+    origins = pd.DatetimeIndex(sorted(t for t in times if t.hour == 0))
+
+    hourly = {}
+    for name, key in (("random_forest", "rf"), ("linear_regression", "lr")):
+        preds = step_hourly(
+            models[key], models[f"{key}_features"], actual, origins, rows, BACKTEST_HOURS
+        )
+        truth = np.column_stack(
+            [actual.reindex(origins + (k + 1) * HOUR).to_numpy() for k in range(BACKTEST_HOURS)]
+        )
+        hourly[name] = [_error_stats(preds[:, k] - truth[:, k]) for k in range(BACKTEST_HOURS)]
+    truth = np.column_stack(
+        [actual.reindex(origins + (k + 1) * HOUR).to_numpy() for k in range(BACKTEST_HOURS)]
+    )
+    persist = actual.reindex(origins).to_numpy()[:, None]
+    hourly["persistence"] = [
+        _error_stats(persist[:, 0] - truth[:, k]) for k in range(BACKTEST_HOURS)
+    ]
+    hourly["same_hour_last_known_day"] = [
+        _error_stats(
+            actual.reindex(origins + (k + 1) * HOUR - same_hour_lag(k + 1)).to_numpy() - truth[:, k]
+        )
+        for k in range(BACKTEST_HOURS)
+    ]
+
+    daily_frames = [load_daily(s) for s in ("train", "validation", "test")]
+    days = pd.concat(daily_frames, ignore_index=True).drop_duplicates("Date").set_index("Date")
+    days = days.sort_index()
+    baseload_all = days["Baseload_d"]
+    split_days = load_daily(split)["Date"]
+    daily = {}
+    for name, key in (("random_forest", "daily_rf"), ("linear_regression", "daily_lr")):
+        errors = {k: [] for k in range(1, BACKTEST_DAYS + 1)}
+        for last in split_days:
+            known = baseload_all[baseload_all.index <= last]
+            window = days.loc[last : last + pd.Timedelta(days=BACKTEST_DAYS - 1)]
+            out = step_daily(models[key], models[f"{key}_features"], known, window, last.date())
+            for k in range(1, BACKTEST_DAYS + 1):
+                tgt = last + pd.Timedelta(days=k)
+                if tgt in out and tgt in baseload_all.index:
+                    errors[k].append(out[tgt] - baseload_all[tgt])
+        daily[name] = [_error_stats(np.array(errors[k])) for k in errors]
+    return {
+        "split": split,
+        "origins": len(origins),
+        "note": "Observed weather; live forecasts also carry weather-forecast error.",
+        "hourly": hourly,
+        "daily": daily,
+    }
+
+
+# ----------------------------------------------------------------------------- main
+
+
+def main() -> None:
+    """Command-line entry point."""
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument("--out", type=Path, help="write the live forecast JSON here")
+    group.add_argument("--backtest", type=Path, help="write the backtest JSON here")
+    args = parser.parse_args()
+    models = train_models()
+    if args.backtest:
+        result = backtest(models)
+        args.backtest.write_text(json.dumps(result, indent=1) + "\n")
+        for k in (1, 6, 12, 24, 36, 48, 72):
+            h = result["hourly"]
+            print(
+                f"hourly +{k} h: forest {h['random_forest'][k - 1]['mae']} MW, "
+                f"same hour {h['same_hour_last_known_day'][k - 1]['mae']} MW"
+            )
+        for k, stats in enumerate(result["daily"]["random_forest"], start=1):
+            print(f"daily +{k} d: forest MAE {stats['mae']} MW")
+        return
+    now = datetime.now(UTC)
+    today = (now + check.EST).date()
+    document = make_forecast(*fetch_live(today), models, now)
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps(document, indent=1) + "\n")
+    print(f"latest demand {document['latest_demand_hour']}; {len(document['hourly'])} hours")
+
+
+if __name__ == "__main__":
+    main()

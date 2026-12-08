@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Next-hour forecast in your browser | Ottawa load</title>
+  <title>Live forecast | Ottawa load</title>
   <link rel="stylesheet" href="../style.css">
   <style>
     form { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: .75rem 1rem; }
@@ -19,8 +19,14 @@
     #history-chart .cross { stroke: var(--viz-text); stroke-width: 1; }
     #history-chart .dot { stroke: var(--surface, #fff); stroke-width: 2; }
     .tip { position: absolute; top: 8px; background: var(--surface, #fff); border: 1px solid var(--viz-grid); border-radius: 6px; padding: .4rem .6rem; font-size: .85rem; pointer-events: none; }
-    #history-legend { display: flex; gap: 1.25rem; flex-wrap: wrap; font-size: .9rem; margin: .5rem 0; }
-    #history-legend i { display: inline-block; width: 1.6rem; height: 0; margin-right: .4rem; vertical-align: middle; }
+    #forecast-chart svg { width: 100%; height: auto; display: block; }
+    #forecast-chart .grid { stroke: var(--viz-grid); }
+    #forecast-chart .daysep { stroke: var(--viz-grid); stroke-dasharray: 2 3; }
+    #forecast-chart .axis { fill: var(--viz-text); font-size: 12px; }
+    #forecast-chart .axis-title { fill: #172c36; font-size: 13px; font-weight: 600; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    #forecast-legend, #history-legend { display: flex; gap: 1.25rem; flex-wrap: wrap; font-size: .9rem; margin: .5rem 0; }
+    #forecast-legend i, #history-legend i { display: inline-block; width: 1.6rem; height: 0; margin-right: .4rem; vertical-align: middle; }
     #history-table { border-collapse: collapse; margin-top: 1rem; }
     #history-table th, #history-table td { padding: .3rem .8rem; text-align: right; }
     #history-table th:first-child { text-align: left; }
@@ -30,16 +36,36 @@
   </style>
 </head>
 <body>
-<nav><a href="../">Home</a><a href="../results.html">Results</a><a href="../learning.html">How it was built</a><a href="./" aria-current="page">Recent forecast check</a></nav>
+<nav><a href="../">Home</a><a href="../results.html">Results</a><a href="../learning.html">How it was built</a><a href="./" aria-current="page">Live forecast</a></nav>
 <main>
-  <p class="eyebrow">Next-hour model · checked daily</p>
-  <h1>How the next-hour forecast did this past week</h1>
-  <p><strong>This page does not show a live forecast for the hours or days ahead.</strong> It shows how the
-     next-hour model would have done over the most recent 7 days for which IESO has published demand
-     (usually up to yesterday). The next-day minimum model is not run here; its results are on the
-     <a href="../results.html">results page</a>.</p>
+  <p class="eyebrow">Ottawa electricity demand · updated hourly</p>
+  <h1>Forecast: next hour and next-day minimum</h1>
+  <section id="forecast" aria-labelledby="forecast-heading">
+    <h2 id="forecast-heading" class="visually-hidden">Current forecast</h2>
+    <p id="forecast-status" role="status">Loading forecast…</p>
+    <div id="forecast-cards" class="cards"></div>
+    <div id="forecast-legend" aria-hidden="true">
+      <span><i style="border-top:3px solid var(--viz-actual)"></i>Actual demand</span>
+      <span><i style="border-top:3px dashed var(--viz-forest)"></i>Random forest forecast</span>
+      <span><i style="height:.8rem;background:var(--viz-forest);opacity:.2"></i>Range covering 80% of 2025 backtest misses</span>
+    </div>
+    <div id="forecast-chart"></div>
+    <details>
+      <summary>How this forecast is made and why it starts before now</summary>
+      <p>IESO publishes Ottawa-zone demand once a day, at about 07:30 EST, up to the end of the previous day. So when
+         this page updates, the latest known reading is between 8 and 32 hours old. The models forecast one step ahead
+         (one hour, or one day), so they are stepped forward from that reading: each forecast becomes the next step's
+         "latest demand". Weather for hours that have not happened yet comes from the Open-Meteo forecast.</p>
+      <p>Errors build up with each step, so the forecast for the next hour is less accurate than the 13.5 MW
+         one-hour-ahead figure on the results page. The shaded range and the figures on each card come from replaying
+         this procedure over every day of 2025 with observed weather. Live forecasts also carry weather-forecast error,
+         so expect them to miss by somewhat more.</p>
+      <p>Today's and tomorrow's minimum come from the daily model, stepped forward in the same way. Today's minimum
+         is still a forecast even if that hour has already passed, because its reading has not been published yet.</p>
+    </details>
+  </section>
   <section id="history">
-    <h2>Last 7 days: next-hour forecast vs actual demand</h2>
+    <h2>How the one-hour-ahead forecast did in the last 7 days</h2>
     <p>Each morning a scheduled job takes the previous day and, for each of its 24 hours, forecasts that hour's
        demand from the data available at the end of the hour before (a forecast made <strong>1 hour
        ahead</strong>). It then compares each forecast with the demand IESO reported. Times are Eastern
@@ -72,5 +98,6 @@
 <script src="model.js"></script>
 <script src="app.js"></script>
 <script src="history.js"></script>
+<script src="forecast.js"></script>
 </body>
 </html>

@@ -12,11 +12,10 @@ Technical and functional documentation for the static pages in `docs/`: `index.h
 | Home (`index.html`) | Headline MAE for both targets, top inputs, method summary | Next hour: made 1 hour ahead. Next-day minimum: made at midnight for the following 24 hours |
 | Results (`results.html`) | Metrics, charts and peak lists for the 2025 test year | Status line gives the horizon, target period and number of rows scored |
 | How it was built (`learning.html`) | The explanatory guide, built from `learning-pathway.md` | Chapter 1 |
-| Recent forecast check (`live/`) | Last 7 published days of next-hour forecasts compared with actual demand, plus an interactive demo on 15 Jan 2025 | Says plainly that it is **not** a live forecast of the hours ahead, and that the next-day minimum model is not run there |
+| Live forecast (`live/`) | Hourly forecast of the next hour and today's and tomorrow's minimum ([live-forecast.md](live-forecast.md)); the last 7 days of one-hour-ahead forecasts against actual demand; an interactive demo on 15 Jan 2025 | Each card names its hour or day, how far it is from the latest published reading, and the typical miss at that distance |
 
-**No page publishes a forward-looking live forecast.** The closest is the daily check: after
-IESO publishes a day's demand, a scheduled job re-runs the next-hour model over that day and
-scores it (see browser-inference.md, "Daily forecast check").
+The live forecast is stepped forward from the latest published Ottawa reading, because IESO
+publishes that zone once a day; see [live-forecast.md](live-forecast.md).
 
 ### Abbreviation tooltips
 
@@ -30,7 +29,7 @@ Every results chart names the quantity and its unit on both axes, for example
 "Demand (MW)", "Residual, actual − predicted (MW)", "Target hour (hour ending, 1–24, EST)",
 "Number of hours". Time charts use real dates with month ticks, and the lines break where
 rows were excluded instead of joining across the gap. The live chart labels its axes
-"Ottawa zone demand (MW)" and "Day and hour (EST)".
+"Ottawa zone demand (MW)" and "Day and hour (EST)" / "Date and hour (EST)".
 
 Mermaid diagrams on the learning page are flowcharts, so they have no axes.
 
