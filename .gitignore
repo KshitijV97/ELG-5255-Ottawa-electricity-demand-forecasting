@@ -1,0 +1,7 @@
+
+# Built in CI from the committed data; ~14 MB, never commit
+docs/live/models/*.bin
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+docs/live/data/

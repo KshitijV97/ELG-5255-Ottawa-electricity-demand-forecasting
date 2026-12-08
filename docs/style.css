@@ -3,3 +3,8 @@
 
 math { font-family: math; }
 math[display="block"] { overflow-x: auto; padding: .65rem 0; max-width: 100%; }
+abbr[title]{text-decoration:underline dotted;text-underline-offset:.15em;cursor:help}
+:root{--viz-actual:#191919;--viz-forest:#257de0;--viz-persist:#f47230;--viz-grid:#e3e3e3;--viz-text:#666}
+.live-home{border-bottom:1px solid #d5e0e1;padding-bottom:1.5rem;margin-bottom:1rem}.live-home h2{margin-top:.3rem;font-size:clamp(1.5rem,4vw,2.2rem)}
+.viz svg{width:100%;height:auto;display:block}.viz .grid{stroke:var(--viz-grid)}.viz .axis{fill:var(--viz-text);font-size:12px}.viz .axis-title{fill:#172c36;font-size:13px;font-weight:600}
+.legend{display:flex;gap:1.25rem;flex-wrap:wrap;font-size:.9rem;margin:.5rem 0}.legend i{display:inline-block;width:1.6rem;height:0;margin-right:.4rem;vertical-align:middle}

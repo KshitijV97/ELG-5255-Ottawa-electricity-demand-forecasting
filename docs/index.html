@@ -1,12 +1,27 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ottawa electricity demand forecasting</title><link rel="stylesheet" href="style.css"><script src="summary.js" defer></script></head>
-<body><nav><a href="./" aria-current="page">Home</a><a href="results.html">Results</a><a href="learning.html">How it was built</a></nav>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ottawa electricity demand forecasting</title><link rel="stylesheet" href="style.css"><script src="site.js" defer></script><script src="summary.js" defer></script><script src="live/forecast.js" defer></script></head>
+<body><nav><a href="./" aria-current="page">Home</a><a href="results.html">Results</a><a href="learning.html">How it was built</a><a href="live/">Live forecast</a></nav>
 <main>
+<section id="forecast" class="live-home" data-base="live/" data-hide-if-missing aria-labelledby="live-heading">
+<p class="eyebrow">Live · updated hourly</p>
+<h2 id="live-heading">Ottawa demand forecast right now</h2>
+<p id="forecast-status" role="status">Loading the latest forecast…</p>
+<div id="forecast-cards" class="cards"></div>
+<section id="compare" aria-labelledby="compare-heading">
+<h3 id="compare-heading">How the forecast did in the last 12 published hours</h3>
+<p id="compare-status" role="status"></p>
+<p id="compare-bias" class="note" hidden></p>
+<div id="compare-legend" class="legend" aria-hidden="true"><span><i style="border-top:3px solid var(--viz-actual)"></i>Actual demand</span><span><i style="border-top:3px dashed var(--viz-forest)"></i>Forecast</span></div>
+<div id="compare-chart" class="viz"></div>
+</section>
+<p class="note">The forecast includes a bias correction. Before it, the model ran about 20 MW too low, because demand has grown since its 2020–2023 training years. <a href="live/#bias-correction">Why the correction is needed and how much it helps</a>.</p>
+<p><a href="live/">Full live forecast, chart and how it works →</a></p>
+</section>
 <p class="eyebrow">Ottawa electricity demand · 2025 evaluation</p>
 <h1>How well can we predict electricity demand?</h1>
 <p>The Random Forest was more accurate than both a linear regression and a persistence baseline on the retained 2025 test observations. The results describe the IESO Ottawa demand zone.</p>
 <section aria-labelledby="results-heading"><h2 id="results-heading">Results at a glance</h2><p>Mean absolute error (MAE) is the average size of the prediction error, in megawatts (MW). Smaller is better.</p><div id="summary" class="cards" role="status">Loading results…</div><p><a href="results.html">Explore the full results, including peaks and errors →</a></p></section>
 <section aria-labelledby="factors-heading"><h2 id="factors-heading">What factors mattered to the model?</h2><p id="factors">Loading feature importance…</p><p>These are measures of what the model relied on, not proof that a factor caused a change in consumption. Correlated inputs can share importance.</p></section>
-<section aria-labelledby="method-heading"><h2 id="method-heading">Methodology in brief</h2><p>The project uses historical demand, weather and calendar information to predict the next hour's demand and the next day's minimum hourly demand. The forest was trained on 2020–2023 data, configurations were selected using 2024, and the frozen models were assessed on retained 2025 observations against persistence and linear regression.</p><p>The evaluation uses observed weather and excludes some incomplete or imputation-affected rows, so it is a retrospective experiment rather than evidence of a live forecasting service.</p><p><a href="learning.html">Read the detailed engineering record</a></p></section>
+<section aria-labelledby="method-heading"><h2 id="method-heading">Methodology in brief</h2><p>The project uses historical demand, weather and calendar information to make two forecasts: the demand in the <strong>next hour</strong> (made one hour ahead) and the <strong>lowest hourly demand of the next day</strong> (made at midnight for the 24 hours that follow). The forest was trained on 2020–2023 data, configurations were selected using 2024, and the frozen models were assessed on retained 2025 observations against persistence and linear regression.</p><p>The evaluation uses observed weather and excludes some incomplete or imputation-affected rows, so it is a retrospective experiment rather than evidence of a live forecasting service.</p><p>The <a href="live/">live forecast</a> page runs the same models every hour on the latest public data: demand for the next hour, and today's and tomorrow's minimum. IESO publishes Ottawa demand only once a day, so those forecasts are stepped forward from a reading up to 32 hours old and are less accurate than the one-step figures above; the page shows how much less, measured on 2025.</p><p><a href="learning.html">Read the detailed engineering record</a></p></section>
 </main></body></html>

@@ -1,0 +1,57 @@
+name: Daily forecast check
+# Compares yesterday's next-hour forecasts with the demand IESO reported, keeps the
+# last 7 days on the `forecast-data` branch (beside the hourly forecast.json), then
+# republishes the site.
+# Scheduled workflows only run from the default branch.
+on:
+  schedule:
+    - cron: "23 15 * * *" # 10:23 EST; the IESO report is refreshed once a day, around 08:00
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "EST day to (re)process, YYYY-MM-DD (default: fill the last 7 days)"
+        required: false
+permissions:
+  contents: write # push the forecast-data branch
+  actions: write # dispatch the Pages workflow
+concurrency:
+  group: forecast-data
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - run: pip install -r requirements-dev.txt
+      - name: Restore history from the forecast-data branch
+        run: |
+          mkdir -p data-branch
+          if git ls-remote --exit-code --heads origin forecast-data >/dev/null; then
+            git fetch --depth=1 origin forecast-data
+            git --work-tree=data-branch checkout FETCH_HEAD -- .  # keep forecast.json too
+            git reset -q
+          fi
+      - name: Compare forecasts with actual demand
+        run: |
+          python3 scripts/daily_forecast_check.py --history data-branch/history.json \
+            ${{ inputs.date && format('--date {0}', inputs.date) || '' }}
+      - name: Publish history to the forecast-data branch
+        run: |
+          set -e
+          cd data-branch
+          git init -q -b forecast-data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Forecast comparison for $(date -u +%F)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" forecast-data
+      - name: Republish the site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref "${{ github.event.repository.default_branch }}"

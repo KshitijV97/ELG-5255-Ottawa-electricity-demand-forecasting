@@ -1,12 +1,10 @@
-# Defending the Ottawa electricity forecast
+# How it was built: forecasting Ottawa electricity demand
 
-**Who this is for:** a reader with no assumed Python, probability, statistics or machine-learning background. The goal is to make the project understandable at a whiteboard: what is predicted, which information is available, how a forest makes a prediction, how its error was measured, and what the numbers do—and do not—support.
+**Who this is for:** a reader with no assumed Python, probability, statistics or machine-learning background. By the end you should be able to explain the project in your own words: what is predicted, which information is available, how a forest makes a prediction, how its error was measured, and what the numbers do—and do not—support.
 
-**How to read it:** work through the chapters in order. Each introduces ideas that later chapters reuse. Small examples are deliberately invented for arithmetic and are labeled illustrative; project figures come from the committed files. Open the named scripts as you go. The [glossary](glossary.html) is a quick reference.
+**How to read it:** the chapters build on each other, so reading them in order works best. Small examples are deliberately invented for arithmetic and are labeled illustrative; project figures come from the committed files. Each chapter names the scripts behind it if you want to see the code. The [glossary](glossary.html) is a quick reference.
 
-**Your opening minute.** “We forecast two quantities for the IESO Ottawa zone. For the next hour we predict demand, and for tomorrow we predict its lowest hourly reading. Copying the latest observation gives a surprisingly strong reference. On the retained 2025 hours, that reference missed by 36.17 MW on average. Our forest reduced that to 13.47 MW. The harder question is where we would still hesitate to use it. At the highest observed test load it undershot by 98.83 MW.” Chapters 1–9 explain how to reconstruct the comparison. Chapters 10–12 give the evidence to defend it.
-
-For a short rehearsal, start with [the feature decisions](#which-feature-groups-earned-a-place), [the hottest hours](#where-the-ranking-reverses), and [the oral examination](#oral-examination). Then follow the derivations behind any answer you could not reproduce on paper.
+**The project in brief.** The project forecasts two quantities for the IESO Ottawa zone: demand in the next hour, and the lowest hourly demand of the next day. Simply copying the latest observation (persistence) is a surprisingly strong reference. On the retained 2025 hours, that reference missed by 36.17 MW on average; the Random Forest reduced the miss to 13.47 MW. Average error is not the whole story: at the highest observed test load, the forest undershot by 98.83 MW. Chapters 1–9 explain the ideas needed to follow this comparison, and chapters 10–12 show how it was measured and where its limits lie.
 
 ## Reading order
 
@@ -61,7 +59,7 @@ $$
 > - $\min_{1\le h\le24}$: "take the smallest value as $h$ runs from 1 to 24".
 > - $Y_d^{\mathrm{day}}$: the daily target, in MW, for a forecast made at the end of day $d$.
 
-For the hourly model, the forecast origin is the end of hour $t$. For the daily model, forming $B_d$ requires the last hour of day $d$ to have arrived. If asked whether this delivers a next-day minimum at noon, point to that last reading. Moving the issue time to noon would require reconstructing every daily predictor as it stood at noon and retesting the resulting task. Knowing tomorrow's date is harmless. Knowing today's full-day minimum six hours before the day ends would change the experiment.
+For the hourly model, the forecast origin is the end of hour $t$. For the daily model, forming $B_d$ requires the last hour of day $d$ to have arrived. Could the same setup deliver a next-day minimum at noon? Not as built: it needs that last reading of day $d$. Moving the issue time to noon would require reconstructing every daily predictor as it stood at noon and retesting the resulting task. Knowing tomorrow's date is harmless. Knowing today's full-day minimum six hours before the day ends would change the experiment.
 
 ### Two questions, two answers
 
@@ -109,9 +107,9 @@ A **missing value** means a value was not recorded or cannot be used; it is not 
 
 Start with the first hourly test feature row. Its IESO source date is December 31, 2024. Hour-ending 24 places the origin at January 1, 2025, 00:00 fixed EST. Script 06 joins the airport temperature to this **origin** timestamp and requests a one-to-one match. Script 25 subtracts five hours from the NASA POWER UTC timestamps to get the project's fixed EST convention. Applying Toronto's summer daylight-saving offset to just one source would align different physical hours for part of the year.
 
-At that origin, the model has demand history $[942,974,943,1036]$ MW in the order current, one hour back, one day back, one week back. Temperature is $1.5^\circ\mathrm C$. Target hour is 1, weekday code is 2, month is 1 and the weekend flag is zero. All three selected solar lags are zero. The row also contains a holiday flag and wind speed. The hourly forest reads only the twelve columns in its frozen configuration. That distinction matters when someone points at a column in the CSV and asks whether it affected this prediction.
+At that origin, the model has demand history $[942,974,943,1036]$ MW in the order current, one hour back, one day back, one week back. Temperature is $1.5^\circ\mathrm C$. Target hour is 1, weekday code is 2, month is 1 and the weekend flag is zero. All three selected solar lags are zero. The row also contains a holiday flag and wind speed. The hourly forest reads only the twelve columns in its frozen configuration. So a column appearing in the CSV does not by itself mean it affected this prediction.
 
-At 01:00 the observed answer is 897 MW. The persistence, linear and forest forecasts were 942.00, 928.52 and 900.58 MW respectively. The forest's signed residual is $897-900.58=-3.58$ MW. On the **next** row, persistence predicts 897 against 880, while the forest predicts 862.72. Persistence wins that hour by 0.28 MW of absolute error. Keep these two cases in mind when reading the annual leaderboard.
+At 01:00 the observed answer is 897 MW. The persistence, linear and forest forecasts were 942.00, 928.52 and 900.58 MW respectively. The forest's signed residual is $897-900.58=-3.58$ MW. On the **next** row, persistence predicts 897 against 880, while the forest predicts 862.72. Persistence wins that hour by 0.28 MW of absolute error. These two cases are worth remembering when reading the annual leaderboard in chapter 10.
 
 Sources: [hourly features](https://github.com/KshitijV97/ELG-5255-Ottawa-electricity-demand-forecasting/blob/main/coding/data/processed/hourly_test_population_holidays_solar_hc_wind.csv) and [saved forecasts](https://github.com/KshitijV97/ELG-5255-Ottawa-electricity-demand-forecasting/blob/main/coding/data/processed/final_model_evaluation/hourly_test_2025_predictions.csv).
 
@@ -223,6 +221,8 @@ Replacing Celsius with Fahrenheit multiplies the centered temperatures and their
 Analogy: an archer whose shots cluster away from the center has systematic bias; widely scattered shots show variability. A simple model may consistently miss a curved relationship; an overly flexible model may react strongly to quirks in a particular sample. A single forecast error cannot separate these sources.
 
 **In the code:** `coding/39_final_model_evaluation.py` computes mean bias and errors; `coding/40_final_scientific_error_analysis.py` investigates error patterns.
+
+**In the live forecast:** the stepped-forward forest showed a prediction bias of about −20 MW (too low) in 2025, because demand has grown since the 2020–2023 training years and a random forest cannot forecast above the values it was trained on. The live job adds back the forest's median miss at each distance ahead, measured on 2024. On 2025 that cut the average miss from 41.0 to 37.3 MW and the bias to −3.6 MW. It is a correction of prediction bias, not model bias: the model itself is unchanged. See [why the forecast is corrected for bias](live/#bias-correction).
 
 ## 5. Learning, splits and leakage
 
@@ -506,7 +506,7 @@ The last search reran the group combinations using the revised settings. Solar e
 
 Read the calendar row as the cost of dropping the whole calendar bundle from that selected model. It cannot identify the individual value of hour versus weekday. Read a small increase as a close contest on one year. Keeping all groups daily was the numerical winner under the specified MAE rule. The table supplies no uncertainty interval for that selection margin. This is especially important for population, which changes across years but is constant inside the 2025 test year.
 
-Rolling means, Fourier terms and separate humidity or precipitation groups have no switch in this table. Their omission establishes the boundary of the search. Attributing a loss to them would require a new experiment. For a defensible extension, introduce one predeclared group, compare on historical chronological folds, and reserve a later period for the final assessment.
+Rolling means, Fourier terms and separate humidity or precipitation groups have no switch in this table. Their omission establishes the boundary of the search. Attributing a loss to them would require a new experiment. For a sound extension, introduce one predeclared group, compare on historical chronological folds, and reserve a later period for the final assessment.
 
 [All final candidate fits](https://github.com/KshitijV97/ELG-5255-Ottawa-electricity-demand-forecasting/blob/main/coding/data/processed/rf_final_feature_selection/rf_final_feature_selection_results.csv).
 
@@ -647,7 +647,7 @@ A future operational evaluation would archive weather forecasts with issue times
 | d_t, d̄, q | Per-hour error advantage of forest over linear regression, its mean, bootstrap quantile |
 | A_b(x), f̂ | Training rows in the leaf reached by x in tree b; forest prediction |
 
-### Equations to put on the whiteboard
+### Key equations
 
 Start with the two baseline rules. Write the target time on the left and the latest available measurement on the right. For comparison, a weekly seasonal baseline would copy the same target hour one week earlier. The final three-way comparison scores the first rule for each horizon.
 
@@ -691,24 +691,24 @@ $$
 > - The ratio is the forest's error relative to persistence; $1-$ ratio is the fraction saved; multiplying by 100 gives percent.
 > - $\approx$: approximately equal.
 
-### Oral examination
+### Questions to check your understanding
 
-1. **Trace a forecast you could have issued.** Start at midnight fixed EST on January 1. Draw a line between the last known 942 MW reading and the later 897 MW answer. Name the two timestamp keys used in the weather join. Explain which extra assumption about reporting delay you would verify before deploying.
-2. **Why did tuning twice help?** Reconstruct the four selection stages in chapter 10. Compare the preferred hourly leaf minimum with load-only inputs and after the first feature search. Explain why extra calendar information can support finer partitions and why the experiment cannot establish a globally optimal forest.
-3. **Could the linear model use both raw temperature and both degree terms?** Write the identity in chapter 9. Show how it makes one column redundant in a regression with an intercept. Explain why a tree faces a different problem with redundant columns.
-4. **Does the apparent improvement survive temporal dependence?** Define the per-hour paired loss difference, explain why hours from the same day can move together, and interpret the interval in chapter 11. Identify the outcome for which the study supplies no interval.
-5. **Would you use the forecast for capacity planning?** Compare annual MAE, the signed miss at the highest retained hour and the hottest-group ranking. Name the cost of a missed peak that would have to be specified to optimize for the planner's decision.
-6. **Would you promise similar performance next year?** Describe the hold-out design, the earlier scripts' access to 2025, and the retrospective weather measurements. Propose a dated forecast log and a later prospective evaluation as an empirical check.
+Each question draws on several chapters. Try answering it before looking back at the sections it points to.
 
-### Three follow-up answers to practise aloud
+1. **What could a forecaster actually have known?** Start at midnight fixed EST on January 1. The last known reading is 942 MW and the later answer is 897 MW. Which two timestamp keys does the weather join use (chapter 2)? What assumption about reporting delay would need checking before the model ran live?
+2. **Why did tuning twice help?** The four selection stages in chapter 10 change the preferred hourly leaf minimum between load-only inputs and the first feature search. Extra calendar information can support finer partitions, which is why searching again made sense. The staged search still cannot show that the final forest is globally optimal.
+3. **Can a linear model use raw temperature and both degree terms?** The identity in chapter 9 makes one of those columns redundant in a regression with an intercept. A tree faces a different problem with redundant columns: they compete for splits and share attribution.
+4. **Does the improvement survive temporal dependence?** Hours from the same day tend to move together, so chapter 11 compares the models hour by hour and resamples whole days. The resulting interval describes the average difference between models; the study supplies no interval for an individual forecast.
+5. **Is the forecast suitable for capacity planning?** Annual MAE, the signed miss at the highest retained hour and the hottest-group ranking each tell a different part of the story. Optimizing for a planner would also require stating what a missed peak costs.
+6. **Will performance be similar next year?** The hold-out design, earlier scripts' access to 2025 and the use of retrospective weather measurements all limit that claim. A dated forecast log and a later prospective evaluation would test it directly.
 
-**“You report an hourly $R^2$ above 0.99. Why do I need the other metrics?”** “The denominator of $R^2$ uses the variability across the entire year's actual demand. A model can track the seasonal level well while still missing rapid changes. Persistence alone reached 0.9447. The forest's 22.70 MW reduction in MAE against persistence tells me what the extra complexity bought. The 98.83 MW shortfall at the year's highest retained hour tells me what that annual average conceals.”
+### Three common questions, answered
 
-**“If I gave you an extra hour to improve the experiment, what would you test?”** “I would build the weekly seasonal reference from the original chronological hour grid. I would join each target to the reading 168 hours earlier, flag missing or imputed reference values, and score all models on their common rows. That would measure how much of the hourly gain simple weekly repetition can reproduce. The final comparison has no score for that alternative.”
+**“The hourly $R^2$ is above 0.99. Why look at other metrics?”** The denominator of $R^2$ uses the variability across the entire year's actual demand. A model can track the seasonal level well while still missing rapid changes; persistence alone reaches 0.9447. The forest's 22.70 MW reduction in MAE against persistence shows what the extra complexity buys. The 98.83 MW shortfall at the year's highest retained hour shows what that annual average conceals.
 
-**“Why retain population if shuffling it does nothing?”** “During validation, removing the population group from the winning daily configuration and refitting raised MAE by 1.532 MW. During 2025 the frozen model received the same annual population on every row. A within-year shuffle could not alter its predictions. Those are two different experiments. Identifying demand growth attributable to population would require independent variation and a strategy for separating it from other year-to-year changes.”
+**“What would be the most useful next experiment?”** A weekly seasonal reference built from the original chronological hour grid: join each target to the reading 168 hours earlier, flag missing or imputed reference values, and score all models on their common rows. That would measure how much of the hourly gain simple weekly repetition can reproduce. The final comparison has no score for that alternative.
 
-A rehearsal works best with the annual score table covered. Draw the timeline and the split first, derive a metric from a prediction row, and then use the table to check your conclusion.
+**“Why keep population if shuffling it changes nothing?”** During validation, removing the population group from the winning daily configuration and refitting raised MAE by 1.532 MW. During 2025 the frozen model received the same annual population on every row, so a within-year shuffle could not alter its predictions. Those are two different experiments. Identifying demand growth attributable to population would require independent variation and a way to separate it from other year-to-year changes.
 
 **Reproduce the website:** from the repository root, with Pandoc on the build machine, run `python3 scripts/export_results.py` and `python3 scripts/build_site.py`. These read the committed prediction and interpretation tables; they do not train models. To refit, `python3 coding/39_final_model_evaluation.py` requires pandas, NumPy, matplotlib, scikit-learn and joblib and overwrites its output files. Versions are not pinned, so exact reproduction is not guaranteed. Interpretability additionally uses SHAP. Do not download source data without checking permissions and terms. The [previous short pathway](learning-pathway-original.md) is preserved as an appendix.
 

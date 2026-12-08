@@ -74,7 +74,7 @@ def render(source):
 def page(src, dest, title):
     body, headings = render((DOCS/src).read_text(encoding='utf-8'))
     contents = '<details class="contents"><summary>On this page</summary><ul>' + ''.join(f'<li><a href="#{ident}">{escape(label)}</a></li>' for ident,label in headings) + '</ul></details>'
-    document = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escape(title)+'</title><link rel="stylesheet" href="style.css"></head><body><nav><a href="./">Home</a><a href="results.html">Results</a><a href="learning.html" aria-current="page">How it was built</a></nav><main>'+contents+body+'</main></body></html>'
+    document = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escape(title)+'</title><link rel="stylesheet" href="style.css"></head><body><nav><a href="./">Home</a><a href="results.html">Results</a><a href="learning.html" aria-current="page">How it was built</a><a href="live/">Live forecast</a></nav><main>'+contents+body+'</main><script src="site.js"></script></body></html>'
     (DOCS/dest).write_text(document, encoding='utf-8')
 
 page('learning-pathway.md','learning.html','How it was built | Ottawa load')

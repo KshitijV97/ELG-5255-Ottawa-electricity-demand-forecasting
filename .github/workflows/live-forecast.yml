@@ -1,0 +1,48 @@
+name: Live forecast
+# Every hour: forecast Ottawa demand forward from the latest published IESO hour to the
+# end of tomorrow, plus today's and tomorrow's minimum, and publish forecast.json on the
+# `forecast-data` branch. The page reads that file directly, so the site is not rebuilt.
+# Scheduled workflows only run from the default branch.
+on:
+  schedule:
+    - cron: "41 * * * *" # hourly; off the top of the hour, when GitHub is busiest
+  workflow_dispatch:
+permissions:
+  contents: write # push the forecast-data branch
+concurrency:
+  group: forecast-data
+  cancel-in-progress: false
+jobs:
+  forecast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - run: pip install -r requirements-dev.txt
+      - name: Restore the forecast-data branch
+        run: |
+          mkdir -p data-branch
+          if git ls-remote --exit-code --heads origin forecast-data >/dev/null; then
+            git fetch --depth=1 origin forecast-data
+            git --work-tree=data-branch checkout FETCH_HEAD -- .
+            git reset -q
+          fi
+      - name: Forecast forward from the latest data
+        run: >-
+          python3 scripts/live_forecast.py --out data-branch/forecast.json
+          --log data-branch/forecast_log.json
+      - name: Publish to the forecast-data branch
+        run: |
+          set -e
+          cd data-branch
+          git init -q -b forecast-data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Live forecast $(date -u +%FT%H:%MZ)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" forecast-data

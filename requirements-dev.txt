@@ -1,0 +1,8 @@
+pandas
+numpy
+scikit-learn
+pytest
+ruff
+pre-commit
+holidays
+requests

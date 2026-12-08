@@ -1,0 +1,36 @@
+# Lint and format only the browser-inference code; the research scripts under
+# coding/ are frozen experiment records and are deliberately left untouched.
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: end-of-file-fixer
+        files: ^(scripts/(export_hourly_model|daily_forecast_check|live_forecast)\.py|tests/|docs/live/.*\.(js|html|json)|docs/(site|results|summary)\.js|docs/site-frontend\.md|docs/browser-inference\.md|\.github/workflows/(daily-forecast-check|live-forecast)\.yml)
+      - id: trailing-whitespace
+        files: ^(scripts/(export_hourly_model|daily_forecast_check|live_forecast)\.py|tests/|docs/live/.*\.(js|html|json)|docs/(site|results|summary)\.js|docs/site-frontend\.md|docs/browser-inference\.md|\.github/workflows/(daily-forecast-check|live-forecast)\.yml)
+      - id: check-json
+        files: ^docs/live/
+      - id: check-added-large-files
+        args: ["--maxkb=1024"]
+        exclude: ^(coding/data/|.*\.(docx|pptx)$)
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6
+    hooks:
+      - id: ruff
+        args: [--fix]
+        files: ^(scripts/(export_hourly_model|daily_forecast_check|live_forecast)\.py|tests/)
+      - id: ruff-format
+        files: ^(scripts/(export_hourly_model|daily_forecast_check|live_forecast)\.py|tests/)
+  - repo: local
+    hooks:
+      - id: node-syntax
+        name: node --check (browser JavaScript)
+        entry: node --check
+        language: system
+        files: ^(docs/live/.*\.js|docs/(site|results|summary)\.js|tests/node_.*\.js)$
+      - id: parity-tests
+        name: pytest (browser parity)
+        entry: python3 -m pytest -q
+        language: system
+        pass_filenames: false
+        files: ^(scripts/(export_hourly_model|daily_forecast_check|live_forecast)\.py|tests/|docs/live/(model|history)\.js|docs/site\.js)

@@ -5,7 +5,10 @@ fetch('results.json').then(response => {
 }).then(data => {
   const summary = document.getElementById('summary');
   summary.replaceChildren();
-  for (const [task, label] of [['Hourly', 'Next hour'], ['Daily', 'Next-day minimum']]) {
+  for (const [task, label, horizon, unit] of [
+    ['Hourly', 'Next hour', 'Forecast made 1 hour ahead', 'hours'],
+    ['Daily', 'Next-day minimum', 'Forecast made at midnight for the following 24 hours', 'days'],
+  ]) {
     const entry = data.tasks[task];
     const forest = entry.metrics.find(row => row.Model === 'Random Forest');
     const persistence = entry.metrics.find(row => row.Model === 'Persistence');
@@ -13,11 +16,13 @@ fetch('results.json').then(response => {
     card.className = 'metric';
     const heading = document.createElement('h3');
     heading.textContent = label;
+    const when = document.createElement('p');
+    when.textContent = horizon;
     const value = document.createElement('strong');
     value.textContent = `${Number(forest.MAE_MW).toFixed(2)} MW MAE`;
     const detail = document.createElement('p');
-    detail.textContent = `Persistence: ${Number(persistence.MAE_MW).toFixed(2)} MW MAE · ${entry.points.length.toLocaleString()} test observations`;
-    card.append(heading, value, detail);
+    detail.textContent = `Persistence: ${Number(persistence.MAE_MW).toFixed(2)} MW MAE · ${entry.points.length.toLocaleString('en-CA')} test ${unit} in 2025`;
+    card.append(heading, when, value, detail);
     summary.append(card);
   }
   const names = {Demand_t: 'most recent demand', Target_Hour: 'target hour', Demand_t_minus_1: 'demand one hour earlier', Baseload_d: 'most recent daily minimum', Temperature_Mean_C: 'daily mean temperature', HDD: 'heating degree days'};
