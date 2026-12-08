@@ -31,6 +31,13 @@ jobs:
         run: |
           pip install -r requirements-dev.txt
           python3 scripts/export_hourly_model.py
+      - name: Add the latest forecast comparison
+        run: |
+          mkdir -p docs/live/data
+          if git ls-remote --exit-code --heads origin forecast-data >/dev/null; then
+            git fetch --depth=1 origin forecast-data
+            git show FETCH_HEAD:history.json > docs/live/data/history.json
+          fi
       - name: Build static site
         run: |
           python3 scripts/export_results.py

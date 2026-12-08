@@ -5,9 +5,9 @@ repos:
     rev: v5.0.0
     hooks:
       - id: end-of-file-fixer
-        files: ^(scripts/export_hourly_model\.py|tests/|docs/live/.*\.(js|html|json)|docs/browser-inference\.md)
+        files: ^(scripts/(export_hourly_model|daily_forecast_check)\.py|tests/|docs/live/.*\.(js|html|json)|docs/browser-inference\.md|\.github/workflows/daily-forecast-check\.yml)
       - id: trailing-whitespace
-        files: ^(scripts/export_hourly_model\.py|tests/|docs/live/.*\.(js|html|json)|docs/browser-inference\.md)
+        files: ^(scripts/(export_hourly_model|daily_forecast_check)\.py|tests/|docs/live/.*\.(js|html|json)|docs/browser-inference\.md|\.github/workflows/daily-forecast-check\.yml)
       - id: check-json
         files: ^docs/live/
       - id: check-added-large-files
@@ -18,19 +18,19 @@ repos:
     hooks:
       - id: ruff
         args: [--fix]
-        files: ^(scripts/export_hourly_model\.py|tests/)
+        files: ^(scripts/(export_hourly_model|daily_forecast_check)\.py|tests/)
       - id: ruff-format
-        files: ^(scripts/export_hourly_model\.py|tests/)
+        files: ^(scripts/(export_hourly_model|daily_forecast_check)\.py|tests/)
   - repo: local
     hooks:
       - id: node-syntax
         name: node --check (browser JavaScript)
         entry: node --check
         language: system
-        files: ^(docs/live/.*\.js|tests/node_predict\.js)$
+        files: ^(docs/live/.*\.js|tests/node_.*\.js)$
       - id: parity-tests
         name: pytest (browser parity)
         entry: python3 -m pytest -q
         language: system
         pass_filenames: false
-        files: ^(scripts/export_hourly_model\.py|tests/|docs/live/model\.js)
+        files: ^(scripts/(export_hourly_model|daily_forecast_check)\.py|tests/|docs/live/(model|history)\.js)

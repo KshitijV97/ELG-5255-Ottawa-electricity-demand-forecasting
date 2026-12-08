@@ -92,6 +92,10 @@ hours and asserts that:
   linear MAE from `final_model_evaluation_results.csv`);
 - the browser forest stays under 20 MB and under 15 MW MAE.
 
+`tests/test_daily_forecast_check.py` additionally checks that the daily job's feature builder
+reproduces the frozen 2025 test features exactly from the raw IESO, ECCC and NASA files, plus the
+parsers, solar relabelling, scoring, history retention and the chart helpers (via Node).
+
 The lint hooks cover only the new code. The research scripts under `coding/` are experiment
 records and are left untouched. CI (`.github/workflows/ci.yml`) runs the same hooks.
 
@@ -100,17 +104,64 @@ records and are left untouched. CI (`.github/workflows/ci.yml`) runs the same ho
 `.github/workflows/pages.yml` trains and exports the models during the build, so the 14 MB
 `.bin` is generated on every deploy and never committed (it is in `.gitignore`).
 
+## Daily forecast check (last 7 days on the page)
+
+`.github/workflows/daily-forecast-check.yml` runs every day at 15:23 UTC (10:23 EST, after IESO's once-daily refresh at about 08:00) and on demand
+(`Run workflow`, optionally with a `date`). `scripts/daily_forecast_check.py` does the work.
+
+**What it compares.** For every hour of the previous EST day it rebuilds the model inputs as they
+stood one hour earlier, predicts the next hour, and sets the prediction beside the demand IESO
+reported. Three predictors are scored: the browser random forest, the linear regression and
+persistence. The result is mean absolute error per day and the hourly series.
+
+**Why a daily job can stand in for a live one.** Every input is lagged (demand at hour t and
+earlier, solar at least one hour old), so recomputing a day afterwards gives the predictions an
+hourly job would have made at the time. The only differences are later data revisions. The models
+are the frozen 2020-2023 fits and are not retrained on new data.
+
+**Sources (all public, no keys)**
+
+| Input | Source | Notes |
+|---|---|---|
+| Ottawa demand | IESO Hourly Zonal Demand, `PUB_DemandZonal` | usually current to the previous day |
+| Temperature | ECCC hourly observations, Ottawa Intl A (6106001) | gaps up to 6 h are interpolated, as in training |
+| Solar radiation | Open-Meteo `shortwave_radiation` | **a substitute**, see below |
+
+**Solar substitute.** Training used NASA POWER, but its hourly data ends about three months before
+today (last valid hour checked: 2026-08-31), so it cannot supply yesterday's radiation. Open-Meteo is
+relabelled to the NASA convention (EST hour-start; GMT hour-end minus 6 h). Against NASA over 2025 the
+correlation is 0.96 and the mean absolute difference 36 Wh/m2 (mean 148). Replacing the solar inputs
+with Open-Meteo on the full 2025 test year changes the forest's MAE from 13.87 to 14.25 MW and leaves
+the linear model unchanged (20.11 to 20.11 MW). Expect the live forest figures to run a little above
+the headline test MAE for this reason, and because a week in winter is a small sample.
+
+**Storage and publishing.** History (7 days, newest replacing oldest) lives in `history.json` on
+the `forecast-data` branch, which is force-pushed as a single commit each run so it never grows. The
+workflow then dispatches `pages.yml`, which downloads that file into `docs/live/data/` at build time
+(the folder is git-ignored) and deploys. The page (`docs/live/history.js`) draws the chart and the
+table from it.
+
+**Behaviour to know**
+
+- The first run backfills the last 7 days. Later runs add only missing days; re-running a day
+  replaces it.
+- If IESO has not yet published yesterday, the job logs a warning, records nothing for that day and
+  tries again next run. The page shows the date range it actually has.
+- Scheduled workflows run only from the default branch and GitHub disables them after 60 days
+  without repository activity.
+- Open-Meteo serves at most 92 past days, which bounds `--date`.
+
 ## Limits: what "real time" would need on GitHub Pages and Actions alone
 
 Hosting the model and page: **fully feasible** (this is what is built).
 
-Feeding it live data: **possible only with caveats.** None of the endpoints below have been
-tested yet.
+Feeding it live data: **feasible with caveats.** The daily check above fetches IESO, ECCC and
+Open-Meteo from a scheduled Action and has been run against the real sources. The points below
+remain true for anything faster than daily.
 
-1. **Solar inputs are the blocker.** The forest uses solar radiation 1, 24 and 168 hours ago.
-   Training used NASA POWER, which publishes with a delay of days. A live version needs a
-   different source for the last hour, which shifts the input distribution, so the model would
-   need re-validation against that source.
+1. **Solar needed a substitute.** The forest uses solar radiation 1, 24 and 168 hours ago. NASA
+   POWER lags by about three months, so the daily check uses Open-Meteo, validated on 2025
+   (see above). Zeroing solar entirely would cost about 5 MW, so it matters.
 2. **Demand and temperature** need an hourly feed (IESO, ECCC). A scheduled Action can fetch
    and publish them as JSON, which avoids browser CORS limits. Not yet verified.
 3. **Scheduled workflows are best-effort.** GitHub may delay or skip cron runs under load, and
