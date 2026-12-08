@@ -222,7 +222,7 @@ Analogy: an archer whose shots cluster away from the center has systematic bias;
 
 **In the code:** `coding/39_final_model_evaluation.py` computes mean bias and errors; `coding/40_final_scientific_error_analysis.py` investigates error patterns.
 
-**In the live forecast:** the stepped-forward forest showed a prediction bias of about −20 MW (too low) in 2025, because demand has grown since the 2020–2023 training years and a random forest cannot forecast above the values it was trained on. The live job adds back the forest's median miss at each distance ahead, measured on 2024. On 2025 that cut the average miss from 41.0 to 37.3 MW and the bias to −3.6 MW. It is a correction of prediction bias, not model bias: the model itself is unchanged. See [why the forecast is corrected for bias](live/#bias-correction).
+**In the live forecast:** the stepped-forward forest showed a prediction bias of about −20 MW (too low) in 2025, because demand has grown since the 2020–2023 training years and a random forest cannot forecast above the values it was trained on. The live job adds back the forest's median miss at each distance ahead, measured on 2024. In steps: replay the forest from each midnight of 2024 out to 72 hours; record every miss (forecast − actual); group the misses by hours ahead k; set correction_k = −median of group k; publish model forecast_k + correction_k. At 24 hours ahead, for example, the median miss was −21.0 MW, so 21.0 MW is added. On 2025 that cut the average miss from 41.0 to 37.3 MW and the bias to −3.6 MW. It is a correction of prediction bias, not model bias: the model itself is unchanged. See [why the forecast is corrected for bias](live/#bias-correction).
 
 ## 5. Learning, splits and leakage
 

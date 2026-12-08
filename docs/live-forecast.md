@@ -115,13 +115,53 @@ averages training values, so it cannot forecast above the levels it saw. Recursi
 then carries an early shortfall forward, so the lean grows with distance ahead.
 
 **How it works.** A miss is noise plus bias. Noise cannot be removed, but bias repeats, so
-it can be measured and added back. `fit_bias_correction` runs the backtest on the validation
-year (2024) and takes, for each distance ahead, minus the median of forecast minus actual.
-The median is the shift that minimises absolute error and is robust to holidays.
-`apply_correction` adds it to every forest forecast that far ahead (hourly 1–72 h, daily 1–3
-days; past the table, the last value is reused). Live origins are always the end of an
-IESO day (midnight), the same as the backtest's, so each distance ahead lines up with the
-same hour of the day.
+it can be measured and added back.
+
+**How it was calculated and added, step by step.**
+
+1. **Replay 2024** (`backtest_errors(models, "validation")`). From each of the 366 midnights
+   of 2024, the forest forecasts the next 72 hours exactly as the live job does: recursively,
+   using only demand published by that midnight and the observed weather. 2024 was not used
+   for training.
+2. **Record every miss**: miss = forecast − actual (negative means too low).
+3. **Group by distance ahead**: 72 groups (1 h … 72 h) of up to 366 misses each. Hours with
+   missing data are skipped.
+4. **Take minus each group's median** (`fit_bias_correction`). A group whose median miss is
+   −21 MW gets a correction of +21 MW. The daily minimum gets the same, from its 1-, 2- and
+   3-day-ahead groups.
+5. **Add it to every live forecast** (`apply_correction`). Each hour gets the correction for
+   its own distance ahead. Forecasts more than 72 hours ahead reuse the 72-hour value.
+
+```text
+correction_k        = − median over the 2024 midnights of (forecast_k − actual_k)
+published forecast_k = model forecast_k + correction_k
+k = hours ahead of the latest published reading (1 … 72)
+```
+
+Worked example: at 24 hours ahead the 2024 median miss was −21.0 MW, so the correction is
++21.0 MW. A model forecast of 1000 MW for that hour is published as 1021.0 MW.
+
+- **Why the median.** It is the shift that minimises the mean absolute error, the reported
+  metric. It is also not dragged by a few extreme days (holidays, storms), as an average
+  would be.
+- **Why one value per distance ahead.** The lean grows with distance ahead: −2.7 MW at 1 h
+  (the forecast is slightly high), up to +32 MW further out. Live origins are always the end of
+  an IESO day (midnight), the same as the replay's, so each distance ahead is also a fixed time
+  of day. The corrections therefore follow the daily pattern as well.
+
+**On the page.** The live page's "How the correction was calculated and added" lists these
+steps for readers. Its parts:
+
+- the replay from the 366 midnights of 2024, misses grouped by hours ahead, and minus each
+  group's median;
+- the formula `correction_k = −median(forecast_k − actual_k)`, with
+  `published_k = model_k + correction_k`;
+- a worked example for 24 hours ahead (`biasExample`);
+- why the median is used, and why each distance ahead gets its own value;
+- a bar chart of all 72 corrections (`drawBiasChart`).
+
+All of them are built from `bias_correction` in `forward_backtest.json`, so they stay in step
+when the backtest is rerun.
 
 **Out-of-sample result (2025, never used for fitting).** Corrections range from −2.7 MW
 (1 hour) to +32 MW, averaging +17 MW.

@@ -44,6 +44,11 @@
     #compare-chart .grid { stroke: var(--viz-grid); }
     #compare-chart .axis { fill: var(--viz-text); font-size: 12px; }
     #compare-chart .axis-title { fill: #172c36; font-size: 13px; font-weight: 600; }
+    .steps li { margin-bottom: .4rem; }
+    .formula { font-family: ui-monospace, monospace; background: #fff; border: 1px solid #d8e2e6; border-radius: 6px; padding: .6rem .8rem; }
+    #bias-chart .axis { fill: var(--viz-text); font-size: 12px; }
+    #bias-chart .axis-title { fill: #172c36; font-size: 13px; font-weight: 600; }
+    #bias-chart .grid { stroke: var(--viz-grid); }
     #bias-table { border-collapse: collapse; margin: 1rem 0; }
     #bias-table th, #bias-table td { padding: .3rem .8rem; text-align: right; }
     #bias-table caption { text-align: left; font-size: .9rem; padding-bottom: .3rem; }
@@ -131,6 +136,37 @@
        back. For each distance ahead (1 hour, 2 hours … 72 hours) we took the forest's typical miss
        (the median of forecast minus actual) on 2024 and now add it to every forecast that far ahead. The
        daily minimum gets the same treatment for 1, 2 and 3 days ahead.</p>
+    <h3 id="bias-how">How the correction was calculated and added</h3>
+    <ol class="steps">
+      <li><strong>Replay 2024.</strong> Starting at each of the 366 midnights of 2024, the forest forecast the
+          next 72 hours exactly as the live page does. It stepped forward hour by hour, using only demand published
+          by that midnight, with the observed weather for each hour. 2024 was not used to train the
+          model.</li>
+      <li><strong>Record every miss.</strong> For each forecast hour: miss = forecast − actual demand. A
+          negative miss means the forecast was too low.</li>
+      <li><strong>Group by distance ahead.</strong> All misses made 1 hour ahead form one group, all made
+          2 hours ahead another, and so on up to 72 hours: 72 groups of up to 366 misses each (a few hours with missing data are skipped).</li>
+      <li><strong>Take each group's median.</strong> The median is the middle miss: half the misses are
+          above it and half below. The correction for that distance ahead is the median with its sign flipped,
+          so a forecast that was typically 21 MW too low gets +21 MW.</li>
+      <li><strong>Add it to every live forecast.</strong> Each hour of the live forecast gets the correction
+          for its own distance ahead. Forecasts more than 72 hours ahead reuse the 72-hour value. The daily
+          minimum is corrected the same way, from groups of 1-, 2- and 3-day-ahead misses.</li>
+    </ol>
+    <p class="formula">correction<sub>k</sub> = − median over the 2024 midnights of (forecast<sub>k</sub> − actual<sub>k</sub>)<br>
+       published forecast<sub>k</sub> = model forecast<sub>k</sub> + correction<sub>k</sub><br>
+       <span class="note">k = hours ahead of the latest published reading (1 to 72)</span></p>
+    <p id="bias-example" class="note"></p>
+    <p><strong>Why the median, not the average.</strong> The page judges forecasts by their average size of miss
+       (MAE), and the median is the shift that makes that number as small as possible. It also ignores a few
+       extreme days, such as holidays or ice storms, that would drag an average.</p>
+    <p><strong>Why a separate value for each distance ahead.</strong> The lean is not the same everywhere: almost
+       none an hour ahead, more as errors pile up. Live forecasts always start at midnight, the end of an
+       IESO day, as the 2024 replay did. So each distance ahead is also a fixed time of day, and the corrections
+       follow the daily pattern too:</p>
+    <div id="bias-chart" class="viz"></div>
+    <p class="note">Blue bars add to the forecast (it was typically too low at that distance ahead); orange bars subtract
+       (typically too high, only in the first three hours). Hover over a bar for its value.</p>
     <p><strong>Why 2024.</strong> The correction is measured on 2024 and scored on 2025, a year it never saw.
        Measuring and scoring on the same year would make it look better than it is. The table shows the 2025
        results:</p>

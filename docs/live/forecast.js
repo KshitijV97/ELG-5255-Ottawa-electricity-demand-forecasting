@@ -365,7 +365,58 @@
     }));
   }
 
+  /** Worked example of the correction for one forecast, from the shipped values. */
+  function biasExample(backtest, ahead = 24, raw = 1000) {
+    const fix = backtest && backtest.bias_correction;
+    if (!fix || !fix.hourly || fix.hourly.length < ahead) return "";
+    const c = fix.hourly[ahead - 1];
+    const sign = c >= 0 ? "+" : "−";
+    const word = c >= 0 ? "too low" : "too high";
+    return `Example: in 2024, forecasts made ${ahead} hours ahead were typically ${Math.abs(c).toFixed(1)} MW ${word} (median miss ${c >= 0 ? "−" : "+"}${Math.abs(c).toFixed(1)} MW), ` +
+      `so the correction for ${ahead} hours ahead is ${sign}${Math.abs(c).toFixed(1)} MW. A model forecast of ${raw} MW for that hour is published as ` +
+      `${raw} ${sign} ${Math.abs(c).toFixed(1)} = ${(raw + c).toFixed(1)} MW.`;
+  }
+
+  /** Bar chart of the correction added at each distance ahead. */
+  function drawBiasChart(backtest) {
+    const container = document.getElementById("bias-chart");
+    const fix = backtest && backtest.bias_correction;
+    if (!container || !fix || !fix.hourly) return;
+    const values = fix.hourly;
+    const W = 900, H = 260, m = { l: 64, r: 12, t: 12, b: 50 };
+    const site = typeof OttawaSite !== "undefined" ? OttawaSite : null;
+    const lo = Math.min(0, ...values), hi = Math.max(0, ...values);
+    const yr = site ? site.niceTicks(lo, hi, 5) : { lo, hi, ticks: [lo, hi] };
+    const band = (W - m.l - m.r) / values.length;
+    const X = (k) => m.l + (k - 1) * band; // k = 1..n
+    const Y = (v) => H - m.b - ((v - yr.lo) / (yr.hi - yr.lo)) * (H - m.t - m.b);
+    const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `Correction added at each distance ahead, from ${Math.min(...values).toFixed(1)} to ${Math.max(...values).toFixed(1)} MW.` });
+    for (const v of yr.ticks) {
+      svg.append(svgEl("line", { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), class: "grid" }));
+      svg.append(svgEl("text", { x: m.l - 8, y: Y(v) + 4, class: "axis", "text-anchor": "end" }, String(v)));
+    }
+    values.forEach((v, i) => {
+      const k = i + 1;
+      const y0 = Y(0), y1 = Y(v);
+      const bar = svgEl("rect", { x: X(k) + 1, width: Math.max(band - 2, 1), y: Math.min(y0, y1), height: Math.max(Math.abs(y1 - y0), 0.5), fill: v >= 0 ? "var(--viz-forest)" : "var(--viz-persist)" });
+      bar.append(svgEl("title", {}, `${k} h ahead: ${v >= 0 ? "+" : ""}${v.toFixed(1)} MW`));
+      svg.append(bar);
+      if (k === 1 || k % 12 === 0) svg.append(svgEl("text", { x: X(k) + band / 2, y: H - m.b + 18, class: "axis", "text-anchor": "middle" }, String(k)));
+    });
+    svg.append(svgEl("line", { x1: m.l, x2: W - m.r, y1: Y(0), y2: Y(0), stroke: "var(--viz-text)" }));
+    const midY = m.t + (H - m.t - m.b) / 2;
+    svg.append(svgEl("text", { x: 14, y: midY, class: "axis-title", "text-anchor": "middle", transform: `rotate(-90 14 ${midY})` }, "Added to forecast (MW)"));
+    svg.append(svgEl("text", { x: m.l + (W - m.l - m.r) / 2, y: H - 8, class: "axis-title", "text-anchor": "middle" }, "Hours ahead of the latest published reading (h)"));
+    container.replaceChildren(svg);
+  }
+
   function drawBiasTable(backtest) {
+    const example = document.getElementById("bias-example");
+    if (example) {
+      example.textContent = biasExample(backtest);
+      example.hidden = !example.textContent;
+    }
+    drawBiasChart(backtest);
     const table = document.getElementById("bias-table");
     if (!table) return;
     const rows = biasRows(backtest);
@@ -465,5 +516,5 @@
     }
   }
 
-  return { clock, headline, band, compareSummary, biasNote, matchBacktest, biasRows, estLabel, estToMs, niceLabel, dataBranchUrl, init };
+  return { clock, headline, band, compareSummary, biasNote, matchBacktest, biasRows, biasExample, estLabel, estToMs, niceLabel, dataBranchUrl, init };
 });
