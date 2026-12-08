@@ -114,22 +114,13 @@ def models():
     return live.train_models()
 
 
-CORRECTION = {"hourly": [float(k) for k in range(1, 73)], "daily": [5.0, 6.0, 7.0]}
-
-
 @pytest.fixture(scope="module")
 def december_forecast(models):
     """Run the live forecast on 16 Dec 2025, 10:00 EST, with the training data as inputs."""
     return _december(models)
 
 
-@pytest.fixture(scope="module")
-def december_corrected(models):
-    """Run the same forecast with a made-up bias correction (k MW at k hours ahead)."""
-    return _december(models, CORRECTION)
-
-
-def _december(models, correction=None):
+def _december(models):
     raw = REPO / "coding" / "data" / "IESO" / "PUB_DemandZonal_2025.csv"
     ieso = live.check.parse_ieso(raw.read_text())
     ieso = ieso[ieso["Date"] <= "2025-12-15"]
@@ -150,7 +141,7 @@ def _december(models, correction=None):
     )
     solar = nasa.set_index("DateTime_EST")["Solar_Radiation_Wh_m2"].loc["2025-11-01":]
     now = datetime(2025, 12, 16, 15, 0, tzinfo=UTC)  # 10:00 EST
-    return live.make_forecast(ieso, observed, weather, solar, models, now, None, correction)
+    return live.make_forecast(ieso, observed, weather, solar, models, now)
 
 
 def test_forecast_starts_after_the_latest_published_hour(december_forecast):
@@ -224,15 +215,6 @@ def test_page_helpers_pick_the_next_hour_and_todays_minimum():
         "compareLow": compared([-100.0] * 11 + [5.0]),
         "compareHigh": compared([40.0] * 12),
         "compareMixed": compared([-30.0, 30.0] * 6),
-        "fixBacktest": {
-            "origins": 364,
-            "bias_correction": {"hourly": [15.0] * 36, "daily": [4.0]},
-            "hourly": {
-                "random_forest": [{"mae": 40.0, "bias": -20.0, "p10": -90, "p90": 30}] * 36,
-                "random_forest_corrected": [{"mae": 35.0, "bias": -2.0, "p10": -60, "p90": 50}]
-                * 36,
-            },
-        },
     }
     out = subprocess.run(
         [node, str(REPO / "tests" / "node_forecast.js")],
@@ -262,24 +244,10 @@ def test_page_helpers_pick_the_next_hour_and_todays_minimum():
     assert "low in 11 of 12 hours" in result["biasLow"]
     assert "by 20 MW" in result["biasLow"]
     assert "larger than usual" in result["biasLow"]
+    assert "one hour at a time" in result["biasLow"]
+    assert "No correction is applied" in result["biasLow"]
     assert "above actual in 12 of 12 hours" in result["biasHigh"]
     assert result["biasMixed"] == ""
-    # With a correction, the note says the shortfall is after adding it back.
-    assert "already adds 15 MW" in result["biasCorrected"]
-    assert result["bandCorrected"]["mae"] == 35.0
-    assert result["matchedOld"]["mae"] == 40.0  # a forecast made before the correction
-    assert result["matchedNew"]["mae"] == 35.0
-    assert "correction for 24 hours ahead is +15.0 MW" in result["biasExample"]
-    assert "1000 + 15.0 = 1015.0 MW" in result["biasExample"]
-    assert result["biasExampleMissing"] == ""
-    assert result["biasRows"][0] == {
-        "ahead": 1,
-        "added": 15.0,
-        "maeBefore": 40.0,
-        "maeAfter": 35.0,
-        "biasBefore": -20.0,
-        "biasAfter": -2.0,
-    }
 
 
 def test_origin_available_at_follows_the_morning_publication():
@@ -402,52 +370,10 @@ def test_feature_impacts_match_the_permutation_importance_results():
         assert base == pytest.approx(row["Baseline_MAE_MW"].iloc[0], abs=0.01), name
 
 
-def test_apply_correction_adds_the_shift_for_each_distance_ahead():
-    table = {"hourly": [1.0, 2.0, 3.0]}
-    out = live.apply_correction([100.0, 100.0, 100.0, 100.0], table, "hourly")
-    assert out.tolist() == [101.0, 102.0, 103.0, 103.0]  # past the table: reuse the last
-    assert live.apply_correction([100.0], table, "hourly", first=2).tolist() == [102.0]
-    assert live.apply_correction([100.0], None, "hourly").tolist() == [100.0]
-
-
-def test_fit_bias_correction_adds_back_the_median_miss():
-    errors = {
-        "hourly": {"random_forest": np.array([[-10.0, 4.0], [-30.0, 2.0], [-20.0, np.nan]])},
-        "daily": {"random_forest": [np.array([-1.0, -3.0]), np.array([2.0])]},
-    }
-    fit = live.fit_bias_correction(errors)
-    assert fit["hourly"] == [20.0, -3.0]
-    assert fit["daily"] == [2.0, -2.0]
-    assert fit["fitted_on"] == "validation"
-
-
-def test_corrected_forecast_adds_the_correction_and_keeps_the_raw_value(
-    december_forecast, december_corrected
-):
-    for raw, fixed in zip(december_forecast["hourly"], december_corrected["hourly"], strict=True):
-        assert fixed["random_forest_uncorrected"] == raw["random_forest"]
-        assert fixed["random_forest"] == pytest.approx(
-            raw["random_forest"] + fixed["hours_ahead"], abs=0.11
-        )
-    for raw, fixed in zip(december_forecast["daily"], december_corrected["daily"], strict=True):
-        shift = CORRECTION["daily"][fixed["days_ahead"] - 1]
-        assert fixed["random_forest"] == pytest.approx(raw["random_forest"] + shift, abs=0.11)
-    # Replayed hours are corrected the same way as the live forecast.
-    raw_hours = december_forecast["last_published_hours"]["hours"]
-    fixed_hours = december_corrected["last_published_hours"]["hours"]
-    for raw, fixed in zip(raw_hours, fixed_hours, strict=True):
-        assert fixed["forecast"] == pytest.approx(raw["forecast"] + fixed["hours_ahead"], abs=0.11)
-    assert "fitted on 2024" in december_corrected["model"]["bias_correction"]
-    assert december_forecast["model"]["bias_correction"] == "none"
-
-
-def test_committed_bias_correction_improves_the_2025_backtest():
+def test_live_forecast_has_no_bias_correction(december_forecast):
+    # The correction was removed (docs/forecast-bias.md): the page shows the model's output.
     doc = json.loads((REPO / "docs" / "live" / "models" / "forward_backtest.json").read_text())
-    fix = doc["bias_correction"]
-    assert fix["fitted_on"] == "validation"
-    assert len(fix["hourly"]) == live.BACKTEST_HOURS and len(fix["daily"]) == live.BACKTEST_DAYS
-    raw, fixed = doc["hourly"]["random_forest"], doc["hourly"]["random_forest_corrected"]
-    # The page claims the correction lowers the average miss and removes most of the lean.
-    assert np.mean([r["mae"] for r in fixed]) < np.mean([r["mae"] for r in raw])
-    assert abs(np.mean([r["bias"] for r in fixed])) < abs(np.mean([r["bias"] for r in raw])) / 2
-    assert live.load_correction() == fix
+    assert "bias_correction" not in doc
+    assert "random_forest_corrected" not in doc["hourly"]
+    assert "random_forest_uncorrected" not in december_forecast["hourly"][0]
+    assert not hasattr(live, "apply_correction")
