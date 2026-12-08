@@ -3,3 +3,4 @@
 
 math { font-family: math; }
 math[display="block"] { overflow-x: auto; padding: .65rem 0; max-width: 100%; }
+abbr[title]{text-decoration:underline dotted;text-underline-offset:.15em;cursor:help}

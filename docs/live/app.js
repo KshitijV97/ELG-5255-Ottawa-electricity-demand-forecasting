@@ -19,6 +19,7 @@
     for (const name of names) {
       const label = document.createElement("label");
       label.textContent = name;
+      label.className = "no-abbr";
       const input = document.createElement("input");
       input.type = "number";
       input.step = "any";
@@ -26,10 +27,16 @@
       label.append(input);
       form.append(label);
     }
+    // The sample time is the forecast origin; the target is the hour that follows it.
+    const pad = (h) => `${String(h % 24).padStart(2, "0")}:00`;
+    const targetWindow = (row) => {
+      const hour = Number(String(row.DateTime_EST).slice(11, 13));
+      return `${pad(hour)}–${pad(hour + 1)} EST`;
+    };
     samples.forEach((row, i) => {
       const option = document.createElement("option");
       option.value = i;
-      option.textContent = `${row.DateTime_EST} (EST)`;
+      option.textContent = `${OttawaSite.formatTimestamp(row.DateTime_EST)} → forecast for ${targetWindow(row)}`;
       picker.append(option);
     });
 
@@ -45,6 +52,7 @@
       const row = samples[Number(picker.value)];
       for (const n of names) form.elements[n].value = row[n];
       show("actual", row.Target_Next_Hour);
+      document.getElementById("target-window").textContent = targetWindow(row);
       predict();
     };
     form.addEventListener("input", predict);

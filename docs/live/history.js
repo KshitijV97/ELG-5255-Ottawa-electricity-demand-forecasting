@@ -56,21 +56,23 @@
 
   function shortDay(iso) {
     const [y, m, d] = iso.split("-").map(Number);
-    return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-CA", {
-      month: "short",
+    return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-GB", {
       day: "numeric",
+      month: "short",
       timeZone: "UTC",
     });
   }
 
   function hourLabel(point) {
-    return `${shortDay(point.day)}, hour ending ${String(point.hourEnding).padStart(2, "0")}:00`;
+    const start = String(point.hourEnding - 1).padStart(2, "0");
+    const end = String(point.hourEnding % 24).padStart(2, "0");
+    return `${shortDay(point.day)}, ${start}:00–${end}:00 EST`;
   }
 
   function drawChart(container, flat) {
     const W = 900;
-    const H = 320;
-    const m = { l: 56, r: 12, t: 26, b: 30 };
+    const H = 350;
+    const m = { l: 72, r: 12, t: 16, b: 58 };
     const { points } = flat;
     const values = points.flatMap((p) => SERIES.map((s) => p[s.key]));
     const y = niceRange(Math.min(...values), Math.max(...values), 5);
@@ -86,11 +88,13 @@
       svg.append(el("line", { x1: m.l, x2: W - m.r, y1: yy(tick), y2: yy(tick), class: "grid" }));
       svg.append(el("text", { x: m.l - 8, y: yy(tick) + 4, class: "axis", "text-anchor": "end" }, String(tick)));
     }
-    svg.append(el("text", { x: 4, y: 12, class: "axis" }, "MW"));
+    const midY = m.t + (H - m.t - m.b) / 2;
+    svg.append(el("text", { x: 16, y: midY, class: "axis-title", "text-anchor": "middle", transform: `rotate(-90 16 ${midY})` }, "Ottawa zone demand (MW)"));
+    svg.append(el("text", { x: m.l + (W - m.l - m.r) / 2, y: H - 8, class: "axis-title", "text-anchor": "middle" }, "Day and hour (EST); each day runs 00:00 to 24:00"));
     points.forEach((p, i) => {
       if (p.hourEnding === 1) {
         svg.append(el("line", { x1: x(i), x2: x(i), y1: m.t, y2: H - m.b, class: "daysep" }));
-        svg.append(el("text", { x: x(i) + 4, y: H - 10, class: "axis" }, shortDay(p.day)));
+        svg.append(el("text", { x: x(i) + 4, y: H - m.b + 18, class: "axis" }, shortDay(p.day)));
       }
     });
     for (const s of [...SERIES].reverse()) {
@@ -158,7 +162,7 @@
   }
 
   function drawTable(table, history, flat) {
-    const head = "<thead><tr><th>Day (EST)</th><th>Hours</th><th>Random forest</th><th>Linear regression</th><th>Persistence</th></tr></thead>";
+    const head = "<thead><tr><th>Day (EST)</th><th>Hours scored</th><th>Random forest</th><th>Linear regression</th><th>Persistence</th></tr></thead>";
     const rows = [...flat.days].reverse().map((day) => {
       const d = history.days[day];
       const cells = [d.random_forest_mae, d.linear_regression_mae, d.persistence_mae];
@@ -166,7 +170,7 @@
       const tds = cells.map((v) => `<td${v === best ? ' class="best"' : ""}>${v.toFixed(1)}</td>`).join("");
       return `<tr><th scope="row">${shortDay(day)}</th><td>${d.hours}</td>${tds}</tr>`;
     });
-    table.innerHTML = `<caption>Mean absolute error per day, MW (lower is better)</caption>${head}<tbody>${rows.join("")}</tbody>`;
+    table.innerHTML = `<caption>MAE of the next-hour forecasts for each day, in MW (lower is better)</caption>${head}<tbody>${rows.join("")}</tbody>`;
   }
 
   async function init() {
@@ -184,7 +188,10 @@
       drawTable(document.getElementById("history-table"), history, flat);
       const first = flat.days[0];
       const last = flat.days[flat.days.length - 1];
-      note.textContent = `${shortDay(first)} to ${shortDay(last)}, updated ${history.updated_at}. Solar input: ${history.sources.solar}.`;
+      const site = typeof OttawaSite !== "undefined" ? OttawaSite : null;
+      const updated = site ? site.formatUtc(history.updated_at) : history.updated_at;
+      const year = last.slice(0, 4);
+      note.textContent = `Showing next-hour forecasts for every hour from ${shortDay(first)} to ${shortDay(last)} ${year} (EST), each made 1 hour ahead. Last updated ${updated}. Solar input: ${history.sources.solar}.`;
     } catch (error) {
       note.textContent = `No comparison available yet (${error.message}). It appears after the first daily run.`;
     }

@@ -1,0 +1,226 @@
+"""Tests for the forward (live) forecast in scripts/live_forecast.py."""
+
+from __future__ import annotations
+
+import importlib.util
+import json
+import sys
+from datetime import UTC, datetime
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pytest
+
+REPO = Path(__file__).resolve().parents[1]
+FIXTURES = Path(__file__).parent / "fixtures"
+PROCESSED = REPO / "coding" / "data" / "processed"
+sys.path.insert(0, str(REPO / "scripts"))
+spec = importlib.util.spec_from_file_location(
+    "live_forecast", REPO / "scripts" / "live_forecast.py"
+)
+live = importlib.util.module_from_spec(spec)
+sys.modules["live_forecast"] = live
+spec.loader.exec_module(live)
+
+
+class _NextIsPlusOne:
+    """Predicts the latest demand plus one, so stepping forward counts upwards."""
+
+    def predict(self, frame):
+        return frame["Demand_t"].to_numpy() + 1
+
+
+def test_step_hourly_feeds_each_forecast_into_the_next_step():
+    times = pd.date_range("2025-01-01 01:00", periods=400, freq="h")
+    actual = pd.Series(np.arange(400, dtype=float), index=times)
+    exog = pd.DataFrame({"x": 0.0}, index=times)
+    origin = times[200]
+    preds = live.step_hourly(_NextIsPlusOne(), ["Demand_t"], actual, [origin], exog, 5)
+    assert preds[0].tolist() == [201.0, 202.0, 203.0, 204.0, 205.0]
+
+
+def test_step_hourly_never_reads_demand_after_the_origin():
+    times = pd.date_range("2025-01-01 01:00", periods=400, freq="h")
+    actual = pd.Series(np.arange(400, dtype=float), index=times)
+    leaky = actual.copy()
+    leaky[times > times[200]] = 1e9  # future values must not matter
+    exog = pd.DataFrame({"x": 0.0}, index=times)
+    feats = ["Demand_t", "Demand_t_minus_1", "Demand_t_minus_24"]
+
+    class _Sum:
+        def predict(self, frame):
+            return frame[feats].sum(axis=1).to_numpy() / 3
+
+    a = live.step_hourly(_Sum(), feats, actual, [times[200]], exog, 30)
+    b = live.step_hourly(_Sum(), feats, leaky, [times[200]], exog, 30)
+    np.testing.assert_array_equal(a, b)
+
+
+def test_step_daily_uses_its_own_forecast_as_the_next_days_minimum():
+    days = pd.date_range("2025-01-01", periods=20, freq="D")
+    baseload = pd.Series(np.arange(20, dtype=float), index=days)
+    rows = pd.DataFrame({"x": 0.0}, index=days)
+
+    class _Plus10:
+        def predict(self, frame):
+            return frame["Baseload_d"].to_numpy() + 10
+
+    out = live.step_daily(_Plus10(), ["Baseload_d"], baseload[:11], rows[10:13], days[10].date())
+    assert list(out.values()) == [20.0, 30.0, 40.0]
+    assert list(out) == [days[11], days[12], days[13]]
+
+
+def test_same_hour_lag_goes_back_to_the_latest_known_day():
+    assert live.same_hour_lag(1) == pd.Timedelta(days=1)
+    assert live.same_hour_lag(24) == pd.Timedelta(days=1)
+    assert live.same_hour_lag(25) == pd.Timedelta(days=2)
+
+
+def test_parse_eccc_hourly_reads_temperature_and_wind():
+    frame = live.parse_eccc_hourly((FIXTURES / "eccc_wind_sample.csv").read_text())
+    assert frame.index[0] == pd.Timestamp("2026-12-06 22:00")
+    assert frame.iloc[0].tolist() == [-3.1, 15.0]
+    assert np.isnan(frame.iloc[1]["Temperature_C"])
+
+
+def test_parse_open_meteo_live_relabels_each_variable():
+    payload = json.loads((FIXTURES / "open_meteo_live_sample.json").read_text())
+    weather, solar = live.parse_open_meteo_live(payload)
+    # Instantaneous temperature at 16:00 GMT is 11:00 LST.
+    assert weather.index[0] == pd.Timestamp("2026-12-06 11:00")
+    assert weather.iloc[0].tolist() == [-2.5, 12.0]
+    # Radiation is an hour-end mean: EST hour-start label = 16:00 - 6 h.
+    assert solar.index[0] == pd.Timestamp("2026-12-06 10:00")
+
+
+def test_blend_prefers_observations_and_marks_forecast_hours():
+    hours = pd.date_range("2026-12-06 00:00", periods=6, freq="h")
+    observed = pd.DataFrame(
+        {"Temperature_C": [1.0, np.nan, 3.0, np.nan, np.nan, np.nan]}, index=hours
+    )
+    observed["Wind_Speed_kmh"] = 10.0
+    forecast = pd.DataFrame({"Temperature_C": 9.0, "Wind_Speed_kmh": 20.0}, index=hours)
+    out = live.blend_weather(observed.iloc[:3], forecast)
+    assert out["Temperature_C"].tolist() == [1.0, 2.0, 3.0, 9.0, 9.0, 9.0]
+    assert out["Observed"].tolist() == [True, True, True, False, False, False]
+
+
+# ---------------------------------------------------------------- end to end, offline
+
+
+@pytest.fixture(scope="module")
+def models():
+    return live.train_models()
+
+
+@pytest.fixture(scope="module")
+def december_forecast(models):
+    """Run the live forecast on 16 Dec 2025, 10:00 EST, with the training data as inputs."""
+    raw = REPO / "coding" / "data" / "IESO" / "PUB_DemandZonal_2025.csv"
+    ieso = live.check.parse_ieso(raw.read_text())
+    ieso = ieso[ieso["Date"] <= "2025-12-15"]
+    temp = pd.read_csv(PROCESSED / "eccc_ottawa_hourly_2020_2025.csv", parse_dates=["DateTime_LST"])
+    wind = pd.read_csv(
+        PROCESSED / "eccc_ottawa_hourly_wind_clean_2020_2025.csv", parse_dates=["DateTime_LST"]
+    )
+    weather = pd.DataFrame(
+        {
+            "Temperature_C": temp.set_index("DateTime_LST")["Temperature_C"],
+            "Wind_Speed_kmh": wind.set_index("DateTime_LST")["Wind_Speed_kmh"],
+        }
+    )
+    weather = weather.loc["2025-11-01":"2025-12-31"]
+    observed = weather.loc[:"2025-12-16 09:00"]
+    nasa = pd.read_csv(
+        PROCESSED / "nasa_ottawa_hourly_solar_2020_2025.csv", parse_dates=["DateTime_EST"]
+    )
+    solar = nasa.set_index("DateTime_EST")["Solar_Radiation_Wh_m2"].loc["2025-11-01":]
+    now = datetime(2025, 12, 16, 15, 0, tzinfo=UTC)  # 10:00 EST
+    return live.make_forecast(ieso, observed, weather, solar, models, now)
+
+
+def test_forecast_starts_after_the_latest_published_hour(december_forecast):
+    doc = december_forecast
+    assert doc["latest_demand_hour"] == "2025-12-16 00:00"
+    assert doc["latest_full_day"] == "2025-12-15"
+    assert doc["hourly"][0]["time"] == "2025-12-16 01:00"
+    assert doc["hourly"][-1]["time"] == "2025-12-18 00:00"  # end of tomorrow
+    assert len(doc["hourly"]) == 48
+    assert all(h["random_forest"] is not None for h in doc["hourly"])
+    assert doc["hourly"][0]["weather"] == "observed"
+    assert doc["hourly"][-1]["weather"] == "forecast"
+    assert doc["recent_actual"][-1]["time"] == "2025-12-16 00:00"
+
+
+def test_first_hour_matches_the_frozen_model_on_the_training_inputs(december_forecast, models):
+    test = live.exporter.load_split("test")
+    row = test[test["DateTime_EST"] == "2025-12-16 00:00:00"]
+    expected = models["rf"].predict(row[models["rf_features"]])[0]
+    assert december_forecast["hourly"][0]["random_forest"] == pytest.approx(expected, abs=0.051)
+
+
+def test_next_day_minimum_matches_the_frozen_daily_model(december_forecast, models):
+    daily = december_forecast["daily"]
+    assert [d["date"] for d in daily] == ["2025-12-16", "2025-12-17"]
+    assert [d["days_ahead"] for d in daily] == [1, 2]
+    frozen = live.load_daily("test")
+    row = frozen[frozen["Date"] == "2025-12-15"]
+    expected = models["daily_rf"].predict(row[models["daily_rf_features"]])[0]
+    assert daily[0]["random_forest"] == pytest.approx(expected, abs=0.051)
+
+
+def test_committed_backtest_has_every_horizon():
+    doc = json.loads((REPO / "docs" / "live" / "models" / "forward_backtest.json").read_text())
+    assert doc["split"] == "test"
+    for name in ("random_forest", "linear_regression", "persistence", "same_hour_last_known_day"):
+        assert len(doc["hourly"][name]) == live.BACKTEST_HOURS
+    assert len(doc["daily"]["random_forest"]) == live.BACKTEST_DAYS
+    first = doc["hourly"]["random_forest"][0]
+    assert first["p10"] <= 0 <= first["p90"] and first["mae"] > 0
+
+
+def test_page_helpers_pick_the_next_hour_and_todays_minimum():
+    import shutil
+    import subprocess
+
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("node is required")
+    doc = {
+        "hourly": [
+            {"time": "2026-12-08 21:00", "hours_ahead": 21, "random_forest": 1100.0},
+            {"time": "2026-12-08 22:00", "hours_ahead": 22, "random_forest": 1050.0},
+        ],
+        "daily": [
+            {"date": "2026-12-08", "days_ahead": 1, "random_forest": 850.0},
+            {"date": "2026-12-09", "days_ahead": 2, "random_forest": 860.0},
+        ],
+    }
+    backtest = {"hourly": {"random_forest": [{"mae": k} for k in range(1, 37)]}}
+    # 01:30 UTC on 9 Dec is 20:30 EST on 8 Dec: the next hour is 21:00-22:00.
+    payload = {"now": "2026-12-09T01:30:00Z", "doc": doc, "backtest": backtest}
+    out = subprocess.run(
+        [node, str(REPO / "tests" / "node_forecast.js")],
+        input=json.dumps(payload),
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    result = json.loads(out.stdout)
+    assert result["clock"] == {
+        "nextStart": "2026-12-08 21:00",
+        "nextEnd": "2026-12-08 22:00",
+        "today": "2026-12-08",
+        "tomorrow": "2026-12-09",
+    }
+    assert result["headline"]["next"]["random_forest"] == 1050.0
+    assert result["headline"]["today"]["random_forest"] == 850.0
+    assert result["headline"]["tomorrow"]["days_ahead"] == 2
+    assert result["band"] == {"mae": 36}  # past the backtest's range: use the last one
+    assert result["roundTrip"] == "2026-12-08 21:00"
+    assert result["nice"] == "8 Dec 2026, 21:00"
+    assert (
+        result["url"] == "https://raw.githubusercontent.com/owner/repo/forecast-data/forecast.json"
+    )
+    assert result["localUrl"] is None

@@ -99,26 +99,17 @@ def parse_open_meteo(payload: dict) -> pd.Series:
 # ---------------------------------------------------------------------------- features
 
 
-def build_features(ieso: pd.DataFrame, temperature: pd.Series, solar: pd.Series) -> pd.DataFrame:
-    """Rebuild the hourly model inputs, matching the training pipeline.
+def exogenous_features(
+    hours: pd.DatetimeIndex, temperature: pd.Series, solar: pd.Series
+) -> pd.DataFrame:
+    """Weather and calendar inputs for forecast origins ``hours`` (everything but demand).
 
-    One row per IESO hour. ``T`` is the hour-ending timestamp (``Date + Hour``) of the
-    demand already known; the row forecasts the following hour. Definitions follow
-    ``coding/02_prepare_featuresv1.py``, ``06_merge_eccc_ieso.py``,
-    ``26_merge_solar_features.py`` and ``28_prepare_heating_cooling_features.py``.
+    ``hours`` are hour-ending timestamps of the latest demand already known; each row
+    describes the forecast of the following hour. ``temperature`` is indexed by LST hour
+    and ``solar`` by the training EST label. Shared by the daily check and the live
+    forecast so both build inputs exactly as the training pipeline did.
     """
-    stamp = ieso["Date"] + pd.to_timedelta(ieso["Hour"], unit="h")
-    demand = pd.Series(ieso["Ottawa"].to_numpy(), index=pd.DatetimeIndex(stamp))
-    demand = demand[~demand.index.duplicated(keep="last")]
-    hours = pd.date_range(demand.index.min(), demand.index.max(), freq="h")
-    demand = demand.reindex(hours)
-
     frame = pd.DataFrame(index=hours)
-    frame["Demand_t"] = demand
-    for lag in LAG_HOURS:
-        frame[f"Demand_t_minus_{lag}"] = demand.shift(lag)
-    frame[exporter.TARGET] = demand.shift(-1)
-
     temp = temperature[~temperature.index.duplicated(keep="last")].reindex(hours)
     frame["Temperature_C"] = temp.interpolate(limit=MAX_TEMPERATURE_GAP_HOURS, limit_area="inside")
     frame["HDH"] = np.maximum(0, BASE_TEMPERATURE_C - frame["Temperature_C"])
@@ -144,6 +135,33 @@ def build_features(ieso: pd.DataFrame, temperature: pd.Series, solar: pd.Series)
     ontario = holidays.Canada(subdiv="ON", years=years, observed=True)
     frame["IsHoliday"] = frame["Target_Date"].map(lambda d: int(d.date() in ontario))
     return frame
+
+
+def demand_series(ieso: pd.DataFrame) -> pd.Series:
+    """Ottawa demand indexed by hour-ending timestamp (``Date + Hour``), one row per hour."""
+    stamp = ieso["Date"] + pd.to_timedelta(ieso["Hour"], unit="h")
+    demand = pd.Series(ieso["Ottawa"].to_numpy(), index=pd.DatetimeIndex(stamp))
+    demand = demand[~demand.index.duplicated(keep="last")]
+    return demand.reindex(pd.date_range(demand.index.min(), demand.index.max(), freq="h"))
+
+
+def build_features(ieso: pd.DataFrame, temperature: pd.Series, solar: pd.Series) -> pd.DataFrame:
+    """Rebuild the hourly model inputs, matching the training pipeline.
+
+    One row per IESO hour. ``T`` is the hour-ending timestamp (``Date + Hour``) of the
+    demand already known; the row forecasts the following hour. Definitions follow
+    ``coding/02_prepare_featuresv1.py``, ``06_merge_eccc_ieso.py``,
+    ``26_merge_solar_features.py`` and ``28_prepare_heating_cooling_features.py``.
+    """
+    demand = demand_series(ieso)
+    hours = demand.index
+
+    frame = pd.DataFrame(index=hours)
+    frame["Demand_t"] = demand
+    for lag in LAG_HOURS:
+        frame[f"Demand_t_minus_{lag}"] = demand.shift(lag)
+    frame[exporter.TARGET] = demand.shift(-1)
+    return frame.join(exogenous_features(hours, temperature, solar))
 
 
 # -------------------------------------------------------------------------- evaluation

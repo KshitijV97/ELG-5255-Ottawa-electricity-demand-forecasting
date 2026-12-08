@@ -1,0 +1,8 @@
+{
+ "hourly": {
+  "time": ["2026-12-06T16:00", "2026-12-06T17:00"],
+  "temperature_2m": [-2.5, -2.0],
+  "wind_speed_10m": [12.0, 14.0],
+  "shortwave_radiation": [120.0, 80.0]
+ }
+}

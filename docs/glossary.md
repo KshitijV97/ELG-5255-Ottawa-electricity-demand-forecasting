@@ -114,7 +114,7 @@ Use this reference alongside the [learning track](learning.html). Each entry poi
 
 **Weather forecast versus observation** — A forecast is issued before the weather occurs; an observation is measured later or as it occurs; chapter 9.
 
-## Terms used in the defense
+## Further terms
 
 **Ablation** means removing an input or group, refitting, and comparing scores. Chapter 10 holds the other group choices fixed.
 

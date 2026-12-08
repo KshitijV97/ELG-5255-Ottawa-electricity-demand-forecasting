@@ -1,6 +1,7 @@
 name: Daily forecast check
 # Compares yesterday's next-hour forecasts with the demand IESO reported, keeps the
-# last 7 days on the `forecast-data` branch, then republishes the site.
+# last 7 days on the `forecast-data` branch (beside the hourly forecast.json), then
+# republishes the site.
 # Scheduled workflows only run from the default branch.
 on:
   schedule:
@@ -33,7 +34,7 @@ jobs:
           mkdir -p data-branch
           if git ls-remote --exit-code --heads origin forecast-data >/dev/null; then
             git fetch --depth=1 origin forecast-data
-            git --work-tree=data-branch checkout FETCH_HEAD -- history.json
+            git --work-tree=data-branch checkout FETCH_HEAD -- .  # keep forecast.json too
             git reset -q
           fi
       - name: Compare forecasts with actual demand
@@ -47,7 +48,7 @@ jobs:
           git init -q -b forecast-data
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add history.json
+          git add -A
           git commit -q -m "Forecast comparison for $(date -u +%F)"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" forecast-data
       - name: Republish the site
