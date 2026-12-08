@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Next-hour forecast in your browser | Ottawa load</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    form { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: .75rem 1rem; }
+    label { display: grid; gap: .25rem; font-size: .9rem; }
+    output { font-size: 2rem; font-weight: 600; }
+    .results { display: flex; gap: 2rem; flex-wrap: wrap; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Next-hour forecast, computed in your browser</h1>
+  <p>Pick an hour from 15 January 2025 (a test-year day). The page loads the trained model and predicts
+     demand for the following hour locally. Nothing is sent to a server.</p>
+  <p id="status" role="status">Loading model…</p>
+  <label>Hour whose demand is already known
+    <select id="sample"></select>
+  </label>
+  <form id="inputs" aria-label="Model inputs"></form>
+  <div class="results" aria-live="polite">
+    <div><div>Random forest (browser edition)</div><output id="forest">–</output> MW</div>
+    <div><div>Linear regression</div><output id="linear">–</output> MW</div>
+    <div><div>Actual next hour</div><output id="actual">–</output> MW</div>
+  </div>
+  <p>See <a href="../browser-inference.md">how this works and its limits</a>.</p>
+</main>
+<script src="model.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

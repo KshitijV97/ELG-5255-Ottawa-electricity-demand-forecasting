@@ -9,3 +9,5 @@ For a presentation or interview, **study from the [published defense guide](http
 The [Markdown source](docs/learning-pathway.md) and [evaluation script](coding/39_final_model_evaluation.py) are available here for offline study.
 
 Install Pandoc for the mathematics build. Rebuild the static data and learning page with `python3 scripts/export_results.py` and `python3 scripts/build_site.py`. See the pathway for reproduction and caveats.
+
+To try the hourly model running in the browser, open `docs/live/index.html`. Technical notes, tests and limits are in [docs/browser-inference.md](docs/browser-inference.md).
