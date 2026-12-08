@@ -17,23 +17,51 @@
     const names = [...new Set([...meta.features, ...lr.features])];
 
     for (const name of names) {
-      // English label and unit; hovering (or focusing the ⓘ) explains what it is and why it matters.
+      // English label and unit, plus an ⓘ button that opens an explanation on hover,
+      // keyboard focus or tap (native title tooltips never show on touch screens).
       const info = OttawaFeatures.describe(name);
       const label = document.createElement("label");
-      label.className = "no-abbr";
+      label.className = "no-abbr field";
       const text = document.createElement("span");
       text.textContent = info.unit ? `${info.label} (${info.unit})` : info.label;
       label.append(text);
       if (info.help) {
-        const tip = `${info.help} (Model input: ${name})`;
-        label.title = tip;
-        const mark = document.createElement("span");
-        mark.className = "info";
-        mark.tabIndex = 0;
-        mark.textContent = "ⓘ";
-        mark.title = tip;
-        mark.setAttribute("aria-label", tip);
-        text.append(" ", mark);
+        const id = `hint-${name}`;
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "info";
+        button.textContent = "ⓘ";
+        button.setAttribute("aria-label", `What is “${info.label}”?`);
+        button.setAttribute("aria-describedby", id);
+        button.setAttribute("aria-expanded", "false");
+        const hint = document.createElement("div");
+        hint.className = "hint";
+        hint.id = id;
+        hint.setAttribute("role", "tooltip");
+        for (const [title, body] of [["What it is", info.what], ["Why it matters", info.why], ["How much it counts", info.impact]]) {
+          if (!body) continue;
+          const row = document.createElement("p");
+          const head = document.createElement("strong");
+          head.textContent = `${title}: `;
+          row.append(head, body);
+          hint.append(row);
+        }
+        const code = document.createElement("p");
+        code.className = "hint-name";
+        code.textContent = `Model input: ${name}`;
+        hint.append(code);
+        button.addEventListener("click", (event) => {
+          event.preventDefault(); // keep the click from focusing the input
+          const open = !label.classList.contains("open");
+          for (const other of form.querySelectorAll(".field.open")) {
+            other.classList.remove("open");
+            other.querySelector(".info").setAttribute("aria-expanded", "false");
+          }
+          label.classList.toggle("open", open);
+          button.setAttribute("aria-expanded", String(open));
+        });
+        text.append(" ", button);
+        label.append(hint);
       }
       const input = document.createElement("input");
       input.type = "number";
@@ -42,6 +70,18 @@
       label.append(input);
       form.append(label);
     }
+    const closeHints = () => {
+      for (const open of form.querySelectorAll(".field.open")) {
+        open.classList.remove("open");
+        open.querySelector(".info").setAttribute("aria-expanded", "false");
+      }
+    };
+    document.addEventListener("click", (event) => {
+      if (!event.target.closest(".field")) closeHints();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeHints();
+    });
     // The sample time is the forecast origin; the target is the hour that follows it.
     const pad = (h) => `${String(h % 24).padStart(2, "0")}:00`;
     const targetWindow = (row) => {

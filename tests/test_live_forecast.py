@@ -362,7 +362,41 @@ def test_every_model_input_has_an_english_label():
     )
     for entry in json.loads(out.stdout):
         assert entry["label"] != entry["name"], entry["name"]
-        assert entry["unit"] and len(entry["help"]) > 40, entry["name"]
+        assert entry["unit"], entry["name"]
+        assert len(entry["what"]) > 20 and len(entry["why"]) > 30, entry["name"]
+        assert "average miss" in entry["impact"], entry["name"]
+
+
+def test_feature_impacts_match_the_permutation_importance_results():
+    import shutil
+    import subprocess
+
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("node is not installed")
+    script = (
+        "const f = require(process.argv[1]);"
+        "process.stdout.write(JSON.stringify({features: f.FEATURES, baseline: f.BASELINE}));"
+    )
+    out = subprocess.run(
+        [node, "-e", script, str(REPO / "docs/live/features.js")],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    shipped = json.loads(out.stdout)
+    table = pd.read_csv(
+        PROCESSED / "final_model_interpretability" / "permutation_importance.csv"
+    ).query("Task == 'Hourly' and Type == 'Individual'")
+    models = {"forest": "Random Forest", "linear": "Linear Regression"}
+    for name, entry in shipped["features"].items():
+        row = table[
+            (table["Model"] == models[entry["impact"]["model"]]) & (table["Feature"] == name)
+        ]
+        assert len(row) == 1, name
+        assert entry["impact"]["mw"] == pytest.approx(row["Importance_MW"].iloc[0], abs=0.01), name
+        base = shipped["baseline"][entry["impact"]["model"]]
+        assert base == pytest.approx(row["Baseline_MAE_MW"].iloc[0], abs=0.01), name
 
 
 def test_apply_correction_adds_the_shift_for_each_distance_ahead():
