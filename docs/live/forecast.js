@@ -21,6 +21,9 @@
   const HOUR = 3600e3;
   const EST_OFFSET = -5 * HOUR; // IESO and the models use fixed EST, no daylight saving
   const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  // Mean daily minimum demand (MW) in the first training year and the 2025 test year,
+  // from coding/data/processed/daily_train.csv and daily_test.csv.
+  const GROWTH = { from: 770, to: 827 };
   const pad = (n) => String(n).padStart(2, "0");
 
   /** "YYYY-MM-DD HH:MM" (EST wall clock) for a UTC instant in ms. */
@@ -155,13 +158,18 @@
     container.replaceChildren(...cards);
   }
 
+  /**
+   * Chart: published demand on the left, forecast on the right, split at the latest
+   * published reading. The card values (next hour, today's and tomorrow's minimum)
+   * are marked on the line, and hovering shows each hour's forecast and range.
+   */
   function drawChart(container, doc, backtest, nowMs) {
-    const W = 900, H = 360, m = { l: 72, r: 12, t: 16, b: 58 };
+    const W = 900, H = 400, m = { l: 72, r: 16, t: 40, b: 58 };
     const actual = doc.recent_actual.map((r) => [estToMs(r.time), r.actual]);
     const fc = doc.hourly.filter((r) => r.random_forest !== null).map((r) => {
       const b = band(backtest, "hourly", r.hours_ahead);
-      // Band: forecast minus the 10th..90th percentile of (forecast - actual).
-      return { t: estToMs(r.time), y: r.random_forest, lo: b ? r.random_forest - b.p90 : r.random_forest, hi: b ? r.random_forest - b.p10 : r.random_forest };
+      // Range of actual demand: forecast minus the 10th..90th percentile of (forecast - actual).
+      return { t: estToMs(r.time), time: r.time, ahead: r.hours_ahead, y: r.random_forest, lo: b ? r.random_forest - b.p90 : r.random_forest, hi: b ? r.random_forest - b.p10 : r.random_forest };
     });
     const ts = [...actual.map((p) => p[0]), ...fc.map((p) => p.t)];
     const ys = [...actual.map((p) => p[1]), ...fc.flatMap((p) => [p.lo, p.hi])];
@@ -170,7 +178,14 @@
     const yr = site ? site.niceTicks(Math.min(...ys), Math.max(...ys), 5) : { lo: Math.min(...ys), hi: Math.max(...ys), ticks: [] };
     const X = (t) => m.l + ((t - t0) / (t1 - t0)) * (W - m.l - m.r);
     const Y = (v) => H - m.b - ((v - yr.lo) / (yr.hi - yr.lo)) * (H - m.t - m.b);
-    const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Recent Ottawa demand and the forecast to the end of tomorrow, with the typical error range shaded." });
+    const split = estToMs(doc.latest_demand_hour);
+    const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `Ottawa demand published by IESO up to ${niceLabel(doc.latest_demand_hour)}, then the forecast to the end of tomorrow with its likely range shaded.` });
+
+    // Background: the forecast side is tinted so the two halves read at a glance.
+    svg.append(svgEl("rect", { x: X(split), y: m.t, width: W - m.r - X(split), height: H - m.t - m.b, fill: "#eef5fd" }));
+    svg.append(svgEl("text", { x: (m.l + X(split)) / 2, y: m.t - 12, class: "region", "text-anchor": "middle" }, "Published by IESO"));
+    svg.append(svgEl("text", { x: (X(split) + W - m.r) / 2, y: m.t - 12, class: "region", "text-anchor": "middle" }, "Forecast"));
+
     for (const v of yr.ticks) {
       svg.append(svgEl("line", { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), class: "grid" }));
       svg.append(svgEl("text", { x: m.l - 8, y: Y(v) + 4, class: "axis", "text-anchor": "end" }, String(v)));
@@ -183,24 +198,86 @@
     const midY = m.t + (H - m.t - m.b) / 2;
     svg.append(svgEl("text", { x: 16, y: midY, class: "axis-title", "text-anchor": "middle", transform: `rotate(-90 16 ${midY})` }, "Ottawa zone demand (MW)"));
     svg.append(svgEl("text", { x: m.l + (W - m.l - m.r) / 2, y: H - 8, class: "axis-title", "text-anchor": "middle" }, "Date and hour (EST)"));
+
     if (fc.length) {
       const top = fc.map((p) => `${X(p.t).toFixed(1)},${Y(p.hi).toFixed(1)}`);
       const bottom = fc.slice().reverse().map((p) => `${X(p.t).toFixed(1)},${Y(p.lo).toFixed(1)}`);
-      svg.append(svgEl("polygon", { points: [...top, ...bottom].join(" "), fill: "var(--viz-forest)", opacity: 0.15 }));
+      svg.append(svgEl("polygon", { points: [...top, ...bottom].join(" "), fill: "var(--viz-forest)", opacity: 0.18 }));
     }
     const line = (pts, css, width, dash) => {
-      const p = svgEl("path", { d: pts.map((q, i) => `${i ? "L" : "M"}${X(q[0]).toFixed(1)},${Y(q[1]).toFixed(1)}`).join(""), fill: "none", stroke: css, "stroke-width": width });
+      const p = svgEl("path", { d: pts.map((q, i) => `${i ? "L" : "M"}${X(q[0]).toFixed(1)},${Y(q[1]).toFixed(1)}`).join(""), fill: "none", stroke: css, "stroke-width": width, "stroke-linejoin": "round" });
       if (dash) p.setAttribute("stroke-dasharray", dash);
       svg.append(p);
     };
     line(actual, "var(--viz-actual)", 2.5);
-    line([...actual.slice(-1), ...fc.map((p) => [p.t, p.y])], "var(--viz-forest)", 2, "6 4");
-    if (nowMs >= t0 && nowMs <= t1) {
-      svg.append(svgEl("line", { x1: X(nowMs), x2: X(nowMs), y1: m.t, y2: H - m.b, stroke: "var(--viz-persist)", "stroke-width": 1.5 }));
-      svg.append(svgEl("text", { x: X(nowMs) + 4, y: m.t + 12, class: "axis" }, "now"));
+    line([...actual.slice(-1), ...fc.map((p) => [p.t, p.y])], "var(--viz-forest)", 2.5, "7 4");
+
+    const marker = (t, label, color, row) => {
+      svg.append(svgEl("line", { x1: X(t), x2: X(t), y1: m.t, y2: H - m.b, stroke: color, "stroke-width": 1.5 }));
+      const anchor = X(t) > W - 160 ? "end" : "start";
+      svg.append(svgEl("text", { x: X(t) + (anchor === "end" ? -5 : 5), y: m.t + 14 + row * 15, class: "marker", fill: color, "text-anchor": anchor }, label));
+    };
+    marker(split, `Latest published reading · ${niceLabel(doc.latest_demand_hour).replace(/ \d{4},/, ",")}`, "#37545a", 0);
+    if (nowMs >= t0 && nowMs <= t1) marker(nowMs, `Now · ${estLabel(nowMs).slice(11)} EST`, "var(--viz-persist)", 1);
+
+    // Mark what the cards show on the line itself.
+    const h = headline(doc, nowMs);
+    const point = (p, label) => {
+      if (!p) return;
+      svg.append(svgEl("circle", { cx: X(p.t), cy: Y(p.y), r: 5, fill: "var(--viz-forest)", stroke: "#fff", "stroke-width": 2 }));
+      const anchor = X(p.t) > W - 140 ? "end" : "middle";
+      svg.append(svgEl("text", { x: X(p.t), y: Y(p.y) + 20, class: "point", "text-anchor": anchor }, label));
+    };
+    const at = (time) => fc.find((p) => p.time === time);
+    if (h.next) point(at(h.clock.nextEnd), `Next hour ${Math.round(h.next.random_forest)}`);
+    for (const [entry, word] of [[h.today, "Today"], [h.tomorrow, "Tomorrow"]]) {
+      if (!entry) continue;
+      // The daily model's minimum, placed at the lowest hour of that day on the hourly path.
+      const day = fc.filter((p) => estLabel(p.t - HOUR).slice(0, 10) === entry.date);
+      if (!day.length) continue;
+      const low = day.reduce((a, b) => (b.y < a.y ? b : a));
+      point({ t: low.t, y: low.y }, `${word}'s min ${Math.round(entry.random_forest)}`);
     }
-    container.replaceChildren(svg);
+
+    // Hover: hour, forecast and its likely range (or the published value).
+    const cross = svgEl("line", { y1: m.t, y2: H - m.b, stroke: "var(--viz-text)", visibility: "hidden" });
+    const hit = svgEl("rect", { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: "transparent" });
+    svg.append(cross, hit);
+    const tip = document.createElement("div");
+    tip.className = "tip";
+    tip.hidden = true;
+    const all = [...actual.map((p) => ({ t: p[0], actual: p[1] })), ...fc];
+    hit.addEventListener("pointermove", (event) => {
+      const box = svg.getBoundingClientRect();
+      const t = t0 + (((event.clientX - box.left) / box.width) * W - m.l) / (W - m.l - m.r) * (t1 - t0);
+      const p = all.reduce((a, b) => (Math.abs(b.t - t) < Math.abs(a.t - t) ? b : a));
+      cross.setAttribute("x1", X(p.t));
+      cross.setAttribute("x2", X(p.t));
+      cross.setAttribute("visibility", "visible");
+      const end = estLabel(p.t), start = estLabel(p.t - HOUR);
+      tip.replaceChildren();
+      const head = document.createElement("strong");
+      head.textContent = `${niceLabel(start.slice(0, 10)).replace(/ \d{4}$/, "")}, ${start.slice(11)}–${end.slice(11)} EST`;
+      tip.append(head);
+      const lines = p.actual !== undefined
+        ? [`Actual: ${Math.round(p.actual)} MW (published)`]
+        : [`Forecast: ${Math.round(p.y)} MW`, `Likely range: ${Math.round(p.lo)}–${Math.round(p.hi)} MW`, `${p.ahead} h after the latest reading`];
+      for (const text of lines) {
+        const row = document.createElement("div");
+        row.textContent = text;
+        tip.append(row);
+      }
+      tip.hidden = false;
+      const left = (X(p.t) / W) * box.width;
+      tip.style.left = `${Math.min(left + 12, box.width - tip.offsetWidth)}px`;
+    });
+    hit.addEventListener("pointerleave", () => {
+      tip.hidden = true;
+      cross.setAttribute("visibility", "hidden");
+    });
+    container.replaceChildren(svg, tip);
   }
+
 
   /** Summary sentence for the published-hours comparison. */
   function compareSummary(compared) {
@@ -210,9 +287,48 @@
     return `${niceLabel(first)} to ${niceLabel(last)} EST (hour ending): average miss ${compared.mae} MW over ${compared.hours.length} hours (${logged}).`;
   }
 
-  function drawComparison(doc) {
+  /**
+   * One line explaining a consistent lean in the compared hours, using the backtest's
+   * mean bias at the same distances ahead. Empty when there is no clear lean.
+   */
+  function biasNote(compared, backtest) {
+    if (!compared || compared.hours.length < 4) return "";
+    const rows = compared.hours;
+    const low = rows.filter((r) => r.error < 0).length;
+    const high = rows.filter((r) => r.error > 0).length;
+    const mean = rows.reduce((a, r) => a + r.error, 0) / rows.length;
+    const aheads = rows.map((r) => r.hours_ahead);
+    const lo = Math.min(...aheads), hi = Math.max(...aheads);
+    const range = lo === hi ? `${lo} hours` : `${lo}–${hi} hours`;
+    const bands = [];
+    for (let a = lo; a <= hi; a++) {
+      const b = band(backtest, "hourly", a);
+      if (b && typeof b.bias === "number") bands.push(b.bias);
+    }
+    const past = bands.length ? bands.reduce((a, b) => a + b, 0) / bands.length : null;
+    if (low >= 0.75 * rows.length) {
+      const backtestText = past !== null && past < 0
+        ? ` At ${range} after the latest published reading, the 2025 backtest was also low on average, by ${Math.round(-past)} MW, so some lean is expected${-mean > 2 * -past ? "; this miss is larger than usual" : ""}.`
+        : "";
+      return `Why is the forecast mostly below actual? It was low in ${low} of ${rows.length} hours, by ${Math.round(-mean)} MW on average.${backtestText} ` +
+        `Two causes: Ottawa demand has grown since the 2020–2023 training years (the average daily minimum rose from ${GROWTH.from} MW in 2020 to ${GROWTH.to} MW in 2025), and a random forest cannot forecast above the levels it was trained on. ` +
+        "Each forecast hour is also fed back as the next hour's \"latest demand\", so an early shortfall carries forward. A bias correction is not applied yet.";
+    }
+    if (high >= 0.75 * rows.length) {
+      return `The forecast was above actual in ${high} of ${rows.length} hours, by ${Math.round(mean)} MW on average. ` +
+        "In the 2025 backtest the forecast leaned low rather than high, so an over-forecast like this usually comes from weather: a forecast colder or hotter than what happened.";
+    }
+    return "";
+  }
+
+  function drawComparison(doc, backtest) {
     const compared = doc.last_published_hours;
     document.getElementById("compare-status").textContent = compareSummary(compared);
+    const note = document.getElementById("compare-bias");
+    if (note) {
+      note.textContent = biasNote(compared, backtest);
+      note.hidden = !note.textContent;
+    }
     if (!compared || !compared.hours.length) return;
     const rows = compared.hours;
     const W = 900, H = 300, m = { l: 72, r: 12, t: 16, b: 58 };
@@ -265,7 +381,7 @@
       drawCards(document.getElementById("forecast-cards"), doc, backtest, now);
       const chart = document.getElementById("forecast-chart");
       if (chart) drawChart(chart, doc, backtest, now);
-      if (document.getElementById("compare")) drawComparison(doc);
+      if (document.getElementById("compare")) drawComparison(doc, backtest);
       const site = typeof OttawaSite !== "undefined" ? OttawaSite : null;
       const updated = site ? site.formatUtc(doc.generated_at) : doc.generated_at;
       note.textContent = `Latest published Ottawa demand: ${niceLabel(doc.latest_demand_hour)} EST (hour ending). Everything after that is forecast. Forecast updated ${updated}; it refreshes every hour.`;
@@ -281,5 +397,5 @@
     }
   }
 
-  return { clock, headline, band, compareSummary, estLabel, estToMs, niceLabel, dataBranchUrl, init };
+  return { clock, headline, band, compareSummary, biasNote, estLabel, estToMs, niceLabel, dataBranchUrl, init };
 });

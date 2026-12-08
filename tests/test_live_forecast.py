@@ -198,8 +198,20 @@ def test_page_helpers_pick_the_next_hour_and_todays_minimum():
         ],
     }
     backtest = {"hourly": {"random_forest": [{"mae": k} for k in range(1, 37)]}}
+
     # 01:30 UTC on 9 Dec is 20:30 EST on 8 Dec: the next hour is 21:00-22:00.
-    payload = {"now": "2026-12-09T01:30:00Z", "doc": doc, "backtest": backtest}
+    def compared(errors):
+        return {"hours": [{"error": e, "hours_ahead": 13 + i} for i, e in enumerate(errors)]}
+
+    payload = {
+        "now": "2026-12-09T01:30:00Z",
+        "doc": doc,
+        "backtest": backtest,
+        "biasBacktest": {"hourly": {"random_forest": [{"bias": -20.0}] * 36}},
+        "compareLow": compared([-100.0] * 11 + [5.0]),
+        "compareHigh": compared([40.0] * 12),
+        "compareMixed": compared([-30.0, 30.0] * 6),
+    }
     out = subprocess.run(
         [node, str(REPO / "tests" / "node_forecast.js")],
         input=json.dumps(payload),
@@ -224,6 +236,12 @@ def test_page_helpers_pick_the_next_hour_and_todays_minimum():
         result["url"] == "https://raw.githubusercontent.com/owner/repo/forecast-data/forecast.json"
     )
     assert result["localUrl"] is None
+    # A consistent under-forecast is explained with the backtest bias at those horizons.
+    assert "low in 11 of 12 hours" in result["biasLow"]
+    assert "by 20 MW" in result["biasLow"]
+    assert "larger than usual" in result["biasLow"]
+    assert "above actual in 12 of 12 hours" in result["biasHigh"]
+    assert result["biasMixed"] == ""
 
 
 def test_origin_available_at_follows_the_morning_publication():
@@ -276,3 +294,37 @@ def test_logged_forecasts_take_precedence_over_replays(models):
     last = compared["hours"][-1]
     assert (last["source"], last["forecast"], last["error"]) == ("logged", 990.0, -10.0)
     assert compared["logged"] == 1
+
+
+def test_backtest_stats_include_mean_bias():
+    stats = live._error_stats(np.array([-30.0, -10.0, 10.0, np.nan]))
+    assert stats["bias"] == -10.0
+    assert stats["median"] == -10.0
+    shipped = json.loads((REPO / "docs/live/models/forward_backtest.json").read_text())
+    assert all("bias" in row for row in shipped["hourly"]["random_forest"])
+
+
+def test_every_model_input_has_an_english_label():
+    import shutil
+    import subprocess
+
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("node is not installed")
+    models = REPO / "docs/live/models"
+    names = set(json.loads((models / "hourly_random_forest.json").read_text())["features"])
+    names |= set(json.loads((models / "hourly_linear_regression.json").read_text())["features"])
+    script = (
+        "const f = require(process.argv[1]);"
+        "const names = JSON.parse(process.argv[2]);"
+        "process.stdout.write(JSON.stringify(names.map((n) => f.describe(n))));"
+    )
+    out = subprocess.run(
+        [node, "-e", script, str(REPO / "docs/live/features.js"), json.dumps(sorted(names))],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    for entry in json.loads(out.stdout):
+        assert entry["label"] != entry["name"], entry["name"]
+        assert entry["unit"] and len(entry["help"]) > 40, entry["name"]

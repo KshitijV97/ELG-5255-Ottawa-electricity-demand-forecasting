@@ -13,8 +13,14 @@ shows, refreshed every hour:
   21:00–22:00 EST when it is 20:30), computed in the reader's browser from their clock.
 - **Today's minimum** and **tomorrow's minimum**: the lowest single hourly demand of each
   EST day.
-- A chart of the last 3 days of published demand and the forecast to the end of tomorrow,
-  with a shaded band covering 80% of the 2025 backtest misses at each distance ahead.
+- A chart titled "Demand so far and forecast to the end of tomorrow", with a one-paragraph
+  caption saying how to read it. The left part ("Published by IESO") is the last 3 days of
+  real demand (solid black). The right part ("Forecast", tinted) is the forecast (dashed blue)
+  with a shaded **likely range**: in 2025, actual demand fell inside it for 8 of 10 forecasts
+  made that far ahead. A labelled line marks the latest published reading and an orange line
+  marks "now" (EST). Dots mark the figures in the cards (next hour, today's and tomorrow's
+  minimum; the daily minimum is placed at the lowest hour of that day on the hourly path).
+  Hovering shows the hour, the forecast and its likely range, or the published value.
 - Under each figure, the range and average miss measured in the 2025 backtest at that distance
   ahead.
 
@@ -30,6 +36,21 @@ compares the **12 most recent hours IESO has published** with what it forecast f
   published by the start of that hour (`origin_available_at`: before 08:00 EST the newest full
   day is two days back, afterwards one). Replays use today's weather record, which can be
   better than the forecast available then.
+
+**Why the forecast is often below actual.** When at least 9 of 12 hours (75%) miss the same way, a
+line under the summary explains it (`biasNote` in `forecast.js`). For an under-forecast it
+gives the count and average shortfall, the 2025 backtest's mean bias at the same hours ahead
+(`bias` in `forward_backtest.json`, about −15 to −30 MW beyond 6 hours), and says whether
+this miss is unusually large. It also gives the two causes:
+
+1. Ottawa demand has grown since the 2020–2023 training years: the mean daily minimum was
+   770 MW in 2020 and 827 MW in 2025 (`daily_train.csv`, `daily_test.csv`). A random
+   forest predicts averages of training values, so it cannot go above the levels it saw.
+2. Recursive stepping feeds each forecast back as the next hour's latest demand, so an
+   early shortfall carries forward.
+
+No bias correction is applied; the line says so. An over-forecast gets a shorter note
+pointing to weather-forecast error, since the backtest leans low, not high.
 
 Each row gives forecast, actual, miss (forecast minus actual), hours after the latest data,
 and source; the summary gives the average miss. The comparison also appears at the top of
@@ -62,8 +83,9 @@ passed, because that reading is not published until tomorrow morning.
 
 `python3 scripts/live_forecast.py --backtest docs/live/models/forward_backtest.json` replays
 the procedure from every midnight of 2025 (364 starting points) out to 72 hours ahead, which
-covers the oldest data the live job sees plus the end of tomorrow. Mean absolute error (MW),
-browser random forest:
+covers the oldest data the live job sees plus the end of tomorrow. Each row of the file has
+`n`, `mae`, `bias` (mean of forecast minus actual; negative means too low), `median`, `p10`
+and `p90`. Mean absolute error (MW), browser random forest:
 
 | Hours ahead | 1 | 2 | 3 | 6 | 12 | 18 | 24 | 36 | 48 | 72 |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -78,6 +100,10 @@ Error peaks around midday and evening (12 and 36 hours after midnight), when dem
 fastest. The forest beats the "same hour, latest known day" reference at every distance.
 The 1-hour figure (10.0 MW) is lower than the 13.9 MW test MAE because midnight hours are
 easier than the average hour.
+
+The forest leans low: mean bias is +3.7 MW at 1 hour, about −21 MW at 6–12 hours and
+−13 to −32 MW from 18 to 72 hours (−20.7 MW averaged over 1–72 hours). The daily minimum is
+−7.2, −6.4 and −6.4 MW at 1, 2 and 3 days ahead.
 
 **Limits.** The backtest uses observed weather, so live forecasts carry extra weather-forecast
 error and the figures are a lower bound. The 80% band is a spread of past misses, not a
@@ -113,8 +139,10 @@ observed/forecast), `daily[]` (`date`, `days_ahead`, `random_forest`, `linear_re
 `docs/live/forecast.js` loads `forecast.json` from
 `raw.githubusercontent.com/<owner>/<repo>/forecast-data/forecast.json` when served from
 GitHub Pages (falling back to the copy deployed with the site) and
-`models/forward_backtest.json`. Its pure helpers (`clock`, `headline`, `band`, date
-conversion, `dataBranchUrl`) are tested in Node.
+`models/forward_backtest.json`. Its pure helpers (`clock`, `headline`, `band`, `biasNote`,
+date conversion, `dataBranchUrl`) are tested in Node. `drawChart` draws the annotated forecast
+chart and its hover tooltip; `drawComparison(doc, backtest)` draws the 12-hour comparison,
+its table and the bias line (`#compare-bias`, on both the home and live pages).
 
 ## Scheduling and storage (infrastructure as code)
 

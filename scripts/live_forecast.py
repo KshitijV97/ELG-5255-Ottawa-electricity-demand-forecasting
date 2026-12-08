@@ -478,11 +478,13 @@ def same_hour_lag(hours_ahead: int) -> pd.Timedelta:
 
 
 def _error_stats(errors: np.ndarray) -> dict:
-    """MAE and the 10th/90th percentiles of forecast minus actual, in MW."""
+    """MAE, mean bias, median and the 10th/90th percentiles of forecast minus actual, in MW."""
     errors = errors[~np.isnan(errors)]
     return {
         "n": int(len(errors)),
         "mae": round(float(np.mean(np.abs(errors))), 2),
+        "bias": round(float(np.mean(errors)), 2),
+        "median": round(float(np.median(errors)), 2),
         "p10": round(float(np.percentile(errors, 10)), 2),
         "p90": round(float(np.percentile(errors, 90)), 2),
     }

@@ -11,6 +11,9 @@ process.stdout.write(
     roundTrip: f.estLabel(f.estToMs("2026-12-08 21:00")),
     nice: f.niceLabel("2026-12-08 21:00"),
     url: f.dataBranchUrl({ hostname: "owner.github.io", pathname: "/repo/live/" }),
+    biasLow: f.biasNote(input.compareLow, input.biasBacktest),
+    biasHigh: f.biasNote(input.compareHigh, input.biasBacktest),
+    biasMixed: f.biasNote(input.compareMixed, input.biasBacktest),
     localUrl: f.dataBranchUrl({ hostname: "localhost", pathname: "/live/" }),
   }),
 );

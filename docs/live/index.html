@@ -7,7 +7,8 @@
   <link rel="stylesheet" href="../style.css">
   <style>
     form { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: .75rem 1rem; }
-    label { display: grid; gap: .25rem; font-size: .9rem; }
+    label { display: grid; gap: .25rem; font-size: .9rem; align-content: space-between; }
+    label .info { color: #0b4f9c; cursor: help; }
     output { font-size: 2rem; font-weight: 600; }
     :root { --viz-actual: #191919; --viz-forest: #257de0; --viz-persist: #f47230; --viz-grid: #e3e3e3; --viz-text: #666666; }
     #history-chart { position: relative; }
@@ -24,6 +25,11 @@
     #forecast-chart .daysep { stroke: var(--viz-grid); stroke-dasharray: 2 3; }
     #forecast-chart .axis { fill: var(--viz-text); font-size: 12px; }
     #forecast-chart .axis-title { fill: #172c36; font-size: 13px; font-weight: 600; }
+    #forecast-chart { position: relative; }
+    #forecast-chart .region { fill: #37545a; font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+    #forecast-chart .marker { font-size: 12px; font-weight: 600; }
+    #forecast-chart .point { fill: #0b4f9c; font-size: 12px; font-weight: 600; paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+    .chart-intro { font-size: .95rem; }
     .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
     #compare-chart svg { width: 100%; height: auto; display: block; }
     #compare-chart .grid { stroke: var(--viz-grid); }
@@ -52,10 +58,15 @@
     <h2 id="forecast-heading" class="visually-hidden">Current forecast</h2>
     <p id="forecast-status" role="status">Loading forecast…</p>
     <div id="forecast-cards" class="cards"></div>
+    <h3>Demand so far and forecast to the end of tomorrow</h3>
+    <p class="chart-intro">The black line is what IESO has published. Everything to the right of the latest published reading is
+       forecast (dashed blue). The shaded band shows the likely range: in 2025, the actual demand fell inside it for 8 out of 10
+       forecasts made that far ahead. The dots mark the figures in the cards above. Hover over the chart to read any hour.</p>
     <div id="forecast-legend" aria-hidden="true">
-      <span><i style="border-top:3px solid var(--viz-actual)"></i>Actual demand</span>
-      <span><i style="border-top:3px dashed var(--viz-forest)"></i>Random forest forecast</span>
-      <span><i style="height:.8rem;background:var(--viz-forest);opacity:.2"></i>Range covering 80% of 2025 backtest misses</span>
+      <span><i style="border-top:3px solid var(--viz-actual)"></i>Actual demand (published by IESO)</span>
+      <span><i style="border-top:3px dashed var(--viz-forest)"></i>Forecast</span>
+      <span><i style="height:.8rem;background:var(--viz-forest);opacity:.25"></i>Likely range (8 in 10 in 2025)</span>
+      <span><i style="border-top:2px solid var(--viz-persist)"></i>Now</span>
     </div>
     <div id="forecast-chart"></div>
     <details>
@@ -80,6 +91,7 @@
        <strong>Replayed</strong> rows (used until the log covers those hours) are recomputed from the data that had
        been published by the start of that hour.</p>
     <p id="compare-status" role="status">Loading comparison…</p>
+    <p id="compare-bias" class="note" hidden></p>
     <div id="compare-legend" aria-hidden="true">
       <span><i style="border-top:3px solid var(--viz-actual)"></i>Actual demand</span>
       <span><i style="border-top:3px dashed var(--viz-forest)"></i>Forecast</span>
@@ -102,7 +114,7 @@
     <h2 id="demo-heading">Try the model on a past hour</h2>
     <p>Pick an hour from 15 January 2025, a day in the test year. The page loads the trained model and forecasts
        demand for the <strong>following hour</strong> on your device. Nothing is sent to a server. You can
-       edit any input to see how the forecast responds.</p>
+       edit any input to see how the forecast responds. Hover over an input, or its ⓘ, to see what it means and why it matters.</p>
     <p id="status" role="status">Loading model…</p>
     <label><span>Data known up to (EST)</span>
       <select id="sample"></select>
@@ -119,6 +131,7 @@
 </main>
 <script src="../site.js"></script>
 <script src="model.js"></script>
+<script src="features.js"></script>
 <script src="app.js"></script>
 <script src="history.js"></script>
 <script src="forecast.js"></script>

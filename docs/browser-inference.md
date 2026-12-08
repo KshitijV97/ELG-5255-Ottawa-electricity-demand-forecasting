@@ -19,7 +19,10 @@ value:
 The browser edition is **not** the model behind the dashboard's 13.47 MW. It is a smaller
 forest that costs about 0.4 MW of accuracy so that it fits in a web page.
 
-Inputs may also be edited by hand; predictions update as you type.
+Inputs may also be edited by hand; predictions update as you type. Each input has an English
+label and unit (for example "Demand at this time yesterday (MW)" for `Demand_t_minus_24`).
+Hovering over the input, or focusing its ⓘ, shows what it is, why it moves demand, and the
+model's own name for it.
 
 ## Why a smaller forest
 
@@ -52,6 +55,8 @@ Chosen: 50 trees, depth 14. Change `BROWSER_FOREST` in the exporter to trade siz
   - `sample_inputs.json`: the 24 hours of 15 January 2025 used by the demo.
 - `docs/live/model.js`: dependency-free predictor. Loads both formats and exposes
   `calendarFeatures(year, month, day, hour)`. Runs in browsers and in Node (UMD).
+- `docs/live/features.js`: `OttawaFeatures.describe(name)` returns `{label, unit, help}` for
+  each hourly model input (UMD). A test checks that every input of both models has one.
 - `docs/live/app.js`, `index.html`: the "Live forecast" page. It leads with the hourly forward
   forecast ([live-forecast.md](live-forecast.md)), then the 7-day comparison, then the demo.
   Each demo option names the hour being forecast (for example "15 Jan 2025, 00:00 → forecast for
