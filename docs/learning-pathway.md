@@ -50,6 +50,17 @@ Y_t^{\mathrm{hour}}=L_{t+1}, \qquad
 B_d=\min_{1\le h\le24}L_{d,h}, \qquad Y_d^{\mathrm{day}}=B_{d+1}.
 $$
 
+> **In plain English.** The hourly target is simply the demand one hour from now. The daily target takes tomorrow's 24 hourly readings and keeps the smallest one. The day's minimum $B_d$ is defined first, and the daily target is that minimum for the following day.
+>
+> - $Y_t^{\mathrm{hour}}$: the hourly target, in MW, for a forecast made at time $t$. "hour" is a label, not a number.
+> - $L_t$, $L_{t+1}$: Ottawa zonal demand (MW) for the hour ending at time $t$, and for the next hour.
+> - $L_{d,h}$: demand (MW) in hour $h$ of date $d$.
+> - $d$: a calendar date (IESO day); $d+1$ is the next day.
+> - $h$: hour of the day, from 1 to 24.
+> - $B_d$: the minimum hourly demand on day $d$ (called "Baseload" in the scripts).
+> - $\min_{1\le h\le24}$: "take the smallest value as $h$ runs from 1 to 24".
+> - $Y_d^{\mathrm{day}}$: the daily target, in MW, for a forecast made at the end of day $d$.
+
 For the hourly model, the forecast origin is the end of hour $t$. For the daily model, forming $B_d$ requires the last hour of day $d$ to have arrived. If asked whether this delivers a next-day minimum at noon, point to that last reading. Moving the issue time to noon would require reconstructing every daily predictor as it stood at noon and retesting the resulting task. Knowing tomorrow's date is harmless. Knowing today's full-day minimum six hours before the day ends would change the experiment.
 
 ### Two questions, two answers
@@ -127,6 +138,15 @@ $$
        =\tfrac14(800)+\tfrac34(1000)=950\ \mathrm{MW}.
 $$
 
+> **In plain English.** The expected load is each possible load multiplied by how likely it is, added up. Here a quarter of the cards read 800 MW and three quarters read 1000 MW, so the average is 950 MW.
+>
+> - $\mu$: the expected (long-run average) load, in MW.
+> - $\mathbb E[\cdot]$: the expectation operator, the probability-weighted average of what is inside the brackets.
+> - $Y$: the load, treated as a random quantity.
+> - $y_j$: the $j$-th possible load value; $p_j$: its probability.
+> - $k$: the number of possible values (2 here); $\sum_{j=1}^{k}$: add the terms for $j=1,\dots,k$.
+> - $\tfrac14(800)+\tfrac34(1000)$: the same sum with the numbers filled in.
+
 Here $p_j$ is the probability assigned to the possible load $y_j$. Knowing that the hour is cold changes which historical cases you compare. Write $\mu(x)=\mathbb E[Y\mid X=x]$ for the mean after conditioning on feature values $x$. If the two loads were equally likely under those conditions, the mean would become 900 MW. Both distributions in this example are illustrative.
 
 **Why does a leaf predict a mean?** Choose a single forecast $a$ for all cases that reach the leaf. Under squared loss the expected penalty can be expanded around the conditional mean.
@@ -135,6 +155,15 @@ $$
 \mathbb E[(Y-a)^2\mid X=x]
 =\operatorname{Var}(Y\mid X=x)+(\mu(x)-a)^2.
 $$
+
+> **In plain English.** If you must announce one forecast $a$ for every case in a group, your average squared error equals the group's natural spread plus the squared distance between $a$ and the group's true mean. Only the second part depends on your choice, so the best squared-error forecast is the mean.
+>
+> - $\mathbb E[\cdot\mid X=x]$: average over cases whose features equal $x$.
+> - $Y$: the load; $X$: the feature values; $x$: one particular set of feature values (the group reaching a leaf).
+> - $a$: the single forecast announced for that group, in MW.
+> - $(Y-a)^2$: squared error of that forecast, in MW².
+> - $\operatorname{Var}(Y\mid X=x)$: the variance of load within the group, which no choice of $a$ can reduce.
+> - $\mu(x)=\mathbb E[Y\mid X=x]$: the group's mean load, so $(\mu(x)-a)^2$ is the penalty for being off the mean.
 
 The cross term vanishes because the average of $Y-\mu(x)$ within the group is zero. You cannot change the first term by moving $a$. Choosing $a=\mu(x)$ makes the second term zero. For the original four cards, predicting 950 costs an average of 7,500 MW². Predicting 1,000 costs 10,000 MW². Now score the same decisions by absolute loss. Their costs are respectively 75 and 50 MW. A **median**, the value crossing the halfway point in ordered observations, minimizes absolute loss. The forest fits mean-valued leaves and the project selects configurations by their validation MAE. Fitting an individual tree and choosing a forecasting procedure answer different optimization questions.
 
@@ -154,6 +183,13 @@ s^2=\frac{1}{n-1}\sum_{i=1}^{n}(y_i-\bar y)^2,\qquad
 \sigma^2=\mathbb E[(Y-\mu)^2].
 $$
 
+> **In plain English.** The sample mean is the ordinary average. The sample variance is the average squared distance from that mean, dividing by $n-1$ instead of $n$ to correct for having estimated the mean from the same data. The population variance is the same idea applied to the whole population.
+>
+> - $n$: number of observations; $i$: the index of one observation.
+> - $y_i$: the $i$-th observed value; $\bar y$: their mean ("y-bar").
+> - $s^2$: sample variance, in squared units (MW²); $\sum_{i=1}^{n}$ adds over all observations.
+> - $\sigma^2$: population variance; $\mu$: population mean; $Y$: the random value; $\mathbb E$: expectation.
+
 Once you fit the mean, the deviations must sum to zero. Knowing all but one therefore determines the last. This explains the one lost degree of freedom. To describe the spread of the observed values themselves, divide their squared deviations by $n$. Taking the square root restores the original units.
 
 Illustration: for 2, 4 and 6 MW, ȳ = 4 MW. Deviations are −2, 0, 2; squared deviations sum to 8 MW². The descriptive variance is 8/3 MW²; the sample variance is 8/2 = 4 MW² and sample standard deviation is 2 MW. Squaring prevents positive and negative deviations from canceling. Time-series observations can be dependent, so independent-sample formulas cannot be blindly used for uncertainty about forecasts.
@@ -170,6 +206,13 @@ $$
 s_{xy}=\frac{\sum_{i=1}^{n}(x_i-\bar x)(y_i-\bar y)}{n-1},
 \qquad r=\frac{s_{xy}}{s_xs_y}.
 $$
+
+> **In plain English.** Covariance multiplies, for each pair, how far $x$ is above or below its average by how far $y$ is above or below its average, and averages the products. Correlation divides by both standard deviations so the result is unit-free and lies between −1 and 1.
+>
+> - $x_i$, $y_i$: the $i$-th paired observations of two quantities (for example temperature and sales); $\bar x$, $\bar y$: their means.
+> - $n$: number of pairs; $s_{xy}$: sample covariance, in units of $x$ times units of $y$.
+> - $s_x$, $s_y$: sample standard deviations of $x$ and $y$.
+> - $r$: sample correlation coefficient.
 
 Replacing Celsius with Fahrenheit multiplies the centered temperatures and their standard deviation by the same positive factor. Covariance changes scale while correlation stays the same. For load, a different trap is a U-shaped temperature response. High demand on both hot and cold days can yield weak linear correlation even when temperature is highly informative.
 
@@ -220,12 +263,26 @@ e_i=y_i-\hat y_i,\qquad
 \mathrm{MAE}=\frac{1}{n}\sum_{i=1}^{n}|e_i|.
 $$
 
+> **In plain English.** The residual is actual minus predicted. Bias is the average amount the forecasts overshoot (positive means they run high). MAE (mean absolute error) is the average size of the miss, ignoring direction.
+>
+> - $i$: index of a test case; $n$: number of test cases.
+> - $y_i$: the actual value; $\hat y_i$: the model's prediction ("y-hat").
+> - $e_i$: residual for case $i$, in MW. The minus sign in Bias makes positive Bias mean over-prediction.
+> - $|e_i|$: absolute value (size without sign). $\sum_{i=1}^{n}$ adds over all cases.
+
 RMSE penalizes large errors quadratically before restoring MW units. The denominator of the coefficient of determination measures how much the actual observations varied around their own mean.
 
 $$
 \mathrm{RMSE}=\sqrt{\frac{1}{n}\sum_{i=1}^{n}e_i^2},\qquad
 R^2=1-\frac{\sum_{i=1}^{n}e_i^2}{\sum_{i=1}^{n}(y_i-\bar y)^2}.
 $$
+
+> **In plain English.** RMSE squares each miss, averages the squares and takes the square root, so large misses count extra. $R^2$ compares the model's squared errors with the squared errors of always guessing the average; 1 is perfect, 0 is no better than the average, and negative is worse.
+>
+> - $e_i$, $n$: residual and number of test cases, as above.
+> - $y_i$: actual value; $\bar y$: mean of the actual values.
+> - $\sum e_i^2$: total squared error of the model; $\sum(y_i-\bar y)^2$: total squared variation of the actual values.
+> - $\sqrt{\cdot}$: square root, which returns the units to MW.
 
 A constant target makes the theoretical $R^2$ denominator zero. For a varying target, a model can score below zero if its squared error exceeds the denominator. Percent metrics require a second choice about the reference scale. The following expressions give numerical values in percent.
 
@@ -235,10 +292,22 @@ $$
 \mathrm{NMAE}=100\,\frac{\mathrm{MAE}}{\bar y}.
 $$
 
+> **In plain English.** MAPE expresses each error as a percentage of that case's actual load and averages them. NMAE divides the average error by the average actual load instead, giving one percentage for the whole test set.
+>
+> - $e_i$: residual; $y_i$: actual value; $n$: number of cases.
+> - $|e_i|/|y_i|$: the error as a fraction of the actual load; the factor 100 converts it to percent.
+> - $\mathrm{MAE}$: mean absolute error (previous equation); $\bar y$: mean actual load.
+
+
 $$
 \mathrm{sMAPE}=\frac{100}{n}\sum_{i=1}^{n}
 \frac{2|e_i|}{|y_i|+|\hat y_i|}.
 $$
+
+> **In plain English.** sMAPE is a percentage error that divides each miss by the average size of the actual and predicted values (hence the factor 2 on top), so over- and under-predictions are treated more evenly than in MAPE.
+>
+> - $e_i$, $y_i$, $\hat y_i$, $n$: residual, actual value, prediction and number of cases.
+> - $|y_i|+|\hat y_i|$: the sum of the two magnitudes; $2|e_i|$ over this sum is the error relative to their average.
 
 MAPE gives unusually small actual loads disproportionate weight. At zero actual load its ratio is undefined. The symmetric version needs a convention when both values are zero. The evaluation CSV records NMAE. The site additionally derives MAPE from the saved positive loads.
 
@@ -277,6 +346,13 @@ $$
 \sum_{i=1}^{n}\left(y_i-\beta_0-\sum_{j=1}^{p}\beta_jx_{ij}\right)^2.
 $$
 
+> **In plain English.** Linear regression predicts by adding a baseline number to each feature multiplied by its own weight. Training picks the weights that make the squared training errors as small as possible.
+>
+> - $\hat y_i$: prediction for row $i$; $y_i$: its actual target.
+> - $\beta_0$: the intercept (the prediction when all features are zero); $\beta_j$: the weight (coefficient) on feature $j$.
+> - $x_{ij}$: value of feature $j$ in row $i$; $p$: number of features; $n$: number of training rows.
+> - $\hat{\boldsymbol\beta}$: the chosen set of all coefficients (bold means a list); $\arg\min$: "the values that make what follows smallest".
+
 Read “arg min” as “the settings that give the smallest value.” With an intercept and a single straight temperature slope, a one-degree increase changes the prediction by the same amount at every temperature. Heating and cooling features let a linear model have different slopes on either side of 18 °C. A tree can first branch on temperature and then on hour **inside only the hot branch**. That is an interaction. The effect of changing the hour depends on the branch already reached.
 
 ### How a split is selected
@@ -291,6 +367,13 @@ $$
 \mathcal S(A)=\sum_{i\in A}(y_i-\bar y_A)^2,\qquad
 \Delta(s)=\mathcal S(A)-\mathcal S(A_L(s))-\mathcal S(A_R(s)).
 $$
+
+> **In plain English.** $\mathcal S$ measures how spread out a group of targets is (sum of squared distances to the group mean). The gain from a threshold is the spread before splitting minus the spread left in the two child groups; the tree picks the threshold with the largest gain.
+>
+> - $A$: the set of training rows in the parent node; $A_L(s)$, $A_R(s)$: rows sent left (feature $\le s$) and right (feature $>s$).
+> - $s$: a candidate threshold on a feature.
+> - $y_i$: target of row $i$; $\bar y_A$: mean target in $A$; $i\in A$: "row $i$ belongs to $A$".
+> - $\mathcal S(A)$: sum of squared errors in $A$; $\Delta(s)$: the reduction in squared error achieved by threshold $s$.
 
 Here $s$ is a candidate threshold, $A$ indexes the parent rows, and $A_L,A_R$ index the children. Dividing every candidate gain by the same parent size yields the usual weighted variance reduction and preserves the ordering. Averaging the two child variances with equal weights would give a one-row child the same influence as a hundred-row child.
 
@@ -319,6 +402,14 @@ $$
 =\frac{B\sigma^2+B(B-1)\rho\sigma^2}{B^2}
 =\rho\sigma^2+\frac{1-\rho}{B}\sigma^2.
 $$
+
+> **In plain English.** Averaging many trees cuts the part of the error that is independent from tree to tree, but not the part they share. As trees are added ($B$ grows) the variance falls toward $\rho\sigma^2$, not toward zero.
+>
+> - $B$: number of trees; $b$: index of one tree.
+> - $E_b$: the error of tree $b$ on a given case; $\sum_{b=1}^{B}$ adds over trees, and $\frac1B$ turns the sum into an average.
+> - $\operatorname{Var}(\cdot)$: variance (spread) of the quantity inside.
+> - $\sigma^2$: the variance of a single tree's error (MW²).
+> - $\rho$: the correlation between any two trees' errors (0 independent, 1 identical).
 
 $E_b$ denotes tree $b$'s error for a case across repeated fits. Expanding the variance gives $B$ diagonal variance terms and $B(B-1)$ ordered cross-tree covariance terms. Drawing different rows and offering different split features can reduce those covariances. If three trees predict 890, 903 and 910 MW, their forest predicts 901 MW. Increasing the tree count stabilizes that average while the shared component of error persists.
 
@@ -363,6 +454,12 @@ Think of a thermostat with two counters. At 12 °C the heating counter reads 6 a
 $$
 H(T)=\max(18-T,0),\qquad C(T)=\max(T-18,0),\qquad T=18+C(T)-H(T).
 $$
+
+> **In plain English.** Heating demand is how many degrees Celsius the temperature is below 18 °C (zero if it is warmer), cooling is how many degrees above 18 °C (zero if it is colder). Temperature can be recovered exactly from the two, which is why a regression cannot use all three together.
+>
+> - $T$: air temperature in °C; 18 is the reference (balance) temperature in °C.
+> - $H(T)$: the heating variable; $C(T)$: the cooling variable, both in °C.
+> - $\max(a,b)$: the larger of the two values.
 
 With an intercept, the columns for one, temperature, heating and cooling are linearly dependent. For any real number $k$, adding $k[T-18-C(T)+H(T)]$ to a regression equation changes its coefficients but changes every prediction by zero. The table cannot identify a unique allocation of those slopes. Script 38 removes raw hourly temperature or daily **mean** temperature when both groups are requested and checks matrix rank. The daily minimum and maximum can still supply additional information. A forest can split on redundant features, but they then compete for split opportunities and attribution.
 
@@ -463,6 +560,14 @@ I_j=\frac{1}{20}\sum_{r=1}^{20}
 \left[\mathrm{MAE}\!\left(y,f(X^{\pi_r,j})\right)-\mathrm{MAE}(y,f(X))\right].
 $$
 
+> **In plain English.** To measure how much the model relies on feature $j$, shuffle that column 20 times, re-score the model each time and average how much the error worsens versus the unshuffled score. A larger number means the model leans more on that feature.
+>
+> - $I_j$: permutation importance of feature $j$, in MW of MAE.
+> - $r$: which of the 20 shuffles; $\pi_r$: the random reordering used in shuffle $r$.
+> - $X$: the unmodified test feature table; $X^{\pi_r,j}$: the same table with column $j$ shuffled.
+> - $f$: the fixed fitted model; $y$: the actual test targets.
+> - $\mathrm{MAE}(y,f(\cdot))$: the mean absolute error of the model's predictions against $y$.
+
 Shuffling current hourly demand alone raised MAE by 160.97 MW from a 13.47 MW baseline. The operation can pair a winter-evening load with another season's temperature and hour. Shuffling the four history columns **together** preserves their within-row associations but breaks their connection to the target and other predictors. The grouped increase was 191.46 MW. These numbers answer different questions from the validation refits in chapter 10, where a new forest could learn substitutes for an omitted column.
 
 SHAP instead asks how to allocate a particular model prediction relative to a reference. Think of dividing a shared bill among contributors. Contributions may be positive or negative, but the allocation must add back to the total.
@@ -470,6 +575,13 @@ SHAP instead asks how to allocate a particular model prediction relative to a re
 $$
 f(x)=\phi_0+\sum_{j=1}^{p}\phi_j(x).
 $$
+
+> **In plain English.** SHAP splits one prediction into a starting reference value plus one positive or negative contribution per feature; adding them all back gives exactly the model's prediction.
+>
+> - $x$: one row of features; $f(x)$: the model's prediction for it (MW).
+> - $\phi_0$: the reference (baseline) prediction.
+> - $\phi_j(x)$: the contribution assigned to feature $j$ for this row; $p$: number of features.
+> - $\sum_{j=1}^{p}$: add the contributions of every feature.
 
 Here $\phi_0$ is the reference prediction in MW and $\phi_j(x)$ the contribution credited to feature $j$ for row $x$. For daily RF the report gives a mean absolute population attribution of about 6.68 MW, while shuffling population within 2025 changes essentially nothing. Every 2025 row has the same population. Reordering identical values preserves the column, but the historical paths in the forest include several annual population values. Both results follow from the questions asked. Neither identifies how many MW an additional resident consumes.
 
@@ -486,11 +598,23 @@ d_t=|y_t-\hat y_t^{\mathrm{LR}}|-|y_t-\hat y_t^{\mathrm{RF}}|,
 \qquad \bar d=\frac1n\sum_{t=1}^{n} d_t.
 $$
 
+> **In plain English.** For each hour, $d_t$ is how much smaller the forest's absolute error was than linear regression's; positive means the forest won that hour. $\bar d$ is the average of those advantages over all hours.
+>
+> - $t$: a test hour; $n$: the number of paired test hours.
+> - $y_t$: actual demand; $\hat y_t^{\mathrm{LR}}$, $\hat y_t^{\mathrm{RF}}$: predictions from linear regression and the random forest.
+> - $d_t$: the per-hour error difference (MW); $\bar d$: its mean.
+
 For the first 2025 hour, $d_t=31.52-3.58=27.94$ MW in favor of the forest. A different hour may favor linear regression. The annual average was 6.63 MW. Resampling isolated hours would break serial dependence. The primary hourly comparison sampled contiguous 24-hour blocks with replacement, excluded blocks crossing gaps and formed 5,000 resampled means. If $q_{.025}$ and $q_{.975}$ are the lower and upper bootstrap quantiles, the basic interval reflects them about the observed mean.
 
 $$
 [\,2\bar d-q_{.975},\;2\bar d-q_{.025}\,].
 $$
+
+> **In plain English.** This is the "basic" bootstrap 95% confidence interval for the average advantage $\bar d$. Take the middle 95% of the bootstrap averages, flip it around the observed mean, and use that as the range.
+>
+> - $\bar d$: the observed mean difference (MW).
+> - $q_{.025}$, $q_{.975}$: the 2.5th and 97.5th percentiles of the 5,000 bootstrap means.
+> - $[\,\text{lower},\ \text{upper}\,]$: the interval endpoints, $2\bar d-q_{.975}$ and $2\bar d-q_{.025}$.
 
 The 95% interval for hourly LR minus RF MAE was **6.23 to 7.02 MW**. With a 168-hour block it widened to 5.84 to 7.05 MW. For daily baseload, the primary seven-day blocks gave 5.16 MW with an interval of 3.10 to 7.21 MW. All three intervals favor the forest under those resampling assumptions. They quantify uncertainty in a **mean difference between methods**. They cannot tell an operator the range for tomorrow's individual load. They also condition on the fitted models and the available year, so they do not capture repeated tuning or future regime changes.
 
@@ -514,6 +638,14 @@ A future operational evaluation would archive weather forecasts with issue times
 | E, Var, Cov, Corr | Expectation, variance, covariance and correlation |
 | σ², ρ, B | Tree error variance, pairwise correlation, tree count |
 | Σ, √, ∈ | Sum, square root, membership |
+| Lₜ, L_{d,h}, B_d | Hourly demand at time t; demand in hour h of date d; minimum hourly demand on date d (MW) |
+| μ, σ², s², r, s_xy | Population mean, population variance, sample variance, sample correlation, sample covariance |
+| β₀, βⱼ, xᵢⱼ, p | Regression intercept, coefficient on feature j, value of feature j in row i, number of features |
+| Δ(s), 𝒮(A), A_L, A_R | Gain from threshold s, squared-error spread of row set A, left and right child row sets |
+| H(T), C(T), T | Heating and cooling degrees relative to 18 °C, temperature |
+| I_j, π, φ₀, φⱼ | Permutation importance of feature j, a random shuffle, SHAP reference value, SHAP contribution of feature j |
+| d_t, d̄, q | Per-hour error advantage of forest over linear regression, its mean, bootstrap quantile |
+| A_b(x), f̂ | Training rows in the leaf reached by x in tree b; forest prediction |
 
 ### Equations to put on the whiteboard
 
@@ -525,6 +657,13 @@ $$
 \hat L_{t+1}^{\mathrm{weekly}}=L_{t+1-168}.
 $$
 
+> **In plain English.** Persistence predicts that the next hour (or next day's minimum) will equal the latest value. The weekly rule predicts the same hour one week ago.
+>
+> - $\hat L_{t+1}^{\mathrm{pers}}$: persistence forecast for the next hour; $\hat B_{d+1}^{\mathrm{pers}}$: persistence forecast for the next day's minimum.
+> - $\hat L_{t+1}^{\mathrm{weekly}}$: weekly seasonal forecast.
+> - $L_t$: current hourly demand; $B_d$: today's minimum demand; $L_{t+1-168}$: demand 168 hours (7 days) before the target hour.
+> - The hat marks a prediction.
+
 For a fitted forest, let $A_b(x)$ be the training observations in the leaf reached by input $x$ in tree $b$, counting bootstrap duplicates. The inner average explains the leaf prediction. The outer average explains why the overall prediction lies between training target extremes.
 
 $$
@@ -532,12 +671,25 @@ $$
 \left(\frac{1}{|A_b(x)|}\sum_{i\in A_b(x)}y_i\right).
 $$
 
+> **In plain English.** To forecast, each tree sends the input $x$ down to a leaf and reports the average target of the training rows in that leaf. The forest then averages those tree answers.
+>
+> - $\hat f(x)$: the forest's prediction for input $x$ (MW).
+> - $B$: number of trees; $b$: tree index.
+> - $A_b(x)$: the training rows in the leaf that $x$ reaches in tree $b$; $|A_b(x)|$: how many rows that is.
+> - $y_i$: target of training row $i$; $\sum_{i\in A_b(x)}$: add over the rows in that leaf.
+
 To express improvement over persistence, take the error saved **relative to the reference error**. Using the hourly test MAEs gives the reported relative gain. Each denominator has a different meaning from the mean load used in NMAE.
 
 $$
 100\left(1-\frac{\mathrm{MAE}_{\mathrm{RF}}}{\mathrm{MAE}_{\mathrm{pers}}}\right)
 \approx100\left(1-\frac{13.4681}{36.1721}\right)=62.77\%.
 $$
+
+> **In plain English.** The relative improvement is the share of the persistence error that the forest removes. With forest MAE 13.4681 MW and persistence MAE 36.1721 MW, the forest's error is about 62.77% smaller.
+>
+> - $\mathrm{MAE}_{\mathrm{RF}}$: forest mean absolute error (MW); $\mathrm{MAE}_{\mathrm{pers}}$: persistence mean absolute error (MW).
+> - The ratio is the forest's error relative to persistence; $1-$ ratio is the fraction saved; multiplying by 100 gives percent.
+> - $\approx$: approximately equal.
 
 ### Oral examination
 
