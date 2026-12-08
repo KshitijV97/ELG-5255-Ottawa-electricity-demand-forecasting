@@ -15,6 +15,7 @@
     #history-chart .grid { stroke: var(--viz-grid); stroke-width: 1; }
     #history-chart .daysep { stroke: var(--viz-grid); stroke-width: 1; stroke-dasharray: 2 3; }
     #history-chart .axis { fill: var(--viz-text); font-size: 12px; }
+    #history-chart .axis-title { fill: #172c36; font-size: 13px; font-weight: 600; }
     #history-chart .cross { stroke: var(--viz-text); stroke-width: 1; }
     #history-chart .dot { stroke: var(--surface, #fff); stroke-width: 2; }
     .tip { position: absolute; top: 8px; background: var(--surface, #fff); border: 1px solid var(--viz-grid); border-radius: 6px; padding: .4rem .6rem; font-size: .85rem; pointer-events: none; }
@@ -29,31 +30,45 @@
   </style>
 </head>
 <body>
+<nav><a href="../">Home</a><a href="../results.html">Results</a><a href="../learning.html">How it was built</a><a href="./" aria-current="page">Recent forecast check</a></nav>
 <main>
-  <h1>Next-hour forecast, computed in your browser</h1>
-  <p>Pick an hour from 15 January 2025 (a test-year day). The page loads the trained model and predicts
-     demand for the following hour locally. Nothing is sent to a server.</p>
-  <p id="status" role="status">Loading model…</p>
-  <label>Hour whose demand is already known
-    <select id="sample"></select>
-  </label>
-  <form id="inputs" aria-label="Model inputs"></form>
-  <div class="results" aria-live="polite">
-    <div><div>Random forest (browser edition)</div><output id="forest">–</output> MW</div>
-    <div><div>Linear regression</div><output id="linear">–</output> MW</div>
-    <div><div>Actual next hour</div><output id="actual">–</output> MW</div>
-  </div>
+  <p class="eyebrow">Next-hour model · checked daily</p>
+  <h1>How the next-hour forecast did this past week</h1>
+  <p><strong>This page does not show a live forecast for the hours or days ahead.</strong> It shows how the
+     next-hour model would have done over the most recent 7 days for which IESO has published demand
+     (usually up to yesterday). The next-day minimum model is not run here; its results are on the
+     <a href="../results.html">results page</a>.</p>
   <section id="history">
-    <h2>Last 7 days: forecast vs actual</h2>
-    <p>Every night a scheduled job takes the previous day, predicts each hour from the data available one hour
-       earlier, and compares it with the demand IESO reported.</p>
+    <h2>Last 7 days: next-hour forecast vs actual demand</h2>
+    <p>Each morning a scheduled job takes the previous day and, for each of its 24 hours, forecasts that hour's
+       demand from the data available at the end of the hour before (a forecast made <strong>1 hour
+       ahead</strong>). It then compares each forecast with the demand IESO reported. Times are Eastern
+       Standard Time (EST, UTC−5, no daylight saving), labelled by the hour in which each reading ends.</p>
     <p id="history-status" role="status">Loading comparison…</p>
     <div id="history-legend" aria-hidden="true"></div>
     <div id="history-chart"></div>
     <table id="history-table"></table>
   </section>
-  <p>See <a href="../browser-inference.md">how this works and its limits</a>.</p>
+  <section aria-labelledby="demo-heading">
+    <h2 id="demo-heading">Try the model on a past hour</h2>
+    <p>Pick an hour from 15 January 2025, a day in the test year. The page loads the trained model and forecasts
+       demand for the <strong>following hour</strong> on your device. Nothing is sent to a server. You can
+       edit any input to see how the forecast responds.</p>
+    <p id="status" role="status">Loading model…</p>
+    <label><span>Data known up to (EST)</span>
+      <select id="sample"></select>
+    </label>
+    <form id="inputs" aria-label="Model inputs"></form>
+    <p>Forecasts for <strong id="target-window">the following hour</strong>:</p>
+    <div class="results" aria-live="polite">
+      <div><div>Random forest (browser edition)</div><output id="forest">–</output> MW</div>
+      <div><div>Linear regression</div><output id="linear">–</output> MW</div>
+      <div><div>Actual demand</div><output id="actual">–</output> MW</div>
+    </div>
+  </section>
+  <p>See <a href="https://github.com/KshitijV97/ELG-5255-Ottawa-electricity-demand-forecasting/blob/main/docs/browser-inference.md">how this works and its limits</a>.</p>
 </main>
+<script src="../site.js"></script>
 <script src="model.js"></script>
 <script src="app.js"></script>
 <script src="history.js"></script>

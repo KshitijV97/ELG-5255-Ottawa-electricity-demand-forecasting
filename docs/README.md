@@ -4,3 +4,5 @@
 - [Results](results.html) — interactive evaluation of the committed predictions (serve this directory over HTTP).
 
 - [Glossary](glossary.md) — quick definitions of forecasting, statistics and machine-learning terms.
+- [Website front end](site-frontend.md) — how the pages, charts, tooltips and date formatting work.
+- [Browser inference and daily check](browser-inference.md) — the in-browser model and the daily forecast check.

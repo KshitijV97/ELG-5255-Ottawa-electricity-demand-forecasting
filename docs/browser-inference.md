@@ -52,7 +52,11 @@ Chosen: 50 trees, depth 14. Change `BROWSER_FOREST` in the exporter to trade siz
   - `sample_inputs.json`: the 24 hours of 15 January 2025 used by the demo.
 - `docs/live/model.js`: dependency-free predictor. Loads both formats and exposes
   `calendarFeatures(year, month, day, hour)`. Runs in browsers and in Node (UMD).
-- `docs/live/app.js`, `index.html`: demo page.
+- `docs/live/app.js`, `index.html`: the "Recent forecast check" page. It leads with the 7-day
+  comparison, states that it is not a live forecast of the hours ahead, and ends with the demo.
+  Each demo option names the hour being forecast (for example "15 Jan 2025, 00:00 → forecast for
+  00:00–01:00 EST"). Shared tooltips and date formatting come from `docs/site.js`
+  ([site-frontend.md](site-frontend.md)).
 - `tests/`: parity tests (below).
 
 ### Matching scikit-learn exactly
