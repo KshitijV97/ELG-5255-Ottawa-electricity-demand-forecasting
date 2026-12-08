@@ -1,8 +1,21 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ottawa electricity demand forecasting</title><link rel="stylesheet" href="style.css"><script src="site.js" defer></script><script src="summary.js" defer></script></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ottawa electricity demand forecasting</title><link rel="stylesheet" href="style.css"><script src="site.js" defer></script><script src="summary.js" defer></script><script src="live/forecast.js" defer></script></head>
 <body><nav><a href="./" aria-current="page">Home</a><a href="results.html">Results</a><a href="learning.html">How it was built</a><a href="live/">Live forecast</a></nav>
 <main>
+<section id="forecast" class="live-home" data-base="live/" data-hide-if-missing aria-labelledby="live-heading">
+<p class="eyebrow">Live · updated hourly</p>
+<h2 id="live-heading">Ottawa demand forecast right now</h2>
+<p id="forecast-status" role="status">Loading the latest forecast…</p>
+<div id="forecast-cards" class="cards"></div>
+<section id="compare" aria-labelledby="compare-heading">
+<h3 id="compare-heading">How the forecast did in the last 12 published hours</h3>
+<p id="compare-status" role="status"></p>
+<div id="compare-legend" class="legend" aria-hidden="true"><span><i style="border-top:3px solid var(--viz-actual)"></i>Actual demand</span><span><i style="border-top:3px dashed var(--viz-forest)"></i>Forecast</span></div>
+<div id="compare-chart" class="viz"></div>
+</section>
+<p><a href="live/">Full live forecast, chart and how it works →</a></p>
+</section>
 <p class="eyebrow">Ottawa electricity demand · 2025 evaluation</p>
 <h1>How well can we predict electricity demand?</h1>
 <p>The Random Forest was more accurate than both a linear regression and a persistence baseline on the retained 2025 test observations. The results describe the IESO Ottawa demand zone.</p>

@@ -56,6 +56,9 @@ GMT_TO_LST = pd.Timedelta(hours=-5)
 BACKTEST_HOURS = 72  # data can be up to 32 h old and we forecast to the end of tomorrow
 BACKTEST_DAYS = 3
 RECENT_ACTUAL_HOURS = 72
+COMPARE_HOURS = 12  # latest published hours scored against what the page forecast
+PUBLISH_HOUR_EST = 8  # IESO refreshes at about 07:30 EST; treat a day as known from 08:00
+LOG_RETENTION_DAYS = 4
 HOUR = pd.Timedelta(hours=1)
 
 
@@ -293,7 +296,95 @@ def hour_label(stamp: pd.Timestamp) -> str:
     return stamp.strftime("%Y-%m-%d %H:%M")
 
 
-def make_forecast(ieso, observed, forecast_weather, solar, models, now: datetime) -> dict:
+def origin_available_at(start: pd.Timestamp) -> pd.Timestamp:
+    """Latest published hour (hour-ending) at EST wall-clock time ``start``.
+
+    IESO publishes day D at about 07:30 EST on D + 1, so before 08:00 the newest full
+    day is two days back, afterwards one.
+    """
+    days_back = 1 if start.hour >= PUBLISH_HOUR_EST else 2
+    return start.normalize() - pd.Timedelta(days=days_back - 1)
+
+
+def update_log(log: dict, document: dict, now: datetime) -> dict:
+    """Record what the page shows as "next hour" until the next hourly run.
+
+    Between this run and the next, the page's next hour is one of the two hours after
+    the one in progress. Entries are keyed by hour-ending time and kept for
+    ``LOG_RETENTION_DAYS``.
+    """
+    hour = pd.Timestamp((now + check.EST).replace(tzinfo=None)).floor("h")
+    targets = {hour_label(hour + 2 * HOUR), hour_label(hour + 3 * HOUR)}
+    entries = dict(log.get("entries", {}))
+    for row in document["hourly"]:
+        if row["time"] in targets and row["random_forest"] is not None:
+            entries[row["time"]] = {
+                "forecast": row["random_forest"],
+                "hours_ahead": row["hours_ahead"],
+                "issued_at": document["generated_at"],
+            }
+    cutoff = hour_label(hour - pd.Timedelta(days=LOG_RETENTION_DAYS))
+    return {"entries": {k: v for k, v in sorted(entries.items()) if k >= cutoff}}
+
+
+def compare_published(models, demand, weather, solar, log: dict | None) -> dict:
+    """Score the forecasts for the latest ``COMPARE_HOURS`` published hours.
+
+    Uses the forecast the page actually showed when the log has it ("logged");
+    otherwise recomputes what it would have shown, starting from the data published by
+    the start of that hour ("replayed"). Replays use today's weather record, which may
+    be more accurate than the forecast available at the time.
+    """
+    entries = (log or {}).get("entries", {})
+    targets = demand.index[-COMPARE_HOURS:]
+    rows, groups = {}, {}
+    for t in targets:
+        logged = entries.get(hour_label(t))
+        if logged:
+            rows[t] = {**logged, "source": "logged"}
+        else:
+            groups.setdefault(origin_available_at(t - HOUR), []).append(t)
+    for origin, times in groups.items():
+        steps = int((max(times) - origin) / HOUR)
+        exog = check.exogenous_features(
+            pd.date_range(origin, max(times) - HOUR, freq="h"), weather["Temperature_C"], solar
+        )
+        known = demand[demand.index <= origin]
+        preds = step_hourly(models["rf"], models["rf_features"], known, [origin], exog, steps)[0]
+        for t in times:
+            k = int((t - origin) / HOUR)
+            value = preds[k - 1]
+            if not np.isnan(value):
+                rows[t] = {
+                    "forecast": round(float(value), 1),
+                    "hours_ahead": k,
+                    "source": "replayed",
+                }
+    out = []
+    for t in targets:
+        if t in rows:
+            actual = float(demand[t])
+            out.append(
+                {
+                    "time": hour_label(t),
+                    "actual": actual,
+                    "forecast": rows[t]["forecast"],
+                    "error": round(rows[t]["forecast"] - actual, 1),
+                    "hours_ahead": rows[t]["hours_ahead"],
+                    "source": rows[t]["source"],
+                }
+            )
+    errors = np.array([r["error"] for r in out])
+    return {
+        "hours": out,
+        "mae": round(float(np.mean(np.abs(errors))), 1) if len(errors) else None,
+        "logged": sum(r["source"] == "logged" for r in out),
+    }
+
+
+def make_forecast(
+    ieso, observed, forecast_weather, solar, models, now: datetime, log: dict | None = None
+) -> dict:
     """Build the forecast document from fetched inputs."""
     today = pd.Timestamp((now + check.EST).date())
     end = today + pd.Timedelta(days=2)  # end of tomorrow, as an hour-ending time
@@ -359,6 +450,7 @@ def make_forecast(ieso, observed, forecast_weather, solar, models, now: datetime
         "hourly": hourly,
         "daily": daily,
         "recent_actual": [{"time": hour_label(t), "actual": float(v)} for t, v in recent.items()],
+        "last_published_hours": compare_published(models, demand, weather, solar, log),
         "model": {
             "hourly": dict(exporter.BROWSER_FOREST),
             "daily": "frozen Random Forest (300 trees, depth 15)",
@@ -472,6 +564,7 @@ def main() -> None:
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--out", type=Path, help="write the live forecast JSON here")
     group.add_argument("--backtest", type=Path, help="write the backtest JSON here")
+    parser.add_argument("--log", type=Path, help="forecast log to read and update")
     args = parser.parse_args()
     models = train_models()
     if args.backtest:
@@ -488,9 +581,14 @@ def main() -> None:
         return
     now = datetime.now(UTC)
     today = (now + check.EST).date()
-    document = make_forecast(*fetch_live(today), models, now)
+    log = json.loads(args.log.read_text()) if args.log and args.log.exists() else {}
+    document = make_forecast(*fetch_live(today), models, now, log)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(document, indent=1) + "\n")
+    if args.log:
+        args.log.write_text(json.dumps(update_log(log, document, now), indent=1) + "\n")
+    compared = document["last_published_hours"]
+    print(f"last {len(compared['hours'])} published hours: MAE {compared['mae']} MW")
     print(f"latest demand {document['latest_demand_hour']}; {len(document['hourly'])} hours")
 
 

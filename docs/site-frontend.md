@@ -9,7 +9,7 @@ Technical and functional documentation for the static pages in `docs/`: `index.h
 
 | Page | What it shows | Forecast horizon stated on the page |
 |---|---|---|
-| Home (`index.html`) | Headline MAE for both targets, top inputs, method summary | Next hour: made 1 hour ahead. Next-day minimum: made at midnight for the following 24 hours |
+| Home (`index.html`) | At the top, when a live forecast exists: next hour, today's and tomorrow's minimum, and the last 12 published hours against the forecast (`live/forecast.js` with `data-base="live/"`, hidden via `data-hide-if-missing` if none). Then headline MAE for both targets, top inputs, method summary | Next hour: made 1 hour ahead. Next-day minimum: made at midnight for the following 24 hours |
 | Results (`results.html`) | Metrics, charts and peak lists for the 2025 test year | Status line gives the horizon, target period and number of rows scored |
 | How it was built (`learning.html`) | The explanatory guide, built from `learning-pathway.md` | Chapter 1 |
 | Live forecast (`live/`) | Hourly forecast of the next hour and today's and tomorrow's minimum ([live-forecast.md](live-forecast.md)); the last 7 days of one-hour-ahead forecasts against actual demand; an interactive demo on 15 Jan 2025 | Each card names its hour or day, how far it is from the latest published reading, and the typical miss at that distance |

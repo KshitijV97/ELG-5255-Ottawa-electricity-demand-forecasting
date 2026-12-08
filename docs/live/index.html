@@ -25,8 +25,16 @@
     #forecast-chart .axis { fill: var(--viz-text); font-size: 12px; }
     #forecast-chart .axis-title { fill: #172c36; font-size: 13px; font-weight: 600; }
     .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-    #forecast-legend, #history-legend { display: flex; gap: 1.25rem; flex-wrap: wrap; font-size: .9rem; margin: .5rem 0; }
-    #forecast-legend i, #history-legend i { display: inline-block; width: 1.6rem; height: 0; margin-right: .4rem; vertical-align: middle; }
+    #compare-chart svg { width: 100%; height: auto; display: block; }
+    #compare-chart .grid { stroke: var(--viz-grid); }
+    #compare-chart .axis { fill: var(--viz-text); font-size: 12px; }
+    #compare-chart .axis-title { fill: #172c36; font-size: 13px; font-weight: 600; }
+    #compare-table { border-collapse: collapse; margin-top: 1rem; }
+    #compare-table th, #compare-table td { padding: .3rem .8rem; text-align: right; }
+    #compare-table th:first-child, #compare-table td:last-child { text-align: left; }
+    #compare-table caption { text-align: left; font-size: .9rem; padding-bottom: .3rem; }
+    #compare-legend, #forecast-legend, #history-legend { display: flex; gap: 1.25rem; flex-wrap: wrap; font-size: .9rem; margin: .5rem 0; }
+    #compare-legend i, #forecast-legend i, #history-legend i { display: inline-block; width: 1.6rem; height: 0; margin-right: .4rem; vertical-align: middle; }
     #history-table { border-collapse: collapse; margin-top: 1rem; }
     #history-table th, #history-table td { padding: .3rem .8rem; text-align: right; }
     #history-table th:first-child { text-align: left; }
@@ -63,6 +71,21 @@
       <p>Today's and tomorrow's minimum come from the daily model, stepped forward in the same way. Today's minimum
          is still a forecast even if that hour has already passed, because its reading has not been published yet.</p>
     </details>
+  </section>
+  <section id="compare" aria-labelledby="compare-heading">
+    <h2 id="compare-heading">Last 12 published hours: forecast vs actual</h2>
+    <p>Real Ottawa demand for the most recent hours is not public yet; IESO releases each day the following morning.
+       So this compares the 12 most recent hours it <em>has</em> published with what this page forecast for them.
+       <strong>Logged</strong> rows are the "next hour" figure the page actually showed at the time.
+       <strong>Replayed</strong> rows (used until the log covers those hours) are recomputed from the data that had
+       been published by the start of that hour.</p>
+    <p id="compare-status" role="status">Loading comparison…</p>
+    <div id="compare-legend" aria-hidden="true">
+      <span><i style="border-top:3px solid var(--viz-actual)"></i>Actual demand</span>
+      <span><i style="border-top:3px dashed var(--viz-forest)"></i>Forecast</span>
+    </div>
+    <div id="compare-chart"></div>
+    <table id="compare-table"></table>
   </section>
   <section id="history">
     <h2>How the one-hour-ahead forecast did in the last 7 days</h2>

@@ -83,10 +83,12 @@
   async function getJson(url) {
     const response = await fetch(url, { cache: "no-cache" });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    return response.json();
+    const text = await response.text();
+    if (!text.trim()) throw new Error(`${url} is empty`);
+    return JSON.parse(text);
   }
 
-  async function loadForecast() {
+  async function loadForecast(base) {
     const remote = dataBranchUrl(window.location);
     if (remote) {
       try {
@@ -95,7 +97,7 @@
         console.warn("Falling back to the copy deployed with the site", error);
       }
     }
-    return getJson("data/forecast.json");
+    return getJson(`${base}data/forecast.json`);
   }
 
   const SVG_NS = "http://www.w3.org/2000/svg";
@@ -200,22 +202,84 @@
     container.replaceChildren(svg);
   }
 
+  /** Summary sentence for the published-hours comparison. */
+  function compareSummary(compared) {
+    if (!compared || !compared.hours.length) return "No published hours to compare yet.";
+    const first = compared.hours[0].time, last = compared.hours[compared.hours.length - 1].time;
+    const logged = compared.logged ? `${compared.logged} logged, ${compared.hours.length - compared.logged} replayed` : "all replayed so far";
+    return `${niceLabel(first)} to ${niceLabel(last)} EST (hour ending): average miss ${compared.mae} MW over ${compared.hours.length} hours (${logged}).`;
+  }
+
+  function drawComparison(doc) {
+    const compared = doc.last_published_hours;
+    document.getElementById("compare-status").textContent = compareSummary(compared);
+    if (!compared || !compared.hours.length) return;
+    const rows = compared.hours;
+    const W = 900, H = 300, m = { l: 72, r: 12, t: 16, b: 58 };
+    const ys = rows.flatMap((r) => [r.actual, r.forecast]);
+    const site = typeof OttawaSite !== "undefined" ? OttawaSite : null;
+    const yr = site ? site.niceTicks(Math.min(...ys), Math.max(...ys), 4) : { lo: Math.min(...ys), hi: Math.max(...ys), ticks: [] };
+    const X = (i) => m.l + (i / Math.max(rows.length - 1, 1)) * (W - m.l - m.r);
+    const Y = (v) => H - m.b - ((v - yr.lo) / (yr.hi - yr.lo)) * (H - m.t - m.b);
+    const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Forecast and actual demand for the last 12 published hours. A table with each hour follows." });
+    for (const v of yr.ticks) {
+      svg.append(svgEl("line", { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), class: "grid" }));
+      svg.append(svgEl("text", { x: m.l - 8, y: Y(v) + 4, class: "axis", "text-anchor": "end" }, String(v)));
+    }
+    rows.forEach((r, i) => {
+      const lastIndex = rows.length - 1;
+      const show = i === lastIndex || (i % 2 === lastIndex % 2 && i !== lastIndex - 1);
+      if (show) svg.append(svgEl("text", { x: X(i), y: H - m.b + 18, class: "axis", "text-anchor": i === lastIndex ? "end" : i === 0 ? "start" : "middle" }, r.time.slice(11)));
+    });
+    const midY = m.t + (H - m.t - m.b) / 2;
+    svg.append(svgEl("text", { x: 16, y: midY, class: "axis-title", "text-anchor": "middle", transform: `rotate(-90 16 ${midY})` }, "Ottawa zone demand (MW)"));
+    svg.append(svgEl("text", { x: m.l + (W - m.l - m.r) / 2, y: H - 8, class: "axis-title", "text-anchor": "middle" }, "Hour ending (EST)"));
+    const path = (key, css, width, dash) => {
+      const p = svgEl("path", { d: rows.map((r, i) => `${i ? "L" : "M"}${X(i).toFixed(1)},${Y(r[key]).toFixed(1)}`).join(""), fill: "none", stroke: css, "stroke-width": width });
+      if (dash) p.setAttribute("stroke-dasharray", dash);
+      svg.append(p);
+    };
+    path("actual", "var(--viz-actual)", 2.5);
+    path("forecast", "var(--viz-forest)", 2, "6 4");
+    const chart = document.getElementById("compare-chart");
+    if (chart) chart.replaceChildren(svg);
+    const body = rows.slice().reverse().map((r) =>
+      `<tr><th scope="row">${niceLabel(r.time)}</th><td>${r.forecast.toFixed(0)}</td><td>${r.actual.toFixed(0)}</td><td>${r.error > 0 ? "+" : ""}${r.error.toFixed(0)}</td><td>${r.hours_ahead}</td><td>${r.source}</td></tr>`,
+    );
+    const table = document.getElementById("compare-table");
+    if (!table) return;
+    table.innerHTML =
+      "<caption>Demand in MW. Miss = forecast minus actual (negative: forecast too low).</caption><thead><tr><th>Hour ending (EST)</th><th>Forecast</th><th>Actual</th><th>Miss</th><th>Hours after latest data</th><th>Source</th></tr></thead><tbody>" +
+      body.join("") + "</tbody>";
+  }
+
   async function init() {
     const section = document.getElementById("forecast");
     if (!section) return;
+    // data-base: path from this page to docs/live/ (empty on the live page itself).
+    const base = section.dataset.base || "";
     const note = document.getElementById("forecast-status");
     try {
-      const [doc, backtest] = await Promise.all([loadForecast(), getJson("models/forward_backtest.json").catch(() => null)]);
+      const [doc, backtest] = await Promise.all([loadForecast(base), getJson(`${base}models/forward_backtest.json`).catch(() => null)]);
       const now = Date.now();
       drawCards(document.getElementById("forecast-cards"), doc, backtest, now);
-      drawChart(document.getElementById("forecast-chart"), doc, backtest, now);
+      const chart = document.getElementById("forecast-chart");
+      if (chart) drawChart(chart, doc, backtest, now);
+      if (document.getElementById("compare")) drawComparison(doc);
       const site = typeof OttawaSite !== "undefined" ? OttawaSite : null;
       const updated = site ? site.formatUtc(doc.generated_at) : doc.generated_at;
       note.textContent = `Latest published Ottawa demand: ${niceLabel(doc.latest_demand_hour)} EST (hour ending). Everything after that is forecast. Forecast updated ${updated}; it refreshes every hour.`;
     } catch (error) {
-      note.textContent = `No forecast available yet (${error.message}). It appears after the first hourly run.`;
+      console.warn("Forecast unavailable", error);
+      if ("hideIfMissing" in section.dataset) {
+        section.hidden = true; // e.g. the home page shows nothing until a forecast exists
+        return;
+      }
+      const compareNote = document.getElementById("compare-status");
+      if (compareNote) compareNote.textContent = "Appears with the first published forecast.";
+      note.textContent = "No forecast has been published yet. It appears after the first hourly run of the forecast job, and refreshes every hour after that.";
     }
   }
 
-  return { clock, headline, band, estLabel, estToMs, niceLabel, dataBranchUrl, init };
+  return { clock, headline, band, compareSummary, estLabel, estToMs, niceLabel, dataBranchUrl, init };
 });

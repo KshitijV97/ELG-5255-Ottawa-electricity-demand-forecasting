@@ -18,6 +18,23 @@ shows, refreshed every hour:
 - Under each figure, the range and average miss measured in the 2025 backtest at that distance
   ahead.
 
+## Last 12 published hours: forecast vs actual
+
+Real Ottawa demand for the most recent hours is not public until the next morning, so the page
+compares the **12 most recent hours IESO has published** with what it forecast for them:
+
+- **Logged**: each hourly run records the "next hour" figure the page shows until the next run
+  (the two hours after the one in progress) in `forecast_log.json` on the `forecast-data`
+  branch, kept for 4 days. Once IESO publishes those hours, the logged figure is scored.
+- **Replayed**: hours the log does not cover yet are recomputed from the data that had been
+  published by the start of that hour (`origin_available_at`: before 08:00 EST the newest full
+  day is two days back, afterwards one). Replays use today's weather record, which can be
+  better than the forecast available then.
+
+Each row gives forecast, actual, miss (forecast minus actual), hours after the latest data,
+and source; the summary gives the average miss. The comparison also appears at the top of
+the home page together with the next-hour and minimum cards (hidden until a forecast exists).
+
 ## Why the forecast starts before "now"
 
 IESO publishes Ottawa-zone demand (`PUB_DemandZonal`) **once a day, at about 07:30 EST**, up
@@ -87,7 +104,11 @@ Output `forecast.json`: `generated_at` (UTC), `latest_demand_hour` and `latest_f
 (EST), `hourly[]` (`time` hour-ending EST, `hours_ahead`, `random_forest`,
 `linear_regression`, `same_hour_last_known_day`, `temperature_c`, `weather`:
 observed/forecast), `daily[]` (`date`, `days_ahead`, `random_forest`, `linear_regression`,
-`hourly_path_min`), `recent_actual[]`, `model`, `sources`.
+`hourly_path_min`), `recent_actual[]`, `last_published_hours` (`hours[]` with `time`,
+`actual`, `forecast`, `error`, `hours_ahead`, `source`; `mae`; `logged`), `model`, `sources`.
+
+`forecast_log.json`: `entries` keyed by hour-ending EST time, each with `forecast`,
+`hours_ahead` and `issued_at`. Written with `--log`.
 
 `docs/live/forecast.js` loads `forecast.json` from
 `raw.githubusercontent.com/<owner>/<repo>/forecast-data/forecast.json` when served from
@@ -113,4 +134,5 @@ forecast stays up; the page shows when it was generated.
 `tests/test_live_forecast.py`: stepping feeds forecasts back and never reads the future;
 parsers and weather blending; an offline end-to-end run on 16 Dec 2025 whose first hour and
 next-day minimum match the frozen models exactly on the training inputs; the committed
-backtest's shape; the page helpers via `tests/node_forecast.js`.
+backtest's shape; publication timing (`origin_available_at`), the forecast log, replayed and
+logged comparisons; the page helpers via `tests/node_forecast.js`.

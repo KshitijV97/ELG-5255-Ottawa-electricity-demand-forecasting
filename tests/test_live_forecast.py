@@ -224,3 +224,55 @@ def test_page_helpers_pick_the_next_hour_and_todays_minimum():
         result["url"] == "https://raw.githubusercontent.com/owner/repo/forecast-data/forecast.json"
     )
     assert result["localUrl"] is None
+
+
+def test_origin_available_at_follows_the_morning_publication():
+    # After 08:00 the previous day is published; before it, only the day before that.
+    assert live.origin_available_at(pd.Timestamp("2026-12-07 12:00")) == pd.Timestamp(
+        "2026-12-07 00:00"
+    )
+    assert live.origin_available_at(pd.Timestamp("2026-12-07 07:00")) == pd.Timestamp(
+        "2026-12-06 00:00"
+    )
+
+
+def test_update_log_keeps_what_the_page_shows_until_the_next_run():
+    doc = {
+        "generated_at": "2026-12-08T02:41:00Z",
+        "hourly": [
+            {"time": f"2026-12-07 {h:02d}:00", "hours_ahead": h, "random_forest": 1000.0 + h}
+            for h in range(20, 24)
+        ],
+    }
+    old = {"entries": {"2026-12-01 05:00": {"forecast": 1.0}, "2026-12-07 22:00": {"x": 1}}}
+    now = datetime(2026, 12, 8, 2, 41, tzinfo=UTC)  # 21:41 EST: next hours end 23:00, 24:00
+    log = live.update_log(old, doc, now)
+    assert set(log["entries"]) == {"2026-12-07 22:00", "2026-12-07 23:00"}
+    assert log["entries"]["2026-12-07 23:00"]["forecast"] == 1023.0
+    assert log["entries"]["2026-12-07 22:00"] == {"x": 1}  # earlier forecasts are kept
+
+
+def test_last_published_hours_are_replayed_from_what_was_known_then(december_forecast):
+    compared = december_forecast["last_published_hours"]
+    hours = compared["hours"]
+    assert [h["time"] for h in hours][0] == "2025-12-15 13:00"
+    assert hours[-1]["time"] == "2025-12-16 00:00"
+    assert len(hours) == 12 and compared["logged"] == 0
+    # Hours of 15 Dec were forecast from data up to the end of 14 Dec.
+    assert [h["hours_ahead"] for h in hours] == list(range(13, 25))
+    assert all(h["source"] == "replayed" for h in hours)
+    assert all(h["error"] == pytest.approx(h["forecast"] - h["actual"], abs=0.11) for h in hours)
+    assert compared["mae"] == pytest.approx(np.mean([abs(h["error"]) for h in hours]), abs=0.06)
+
+
+def test_logged_forecasts_take_precedence_over_replays(models):
+    demand = pd.Series(
+        1000.0, index=pd.date_range("2025-12-01 01:00", "2025-12-16 00:00", freq="h")
+    )
+    log = {"entries": {"2025-12-16 00:00": {"forecast": 990.0, "hours_ahead": 24}}}
+    weather = pd.DataFrame({"Temperature_C": 0.0}, index=demand.index - pd.Timedelta(hours=1))
+    solar = pd.Series(0.0, index=pd.date_range("2025-11-20", "2025-12-17", freq="h"))
+    compared = live.compare_published(models, demand, weather, solar, log)
+    last = compared["hours"][-1]
+    assert (last["source"], last["forecast"], last["error"]) == ("logged", 990.0, -10.0)
+    assert compared["logged"] == 1

@@ -33,7 +33,9 @@ jobs:
             git reset -q
           fi
       - name: Forecast forward from the latest data
-        run: python3 scripts/live_forecast.py --out data-branch/forecast.json
+        run: >-
+          python3 scripts/live_forecast.py --out data-branch/forecast.json
+          --log data-branch/forecast_log.json
       - name: Publish to the forecast-data branch
         run: |
           set -e
