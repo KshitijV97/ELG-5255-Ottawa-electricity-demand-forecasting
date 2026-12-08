@@ -37,7 +37,10 @@ jobs:
           if git ls-remote --exit-code --heads origin forecast-data >/dev/null; then
             git fetch --depth=1 origin forecast-data
             git show FETCH_HEAD:history.json > docs/live/data/history.json
-            git show FETCH_HEAD:forecast.json > docs/live/data/forecast.json 2>/dev/null || true
+            # Copy only if present: an empty file would break the page's fallback.
+            if git cat-file -e FETCH_HEAD:forecast.json 2>/dev/null; then
+              git show FETCH_HEAD:forecast.json > docs/live/data/forecast.json
+            fi
           fi
       - name: Build static site
         run: |

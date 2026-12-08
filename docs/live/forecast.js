@@ -83,7 +83,9 @@
   async function getJson(url) {
     const response = await fetch(url, { cache: "no-cache" });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    return response.json();
+    const text = await response.text();
+    if (!text.trim()) throw new Error(`${url} is empty`);
+    return JSON.parse(text);
   }
 
   async function loadForecast() {
@@ -213,7 +215,8 @@
       const updated = site ? site.formatUtc(doc.generated_at) : doc.generated_at;
       note.textContent = `Latest published Ottawa demand: ${niceLabel(doc.latest_demand_hour)} EST (hour ending). Everything after that is forecast. Forecast updated ${updated}; it refreshes every hour.`;
     } catch (error) {
-      note.textContent = `No forecast available yet (${error.message}). It appears after the first hourly run.`;
+      console.warn("Forecast unavailable", error);
+      note.textContent = "No forecast has been published yet. It appears after the first hourly run of the forecast job, and refreshes every hour after that.";
     }
   }
 
