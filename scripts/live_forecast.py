@@ -59,6 +59,8 @@ RECENT_ACTUAL_HOURS = 72
 COMPARE_HOURS = 12  # latest published hours scored against what the page forecast
 PUBLISH_HOUR_EST = 8  # IESO refreshes at about 07:30 EST; treat a day as known from 08:00
 LOG_RETENTION_DAYS = 4
+BIAS_FIT_SPLIT = "validation"  # 2024: the correction is fitted here and scored on 2025
+BACKTEST_PATH = SCRIPT_DIR.parent / "docs" / "live" / "models" / "forward_backtest.json"
 HOUR = pd.Timedelta(hours=1)
 
 
@@ -327,7 +329,9 @@ def update_log(log: dict, document: dict, now: datetime) -> dict:
     return {"entries": {k: v for k, v in sorted(entries.items()) if k >= cutoff}}
 
 
-def compare_published(models, demand, weather, solar, log: dict | None) -> dict:
+def compare_published(
+    models, demand, weather, solar, log: dict | None, correction: dict | None = None
+) -> dict:
     """Score the forecasts for the latest ``COMPARE_HOURS`` published hours.
 
     Uses the forecast the page actually showed when the log has it ("logged");
@@ -351,6 +355,7 @@ def compare_published(models, demand, weather, solar, log: dict | None) -> dict:
         )
         known = demand[demand.index <= origin]
         preds = step_hourly(models["rf"], models["rf_features"], known, [origin], exog, steps)[0]
+        preds = apply_correction(preds, correction, "hourly")
         for t in times:
             k = int((t - origin) / HOUR)
             value = preds[k - 1]
@@ -383,9 +388,20 @@ def compare_published(models, demand, weather, solar, log: dict | None) -> dict:
 
 
 def make_forecast(
-    ieso, observed, forecast_weather, solar, models, now: datetime, log: dict | None = None
+    ieso,
+    observed,
+    forecast_weather,
+    solar,
+    models,
+    now: datetime,
+    log: dict | None = None,
+    correction: dict | None = None,
 ) -> dict:
-    """Build the forecast document from fetched inputs."""
+    """Build the forecast document from fetched inputs.
+
+    ``random_forest`` values include the bias correction when one is given;
+    ``random_forest_uncorrected`` keeps the model's own output.
+    """
     today = pd.Timestamp((now + check.EST).date())
     end = today + pd.Timedelta(days=2)  # end of tomorrow, as an hour-ending time
     demand = check.demand_series(ieso).dropna()
@@ -395,7 +411,8 @@ def make_forecast(
     origins_needed = pd.date_range(origin, end - HOUR, freq="h")
     exog = check.exogenous_features(origins_needed, weather["Temperature_C"], solar)
 
-    rf = step_hourly(models["rf"], models["rf_features"], demand, [origin], exog, steps)[0]
+    rf_raw = step_hourly(models["rf"], models["rf_features"], demand, [origin], exog, steps)[0]
+    rf = apply_correction(rf_raw, correction, "hourly")
     lr = step_hourly(models["lr"], models["lr_features"], demand, [origin], exog, steps)[0]
     hourly = []
     for k in range(steps):
@@ -406,6 +423,7 @@ def make_forecast(
                 "time": hour_label(target),
                 "hours_ahead": k + 1,
                 "random_forest": None if np.isnan(rf[k]) else round(float(rf[k]), 1),
+                "random_forest_uncorrected": _round(rf_raw[k]),
                 "linear_regression": None if np.isnan(lr[k]) else round(float(lr[k]), 1),
                 "same_hour_last_known_day": _round(demand.get(target - same_hour_lag(k + 1))),
                 "temperature_c": _round(weather["Temperature_C"].get(start_hour)),
@@ -432,11 +450,14 @@ def make_forecast(
     )
     for target, value in rf_days.items():
         hours = path[(path.index > target) & (path.index <= target + pd.Timedelta(days=1))]
+        ahead = int((target - last_day).days)
+        fixed = float(apply_correction([value], correction, "daily", first=ahead)[0])
         daily.append(
             {
                 "date": target.strftime("%Y-%m-%d"),
-                "days_ahead": int((target - last_day).days),
-                "random_forest": round(value, 1),
+                "days_ahead": ahead,
+                "random_forest": round(fixed, 1),
+                "random_forest_uncorrected": round(value, 1),
                 "linear_regression": _round(lr_days.get(target)),
                 "hourly_path_min": round(float(hours.min()), 1) if len(hours) == 24 else None,
             }
@@ -450,11 +471,17 @@ def make_forecast(
         "hourly": hourly,
         "daily": daily,
         "recent_actual": [{"time": hour_label(t), "actual": float(v)} for t, v in recent.items()],
-        "last_published_hours": compare_published(models, demand, weather, solar, log),
+        "last_published_hours": compare_published(models, demand, weather, solar, log, correction),
         "model": {
             "hourly": dict(exporter.BROWSER_FOREST),
             "daily": "frozen Random Forest (300 trees, depth 15)",
             "trained_on": "2020-2023 (frozen split); not retrained on new data",
+            "bias_correction": (
+                "Random forest values add back its median miss at each distance ahead, "
+                "fitted on 2024"
+                if correction
+                else "none"
+            ),
         },
         "sources": {
             "demand": "IESO Hourly Zonal Demand, Ottawa zone (published daily)",
@@ -478,22 +505,25 @@ def same_hour_lag(hours_ahead: int) -> pd.Timedelta:
 
 
 def _error_stats(errors: np.ndarray) -> dict:
-    """MAE and the 10th/90th percentiles of forecast minus actual, in MW."""
+    """MAE, mean bias, median and the 10th/90th percentiles of forecast minus actual, in MW."""
     errors = errors[~np.isnan(errors)]
     return {
         "n": int(len(errors)),
         "mae": round(float(np.mean(np.abs(errors))), 2),
+        "bias": round(float(np.mean(errors)), 2),
+        "median": round(float(np.median(errors)), 2),
         "p10": round(float(np.percentile(errors, 10)), 2),
         "p90": round(float(np.percentile(errors, 90)), 2),
     }
 
 
-def backtest(models: dict, split: str = "test") -> dict:
-    """Measure error by distance ahead on a frozen split, stepping from each midnight.
+def backtest_errors(models: dict, split: str) -> dict:
+    """Forecast minus actual from every midnight of a frozen split, by distance ahead.
 
     Each origin is the end of an IESO day (what the live job sees after IESO publishes).
     Weather inputs are the observations in the split, so the error excludes weather
-    forecast error and is a lower bound for the live forecast.
+    forecast error. Returns ``{"origins", "hourly": {name: (origins, hours)},
+    "daily": {name: [errors at 1 day, 2 days, ...]}}``.
     """
     frames = [exporter.load_split(s) for s in ("train", "validation", "test")]
     rows = pd.concat(frames, ignore_index=True)
@@ -505,29 +535,24 @@ def backtest(models: dict, split: str = "test") -> dict:
     split_rows = exporter.load_split(split)
     times = pd.to_datetime(split_rows["DateTime_EST"])
     origins = pd.DatetimeIndex(sorted(t for t in times if t.hour == 0))
+    truth = np.column_stack(
+        [actual.reindex(origins + (k + 1) * HOUR).to_numpy() for k in range(BACKTEST_HOURS)]
+    )
 
     hourly = {}
     for name, key in (("random_forest", "rf"), ("linear_regression", "lr")):
         preds = step_hourly(
             models[key], models[f"{key}_features"], actual, origins, rows, BACKTEST_HOURS
         )
-        truth = np.column_stack(
-            [actual.reindex(origins + (k + 1) * HOUR).to_numpy() for k in range(BACKTEST_HOURS)]
-        )
-        hourly[name] = [_error_stats(preds[:, k] - truth[:, k]) for k in range(BACKTEST_HOURS)]
-    truth = np.column_stack(
-        [actual.reindex(origins + (k + 1) * HOUR).to_numpy() for k in range(BACKTEST_HOURS)]
-    )
+        hourly[name] = preds - truth
     persist = actual.reindex(origins).to_numpy()[:, None]
-    hourly["persistence"] = [
-        _error_stats(persist[:, 0] - truth[:, k]) for k in range(BACKTEST_HOURS)
-    ]
-    hourly["same_hour_last_known_day"] = [
-        _error_stats(
+    hourly["persistence"] = persist - truth
+    hourly["same_hour_last_known_day"] = np.column_stack(
+        [
             actual.reindex(origins + (k + 1) * HOUR - same_hour_lag(k + 1)).to_numpy() - truth[:, k]
-        )
-        for k in range(BACKTEST_HOURS)
-    ]
+            for k in range(BACKTEST_HOURS)
+        ]
+    )
 
     daily_frames = [load_daily(s) for s in ("train", "validation", "test")]
     days = pd.concat(daily_frames, ignore_index=True).drop_duplicates("Date").set_index("Date")
@@ -545,11 +570,78 @@ def backtest(models: dict, split: str = "test") -> dict:
                 tgt = last + pd.Timedelta(days=k)
                 if tgt in out and tgt in baseload_all.index:
                     errors[k].append(out[tgt] - baseload_all[tgt])
-        daily[name] = [_error_stats(np.array(errors[k])) for k in errors]
+        daily[name] = [np.array(errors[k]) for k in errors]
+    return {"origins": len(origins), "hourly": hourly, "daily": daily}
+
+
+def fit_bias_correction(errors: dict) -> dict:
+    """Amount to add to the forest at each distance ahead: minus its median miss.
+
+    Fitted on the validation year so the test year still measures it honestly. The
+    median is the shift that minimises the absolute error (the reported metric) and is
+    not pulled by a few unusual days such as holidays.
+    """
+
+    def shift(values: np.ndarray) -> float:
+        values = values[~np.isnan(values)]
+        return round(float(-np.median(values)), 2)
+
+    hourly = errors["hourly"]["random_forest"]
+    return {
+        "fitted_on": BIAS_FIT_SPLIT,
+        "statistic": "minus the median of forecast minus actual",
+        "hourly": [shift(hourly[:, k]) for k in range(hourly.shape[1])],
+        "daily": [shift(e) for e in errors["daily"]["random_forest"]],
+    }
+
+
+def apply_correction(values, correction: dict | None, kind: str, first: int = 1) -> np.ndarray:
+    """Add the bias correction to forecasts ``first``, ``first + 1``, ... steps ahead.
+
+    Past the fitted range the last value is reused; with no correction the values are
+    returned unchanged.
+    """
+    values = np.asarray(values, dtype=float)
+    if not correction:
+        return values
+    table = np.asarray(correction[kind], dtype=float)
+    steps = np.arange(first, first + len(values))
+    return values + table[np.minimum(steps, len(table)) - 1]
+
+
+def load_correction(path: Path = BACKTEST_PATH) -> dict | None:
+    """Read the bias correction shipped in the backtest file, if there is one."""
+    if not path.exists():
+        return None
+    return json.loads(path.read_text()).get("bias_correction")
+
+
+def backtest(models: dict, split: str = "test") -> dict:
+    """Error by distance ahead on the test year, before and after the bias correction.
+
+    The correction is fitted on the validation year (2024) and then applied to the test
+    year (2025), so the corrected figures are out of sample.
+    """
+    correction = fit_bias_correction(backtest_errors(models, BIAS_FIT_SPLIT))
+    errors = backtest_errors(models, split)
+    hourly = {
+        name: [_error_stats(e[:, k]) for k in range(e.shape[1])]
+        for name, e in errors["hourly"].items()
+    }
+    rf = errors["hourly"]["random_forest"]
+    hourly["random_forest_corrected"] = [
+        _error_stats(rf[:, k] + correction["hourly"][k]) for k in range(rf.shape[1])
+    ]
+    daily = {name: [_error_stats(e) for e in errs] for name, errs in errors["daily"].items()}
+    daily["random_forest_corrected"] = [
+        _error_stats(e + correction["daily"][k])
+        for k, e in enumerate(errors["daily"]["random_forest"])
+    ]
     return {
         "split": split,
-        "origins": len(origins),
+        "origins": errors["origins"],
         "note": "Observed weather; live forecasts also carry weather-forecast error.",
+        "bias_correction": correction,
         "hourly": hourly,
         "daily": daily,
     }
@@ -576,13 +668,21 @@ def main() -> None:
                 f"hourly +{k} h: forest {h['random_forest'][k - 1]['mae']} MW, "
                 f"same hour {h['same_hour_last_known_day'][k - 1]['mae']} MW"
             )
+        for k in (1, 6, 12, 24, 36, 48, 72):
+            raw = result["hourly"]["random_forest"][k - 1]
+            fixed = result["hourly"]["random_forest_corrected"][k - 1]
+            print(
+                f"hourly +{k} h corrected: MAE {raw['mae']} -> {fixed['mae']} MW, "
+                f"bias {raw['bias']} -> {fixed['bias']} MW"
+            )
         for k, stats in enumerate(result["daily"]["random_forest"], start=1):
-            print(f"daily +{k} d: forest MAE {stats['mae']} MW")
+            fixed = result["daily"]["random_forest_corrected"][k - 1]
+            print(f"daily +{k} d: forest MAE {stats['mae']} -> {fixed['mae']} MW corrected")
         return
     now = datetime.now(UTC)
     today = (now + check.EST).date()
     log = json.loads(args.log.read_text()) if args.log and args.log.exists() else {}
-    document = make_forecast(*fetch_live(today), models, now, log)
+    document = make_forecast(*fetch_live(today), models, now, log, load_correction())
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(document, indent=1) + "\n")
     if args.log:

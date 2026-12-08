@@ -17,9 +17,24 @@
     const names = [...new Set([...meta.features, ...lr.features])];
 
     for (const name of names) {
+      // English label and unit; hovering (or focusing the ⓘ) explains what it is and why it matters.
+      const info = OttawaFeatures.describe(name);
       const label = document.createElement("label");
-      label.textContent = name;
       label.className = "no-abbr";
+      const text = document.createElement("span");
+      text.textContent = info.unit ? `${info.label} (${info.unit})` : info.label;
+      label.append(text);
+      if (info.help) {
+        const tip = `${info.help} (Model input: ${name})`;
+        label.title = tip;
+        const mark = document.createElement("span");
+        mark.className = "info";
+        mark.tabIndex = 0;
+        mark.textContent = "ⓘ";
+        mark.title = tip;
+        mark.setAttribute("aria-label", tip);
+        text.append(" ", mark);
+      }
       const input = document.createElement("input");
       input.type = "number";
       input.step = "any";
