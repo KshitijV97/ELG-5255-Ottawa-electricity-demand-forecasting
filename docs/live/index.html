@@ -8,7 +8,16 @@
   <style>
     form { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: .75rem 1rem; }
     label { display: grid; gap: .25rem; font-size: .9rem; align-content: space-between; }
-    label .info { color: #0b4f9c; cursor: help; }
+    .field { position: relative; }
+    .field .info { border: 0; background: none; padding: 0 .15rem; font: inherit; color: #0b4f9c; cursor: pointer; }
+    .field .info:focus-visible { outline: 2px solid #0b4f9c; border-radius: 4px; }
+    .field .hint { display: none; position: absolute; z-index: 10; top: 100%; left: 0; width: min(22rem, 85vw); margin-top: .25rem;
+      background: #fff; color: #172c36; border: 1px solid #c9d6dc; border-radius: 8px; box-shadow: 0 6px 18px rgba(0,0,0,.14);
+      padding: .6rem .75rem; font-size: .85rem; line-height: 1.4; }
+    .field .hint p { margin: 0 0 .4rem; }
+    .field .hint .hint-name { margin: 0; color: #666; font-family: ui-monospace, monospace; font-size: .75rem; }
+    .field > span:hover ~ .hint, .field .hint:hover, .field:has(.info:focus-visible) .hint, .field.open .hint { display: block; }
+    #inputs .field:nth-child(4n) .hint { left: auto; right: 0; }
     output { font-size: 2rem; font-weight: 600; }
     :root { --viz-actual: #191919; --viz-forest: #257de0; --viz-persist: #f47230; --viz-grid: #e3e3e3; --viz-text: #666666; }
     #history-chart { position: relative; }
@@ -146,7 +155,7 @@
     <h2 id="demo-heading">Try the model on a past hour</h2>
     <p>Pick an hour from 15 January 2025, a day in the test year. The page loads the trained model and forecasts
        demand for the <strong>following hour</strong> on your device. Nothing is sent to a server. You can
-       edit any input to see how the forecast responds. Hover over an input, or its ⓘ, to see what it means and why it matters.</p>
+       edit any input to see how the forecast responds. Hover over or tap the ⓘ next to an input to see what it is, why it matters and how much the model relies on it.</p>
     <p id="status" role="status">Loading model…</p>
     <label><span>Data known up to (EST)</span>
       <select id="sample"></select>

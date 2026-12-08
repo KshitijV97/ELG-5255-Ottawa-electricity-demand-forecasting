@@ -21,8 +21,22 @@ forest that costs about 0.4 MW of accuracy so that it fits in a web page.
 
 Inputs may also be edited by hand; predictions update as you type. Each input has an English
 label and unit (for example "Demand at this time yesterday (MW)" for `Demand_t_minus_24`).
-Hovering over the input, or focusing its ⓘ, shows what it is, why it moves demand, and the
-model's own name for it.
+The ⓘ next to each label opens an explanation on mouse hover, keyboard focus or tap. It
+closes when the reader taps elsewhere or presses Escape. Native `title` tooltips are not used,
+because they never appear on touch screens and are slow on desktop. The explanation has three
+parts:
+
+- **What it is**, for example "Demand 24 hours before the latest hour."
+- **Why it matters**: why it moves electricity demand.
+- **How much it counts**: permutation importance on 2025. If the model is fed random values
+  for this input, its average miss grows by this much, from 13.5 MW (random forest) or
+  20.1 MW (linear model). Figures come from
+  `coding/data/processed/final_model_interpretability/permutation_importance.csv`. They were
+  measured on the frozen 300-tree forest, not the 50-tree browser edition. The linear model's
+  figures are used for its own inputs (holiday, heating and cooling degree-hours). A test checks
+  that the shipped numbers match the CSV.
+
+The hint ends with the model's own name for the input.
 
 ## Why a smaller forest
 
@@ -55,8 +69,10 @@ Chosen: 50 trees, depth 14. Change `BROWSER_FOREST` in the exporter to trade siz
   - `sample_inputs.json`: the 24 hours of 15 January 2025 used by the demo.
 - `docs/live/model.js`: dependency-free predictor. Loads both formats and exposes
   `calendarFeatures(year, month, day, hour)`. Runs in browsers and in Node (UMD).
-- `docs/live/features.js`: `OttawaFeatures.describe(name)` returns `{label, unit, help}` for
-  each hourly model input (UMD). A test checks that every input of both models has one.
+- `docs/live/features.js`: `OttawaFeatures.describe(name)` returns `{label, unit, what, why,
+  impact, help}` for each hourly model input (UMD). A test checks that every input of both
+  models has one. `app.js` builds the ⓘ button (`aria-expanded`, `aria-describedby`) and its
+  `role="tooltip"` hint.
 - `docs/live/app.js`, `index.html`: the "Live forecast" page. It leads with the hourly forward
   forecast ([live-forecast.md](live-forecast.md)), then the 7-day comparison, then the demo.
   Each demo option names the hour being forecast (for example "15 Jan 2025, 00:00 → forecast for
