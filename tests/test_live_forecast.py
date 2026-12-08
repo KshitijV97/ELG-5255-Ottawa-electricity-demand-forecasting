@@ -269,6 +269,9 @@ def test_page_helpers_pick_the_next_hour_and_todays_minimum():
     assert result["bandCorrected"]["mae"] == 35.0
     assert result["matchedOld"]["mae"] == 40.0  # a forecast made before the correction
     assert result["matchedNew"]["mae"] == 35.0
+    assert "correction for 24 hours ahead is +15.0 MW" in result["biasExample"]
+    assert "1000 + 15.0 = 1015.0 MW" in result["biasExample"]
+    assert result["biasExampleMissing"] == ""
     assert result["biasRows"][0] == {
         "ahead": 1,
         "added": 15.0,
