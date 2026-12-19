@@ -1,0 +1,1256 @@
+{
+ "days": {
+  "2026-12-11": {
+   "hours": 24,
+   "random_forest_mae": 14.884,
+   "linear_regression_mae": 24.87,
+   "persistence_mae": 39.667,
+   "records": [
+    {
+     "hour_ending": 1,
+     "actual": 994.0,
+     "random_forest": 1025.51,
+     "linear_regression": 1044.31,
+     "persistence": 1082.0
+    },
+    {
+     "hour_ending": 2,
+     "actual": 947.0,
+     "random_forest": 947.75,
+     "linear_regression": 944.5,
+     "persistence": 994.0
+    },
+    {
+     "hour_ending": 3,
+     "actual": 933.0,
+     "random_forest": 919.91,
+     "linear_regression": 928.12,
+     "persistence": 947.0
+    },
+    {
+     "hour_ending": 4,
+     "actual": 944.0,
+     "random_forest": 917.86,
+     "linear_regression": 936.22,
+     "persistence": 933.0
+    },
+    {
+     "hour_ending": 5,
+     "actual": 956.0,
+     "random_forest": 950.3,
+     "linear_regression": 962.89,
+     "persistence": 944.0
+    },
+    {
+     "hour_ending": 6,
+     "actual": 1003.0,
+     "random_forest": 1003.11,
+     "linear_regression": 974.76,
+     "persistence": 956.0
+    },
+    {
+     "hour_ending": 7,
+     "actual": 1134.0,
+     "random_forest": 1083.02,
+     "linear_regression": 1043.25,
+     "persistence": 1003.0
+    },
+    {
+     "hour_ending": 8,
+     "actual": 1225.0,
+     "random_forest": 1183.2,
+     "linear_regression": 1223.62,
+     "persistence": 1134.0
+    },
+    {
+     "hour_ending": 9,
+     "actual": 1244.0,
+     "random_forest": 1240.06,
+     "linear_regression": 1279.19,
+     "persistence": 1225.0
+    },
+    {
+     "hour_ending": 10,
+     "actual": 1248.0,
+     "random_forest": 1239.55,
+     "linear_regression": 1245.83,
+     "persistence": 1244.0
+    },
+    {
+     "hour_ending": 11,
+     "actual": 1232.0,
+     "random_forest": 1241.69,
+     "linear_regression": 1239.26,
+     "persistence": 1248.0
+    },
+    {
+     "hour_ending": 12,
+     "actual": 1249.0,
+     "random_forest": 1222.41,
+     "linear_regression": 1209.84,
+     "persistence": 1232.0
+    },
+    {
+     "hour_ending": 13,
+     "actual": 1235.0,
+     "random_forest": 1238.63,
+     "linear_regression": 1245.93,
+     "persistence": 1249.0
+    },
+    {
+     "hour_ending": 14,
+     "actual": 1227.0,
+     "random_forest": 1225.27,
+     "linear_regression": 1210.62,
+     "persistence": 1235.0
+    },
+    {
+     "hour_ending": 15,
+     "actual": 1234.0,
+     "random_forest": 1216.72,
+     "linear_regression": 1206.07,
+     "persistence": 1227.0
+    },
+    {
+     "hour_ending": 16,
+     "actual": 1259.0,
+     "random_forest": 1239.28,
+     "linear_regression": 1220.6,
+     "persistence": 1234.0
+    },
+    {
+     "hour_ending": 17,
+     "actual": 1322.0,
+     "random_forest": 1297.21,
+     "linear_regression": 1254.83,
+     "persistence": 1259.0
+    },
+    {
+     "hour_ending": 18,
+     "actual": 1361.0,
+     "random_forest": 1351.32,
+     "linear_regression": 1339.98,
+     "persistence": 1322.0
+    },
+    {
+     "hour_ending": 19,
+     "actual": 1321.0,
+     "random_forest": 1314.52,
+     "linear_regression": 1359.33,
+     "persistence": 1361.0
+    },
+    {
+     "hour_ending": 20,
+     "actual": 1274.0,
+     "random_forest": 1281.0,
+     "linear_regression": 1265.11,
+     "persistence": 1321.0
+    },
+    {
+     "hour_ending": 21,
+     "actual": 1262.0,
+     "random_forest": 1237.62,
+     "linear_regression": 1216.11,
+     "persistence": 1274.0
+    },
+    {
+     "hour_ending": 22,
+     "actual": 1205.0,
+     "random_forest": 1195.64,
+     "linear_regression": 1228.67,
+     "persistence": 1262.0
+    },
+    {
+     "hour_ending": 23,
+     "actual": 1128.0,
+     "random_forest": 1122.75,
+     "linear_regression": 1142.9,
+     "persistence": 1205.0
+    },
+    {
+     "hour_ending": 24,
+     "actual": 1062.0,
+     "random_forest": 1052.84,
+     "linear_regression": 1055.15,
+     "persistence": 1128.0
+    }
+   ],
+   "missing_hours": 0
+  },
+  "2026-12-12": {
+   "hours": 24,
+   "random_forest_mae": 10.693,
+   "linear_regression_mae": 17.407,
+   "persistence_mae": 38.0,
+   "records": [
+    {
+     "hour_ending": 1,
+     "actual": 1013.0,
+     "random_forest": 1010.04,
+     "linear_regression": 1019.5,
+     "persistence": 1062.0
+    },
+    {
+     "hour_ending": 2,
+     "actual": 965.0,
+     "random_forest": 969.93,
+     "linear_regression": 982.88,
+     "persistence": 1013.0
+    },
+    {
+     "hour_ending": 3,
+     "actual": 939.0,
+     "random_forest": 930.06,
+     "linear_regression": 937.58,
+     "persistence": 965.0
+    },
+    {
+     "hour_ending": 4,
+     "actual": 916.0,
+     "random_forest": 916.57,
+     "linear_regression": 927.92,
+     "persistence": 939.0
+    },
+    {
+     "hour_ending": 5,
+     "actual": 891.0,
+     "random_forest": 920.63,
+     "linear_regression": 908.48,
+     "persistence": 916.0
+    },
+    {
+     "hour_ending": 6,
+     "actual": 921.0,
+     "random_forest": 912.7,
+     "linear_regression": 883.59,
+     "persistence": 891.0
+    },
+    {
+     "hour_ending": 7,
+     "actual": 973.0,
+     "random_forest": 971.14,
+     "linear_regression": 949.58,
+     "persistence": 921.0
+    },
+    {
+     "hour_ending": 8,
+     "actual": 1028.0,
+     "random_forest": 1022.23,
+     "linear_regression": 1015.25,
+     "persistence": 973.0
+    },
+    {
+     "hour_ending": 9,
+     "actual": 1081.0,
+     "random_forest": 1069.79,
+     "linear_regression": 1069.33,
+     "persistence": 1028.0
+    },
+    {
+     "hour_ending": 10,
+     "actual": 1131.0,
+     "random_forest": 1098.11,
+     "linear_regression": 1116.89,
+     "persistence": 1081.0
+    },
+    {
+     "hour_ending": 11,
+     "actual": 1146.0,
+     "random_forest": 1141.99,
+     "linear_regression": 1160.96,
+     "persistence": 1131.0
+    },
+    {
+     "hour_ending": 12,
+     "actual": 1165.0,
+     "random_forest": 1147.73,
+     "linear_regression": 1149.82,
+     "persistence": 1146.0
+    },
+    {
+     "hour_ending": 13,
+     "actual": 1168.0,
+     "random_forest": 1159.26,
+     "linear_regression": 1169.36,
+     "persistence": 1165.0
+    },
+    {
+     "hour_ending": 14,
+     "actual": 1155.0,
+     "random_forest": 1162.9,
+     "linear_regression": 1160.54,
+     "persistence": 1168.0
+    },
+    {
+     "hour_ending": 15,
+     "actual": 1147.0,
+     "random_forest": 1151.17,
+     "linear_regression": 1134.3,
+     "persistence": 1155.0
+    },
+    {
+     "hour_ending": 16,
+     "actual": 1167.0,
+     "random_forest": 1153.09,
+     "linear_regression": 1129.44,
+     "persistence": 1147.0
+    },
+    {
+     "hour_ending": 17,
+     "actual": 1256.0,
+     "random_forest": 1222.82,
+     "linear_regression": 1166.15,
+     "persistence": 1167.0
+    },
+    {
+     "hour_ending": 18,
+     "actual": 1315.0,
+     "random_forest": 1294.48,
+     "linear_regression": 1297.1,
+     "persistence": 1256.0
+    },
+    {
+     "hour_ending": 19,
+     "actual": 1287.0,
+     "random_forest": 1286.41,
+     "linear_regression": 1330.35,
+     "persistence": 1315.0
+    },
+    {
+     "hour_ending": 20,
+     "actual": 1243.0,
+     "random_forest": 1252.42,
+     "linear_regression": 1242.42,
+     "persistence": 1287.0
+    },
+    {
+     "hour_ending": 21,
+     "actual": 1206.0,
+     "random_forest": 1196.5,
+     "linear_regression": 1188.48,
+     "persistence": 1243.0
+    },
+    {
+     "hour_ending": 22,
+     "actual": 1156.0,
+     "random_forest": 1150.67,
+     "linear_regression": 1158.67,
+     "persistence": 1206.0
+    },
+    {
+     "hour_ending": 23,
+     "actual": 1098.0,
+     "random_forest": 1095.07,
+     "linear_regression": 1100.02,
+     "persistence": 1156.0
+    },
+    {
+     "hour_ending": 24,
+     "actual": 1040.0,
+     "random_forest": 1027.89,
+     "linear_regression": 1037.98,
+     "persistence": 1098.0
+    }
+   ],
+   "missing_hours": 0
+  },
+  "2026-12-13": {
+   "hours": 24,
+   "random_forest_mae": 9.134,
+   "linear_regression_mae": 17.876,
+   "persistence_mae": 36.917,
+   "records": [
+    {
+     "hour_ending": 1,
+     "actual": 992.0,
+     "random_forest": 988.49,
+     "linear_regression": 1005.7,
+     "persistence": 1040.0
+    },
+    {
+     "hour_ending": 2,
+     "actual": 950.0,
+     "random_forest": 951.2,
+     "linear_regression": 966.63,
+     "persistence": 992.0
+    },
+    {
+     "hour_ending": 3,
+     "actual": 924.0,
+     "random_forest": 922.13,
+     "linear_regression": 930.01,
+     "persistence": 950.0
+    },
+    {
+     "hour_ending": 4,
+     "actual": 907.0,
+     "random_forest": 906.84,
+     "linear_regression": 915.52,
+     "persistence": 924.0
+    },
+    {
+     "hour_ending": 5,
+     "actual": 908.0,
+     "random_forest": 909.75,
+     "linear_regression": 904.41,
+     "persistence": 907.0
+    },
+    {
+     "hour_ending": 6,
+     "actual": 932.0,
+     "random_forest": 926.72,
+     "linear_regression": 916.37,
+     "persistence": 908.0
+    },
+    {
+     "hour_ending": 7,
+     "actual": 968.0,
+     "random_forest": 968.72,
+     "linear_regression": 954.26,
+     "persistence": 932.0
+    },
+    {
+     "hour_ending": 8,
+     "actual": 1014.0,
+     "random_forest": 1008.9,
+     "linear_regression": 996.1,
+     "persistence": 968.0
+    },
+    {
+     "hour_ending": 9,
+     "actual": 1052.0,
+     "random_forest": 1047.11,
+     "linear_regression": 1045.38,
+     "persistence": 1014.0
+    },
+    {
+     "hour_ending": 10,
+     "actual": 1087.0,
+     "random_forest": 1068.53,
+     "linear_regression": 1076.21,
+     "persistence": 1052.0
+    },
+    {
+     "hour_ending": 11,
+     "actual": 1095.0,
+     "random_forest": 1098.47,
+     "linear_regression": 1107.83,
+     "persistence": 1087.0
+    },
+    {
+     "hour_ending": 12,
+     "actual": 1138.0,
+     "random_forest": 1097.13,
+     "linear_regression": 1096.66,
+     "persistence": 1095.0
+    },
+    {
+     "hour_ending": 13,
+     "actual": 1181.0,
+     "random_forest": 1150.93,
+     "linear_regression": 1159.79,
+     "persistence": 1138.0
+    },
+    {
+     "hour_ending": 14,
+     "actual": 1202.0,
+     "random_forest": 1191.5,
+     "linear_regression": 1196.85,
+     "persistence": 1181.0
+    },
+    {
+     "hour_ending": 15,
+     "actual": 1206.0,
+     "random_forest": 1205.89,
+     "linear_regression": 1194.48,
+     "persistence": 1202.0
+    },
+    {
+     "hour_ending": 16,
+     "actual": 1216.0,
+     "random_forest": 1215.55,
+     "linear_regression": 1184.39,
+     "persistence": 1206.0
+    },
+    {
+     "hour_ending": 17,
+     "actual": 1272.0,
+     "random_forest": 1250.22,
+     "linear_regression": 1196.74,
+     "persistence": 1216.0
+    },
+    {
+     "hour_ending": 18,
+     "actual": 1309.0,
+     "random_forest": 1291.17,
+     "linear_regression": 1280.82,
+     "persistence": 1272.0
+    },
+    {
+     "hour_ending": 19,
+     "actual": 1270.0,
+     "random_forest": 1262.26,
+     "linear_regression": 1302.02,
+     "persistence": 1309.0
+    },
+    {
+     "hour_ending": 20,
+     "actual": 1231.0,
+     "random_forest": 1222.97,
+     "linear_regression": 1211.79,
+     "persistence": 1270.0
+    },
+    {
+     "hour_ending": 21,
+     "actual": 1186.0,
+     "random_forest": 1192.68,
+     "linear_regression": 1174.11,
+     "persistence": 1231.0
+    },
+    {
+     "hour_ending": 22,
+     "actual": 1122.0,
+     "random_forest": 1119.55,
+     "linear_regression": 1126.58,
+     "persistence": 1186.0
+    },
+    {
+     "hour_ending": 23,
+     "actual": 1035.0,
+     "random_forest": 1052.16,
+     "linear_regression": 1052.23,
+     "persistence": 1122.0
+    },
+    {
+     "hour_ending": 24,
+     "actual": 958.0,
+     "random_forest": 967.13,
+     "linear_regression": 954.13,
+     "persistence": 1035.0
+    }
+   ],
+   "missing_hours": 0
+  },
+  "2026-12-14": {
+   "hours": 24,
+   "random_forest_mae": 14.22,
+   "linear_regression_mae": 24.919,
+   "persistence_mae": 45.583,
+   "records": [
+    {
+     "hour_ending": 1,
+     "actual": 903.0,
+     "random_forest": 894.16,
+     "linear_regression": 917.35,
+     "persistence": 958.0
+    },
+    {
+     "hour_ending": 2,
+     "actual": 867.0,
+     "random_forest": 872.51,
+     "linear_regression": 880.5,
+     "persistence": 903.0
+    },
+    {
+     "hour_ending": 3,
+     "actual": 838.0,
+     "random_forest": 848.4,
+     "linear_regression": 858.57,
+     "persistence": 867.0
+    },
+    {
+     "hour_ending": 4,
+     "actual": 829.0,
+     "random_forest": 832.42,
+     "linear_regression": 835.32,
+     "persistence": 838.0
+    },
+    {
+     "hour_ending": 5,
+     "actual": 845.0,
+     "random_forest": 837.49,
+     "linear_regression": 839.59,
+     "persistence": 829.0
+    },
+    {
+     "hour_ending": 6,
+     "actual": 899.0,
+     "random_forest": 893.21,
+     "linear_regression": 870.59,
+     "persistence": 845.0
+    },
+    {
+     "hour_ending": 7,
+     "actual": 1024.0,
+     "random_forest": 975.14,
+     "linear_regression": 946.24,
+     "persistence": 899.0
+    },
+    {
+     "hour_ending": 8,
+     "actual": 1115.0,
+     "random_forest": 1101.14,
+     "linear_regression": 1110.18,
+     "persistence": 1024.0
+    },
+    {
+     "hour_ending": 9,
+     "actual": 1146.0,
+     "random_forest": 1143.16,
+     "linear_regression": 1169.84,
+     "persistence": 1115.0
+    },
+    {
+     "hour_ending": 10,
+     "actual": 1188.0,
+     "random_forest": 1162.49,
+     "linear_regression": 1156.38,
+     "persistence": 1146.0
+    },
+    {
+     "hour_ending": 11,
+     "actual": 1222.0,
+     "random_forest": 1191.67,
+     "linear_regression": 1202.44,
+     "persistence": 1188.0
+    },
+    {
+     "hour_ending": 12,
+     "actual": 1238.0,
+     "random_forest": 1227.76,
+     "linear_regression": 1227.31,
+     "persistence": 1222.0
+    },
+    {
+     "hour_ending": 13,
+     "actual": 1251.0,
+     "random_forest": 1236.7,
+     "linear_regression": 1229.12,
+     "persistence": 1238.0
+    },
+    {
+     "hour_ending": 14,
+     "actual": 1259.0,
+     "random_forest": 1255.02,
+     "linear_regression": 1238.88,
+     "persistence": 1251.0
+    },
+    {
+     "hour_ending": 15,
+     "actual": 1220.0,
+     "random_forest": 1254.1,
+     "linear_regression": 1242.04,
+     "persistence": 1259.0
+    },
+    {
+     "hour_ending": 16,
+     "actual": 1275.0,
+     "random_forest": 1219.0,
+     "linear_regression": 1172.97,
+     "persistence": 1220.0
+    },
+    {
+     "hour_ending": 17,
+     "actual": 1328.0,
+     "random_forest": 1301.95,
+     "linear_regression": 1287.88,
+     "persistence": 1275.0
+    },
+    {
+     "hour_ending": 18,
+     "actual": 1358.0,
+     "random_forest": 1359.06,
+     "linear_regression": 1335.16,
+     "persistence": 1328.0
+    },
+    {
+     "hour_ending": 19,
+     "actual": 1312.0,
+     "random_forest": 1308.87,
+     "linear_regression": 1346.52,
+     "persistence": 1358.0
+    },
+    {
+     "hour_ending": 20,
+     "actual": 1275.0,
+     "random_forest": 1267.39,
+     "linear_regression": 1248.44,
+     "persistence": 1312.0
+    },
+    {
+     "hour_ending": 21,
+     "actual": 1235.0,
+     "random_forest": 1232.98,
+     "linear_regression": 1219.24,
+     "persistence": 1275.0
+    },
+    {
+     "hour_ending": 22,
+     "actual": 1165.0,
+     "random_forest": 1168.32,
+     "linear_regression": 1177.92,
+     "persistence": 1235.0
+    },
+    {
+     "hour_ending": 23,
+     "actual": 1076.0,
+     "random_forest": 1083.03,
+     "linear_regression": 1090.39,
+     "persistence": 1165.0
+    },
+    {
+     "hour_ending": 24,
+     "actual": 1000.0,
+     "random_forest": 990.44,
+     "linear_regression": 991.98,
+     "persistence": 1076.0
+    }
+   ],
+   "missing_hours": 0
+  },
+  "2026-12-15": {
+   "hours": 24,
+   "random_forest_mae": 15.589,
+   "linear_regression_mae": 26.092,
+   "persistence_mae": 42.542,
+   "records": [
+    {
+     "hour_ending": 1,
+     "actual": 908.0,
+     "random_forest": 939.93,
+     "linear_regression": 951.43,
+     "persistence": 1000.0
+    },
+    {
+     "hour_ending": 2,
+     "actual": 851.0,
+     "random_forest": 868.96,
+     "linear_regression": 853.31,
+     "persistence": 908.0
+    },
+    {
+     "hour_ending": 3,
+     "actual": 832.0,
+     "random_forest": 828.31,
+     "linear_regression": 823.29,
+     "persistence": 851.0
+    },
+    {
+     "hour_ending": 4,
+     "actual": 837.0,
+     "random_forest": 822.92,
+     "linear_regression": 833.48,
+     "persistence": 832.0
+    },
+    {
+     "hour_ending": 5,
+     "actual": 849.0,
+     "random_forest": 849.84,
+     "linear_regression": 854.98,
+     "persistence": 837.0
+    },
+    {
+     "hour_ending": 6,
+     "actual": 920.0,
+     "random_forest": 896.52,
+     "linear_regression": 870.69,
+     "persistence": 849.0
+    },
+    {
+     "hour_ending": 7,
+     "actual": 1054.0,
+     "random_forest": 1003.54,
+     "linear_regression": 977.34,
+     "persistence": 920.0
+    },
+    {
+     "hour_ending": 8,
+     "actual": 1132.0,
+     "random_forest": 1132.23,
+     "linear_regression": 1146.51,
+     "persistence": 1054.0
+    },
+    {
+     "hour_ending": 9,
+     "actual": 1172.0,
+     "random_forest": 1151.4,
+     "linear_regression": 1180.53,
+     "persistence": 1132.0
+    },
+    {
+     "hour_ending": 10,
+     "actual": 1179.0,
+     "random_forest": 1183.17,
+     "linear_regression": 1191.07,
+     "persistence": 1172.0
+    },
+    {
+     "hour_ending": 11,
+     "actual": 1182.0,
+     "random_forest": 1174.3,
+     "linear_regression": 1176.59,
+     "persistence": 1179.0
+    },
+    {
+     "hour_ending": 12,
+     "actual": 1188.0,
+     "random_forest": 1186.52,
+     "linear_regression": 1175.23,
+     "persistence": 1182.0
+    },
+    {
+     "hour_ending": 13,
+     "actual": 1199.0,
+     "random_forest": 1192.55,
+     "linear_regression": 1182.46,
+     "persistence": 1188.0
+    },
+    {
+     "hour_ending": 14,
+     "actual": 1184.0,
+     "random_forest": 1205.95,
+     "linear_regression": 1195.52,
+     "persistence": 1199.0
+    },
+    {
+     "hour_ending": 15,
+     "actual": 1198.0,
+     "random_forest": 1184.53,
+     "linear_regression": 1162.83,
+     "persistence": 1184.0
+    },
+    {
+     "hour_ending": 16,
+     "actual": 1217.0,
+     "random_forest": 1219.2,
+     "linear_regression": 1193.35,
+     "persistence": 1198.0
+    },
+    {
+     "hour_ending": 17,
+     "actual": 1274.0,
+     "random_forest": 1270.76,
+     "linear_regression": 1214.69,
+     "persistence": 1217.0
+    },
+    {
+     "hour_ending": 18,
+     "actual": 1326.0,
+     "random_forest": 1309.52,
+     "linear_regression": 1293.93,
+     "persistence": 1274.0
+    },
+    {
+     "hour_ending": 19,
+     "actual": 1290.0,
+     "random_forest": 1285.71,
+     "linear_regression": 1338.21,
+     "persistence": 1326.0
+    },
+    {
+     "hour_ending": 20,
+     "actual": 1249.0,
+     "random_forest": 1256.28,
+     "linear_regression": 1241.74,
+     "persistence": 1290.0
+    },
+    {
+     "hour_ending": 21,
+     "actual": 1271.0,
+     "random_forest": 1214.75,
+     "linear_regression": 1198.85,
+     "persistence": 1249.0
+    },
+    {
+     "hour_ending": 22,
+     "actual": 1233.0,
+     "random_forest": 1200.19,
+     "linear_regression": 1260.69,
+     "persistence": 1271.0
+    },
+    {
+     "hour_ending": 23,
+     "actual": 1132.0,
+     "random_forest": 1153.76,
+     "linear_regression": 1181.0,
+     "persistence": 1233.0
+    },
+    {
+     "hour_ending": 24,
+     "actual": 1041.0,
+     "random_forest": 1052.34,
+     "linear_regression": 1041.42,
+     "persistence": 1132.0
+    }
+   ],
+   "missing_hours": 0
+  },
+  "2026-12-16": {
+   "hours": 24,
+   "random_forest_mae": 22.405,
+   "linear_regression_mae": 27.684,
+   "persistence_mae": 36.708,
+   "records": [
+    {
+     "hour_ending": 1,
+     "actual": 973.0,
+     "random_forest": 984.72,
+     "linear_regression": 985.6,
+     "persistence": 1041.0
+    },
+    {
+     "hour_ending": 2,
+     "actual": 951.0,
+     "random_forest": 930.23,
+     "linear_regression": 935.88,
+     "persistence": 973.0
+    },
+    {
+     "hour_ending": 3,
+     "actual": 909.0,
+     "random_forest": 923.92,
+     "linear_regression": 945.27,
+     "persistence": 951.0
+    },
+    {
+     "hour_ending": 4,
+     "actual": 927.0,
+     "random_forest": 895.55,
+     "linear_regression": 891.43,
+     "persistence": 909.0
+    },
+    {
+     "hour_ending": 5,
+     "actual": 949.0,
+     "random_forest": 945.13,
+     "linear_regression": 948.81,
+     "persistence": 927.0
+    },
+    {
+     "hour_ending": 6,
+     "actual": 1006.0,
+     "random_forest": 990.09,
+     "linear_regression": 971.25,
+     "persistence": 949.0
+    },
+    {
+     "hour_ending": 7,
+     "actual": 1143.0,
+     "random_forest": 1078.38,
+     "linear_regression": 1048.93,
+     "persistence": 1006.0
+    },
+    {
+     "hour_ending": 8,
+     "actual": 1228.0,
+     "random_forest": 1194.51,
+     "linear_regression": 1232.89,
+     "persistence": 1143.0
+    },
+    {
+     "hour_ending": 9,
+     "actual": 1248.0,
+     "random_forest": 1248.47,
+     "linear_regression": 1275.62,
+     "persistence": 1228.0
+    },
+    {
+     "hour_ending": 10,
+     "actual": 1289.0,
+     "random_forest": 1248.31,
+     "linear_regression": 1248.89,
+     "persistence": 1248.0
+    },
+    {
+     "hour_ending": 11,
+     "actual": 1283.0,
+     "random_forest": 1291.76,
+     "linear_regression": 1301.24,
+     "persistence": 1289.0
+    },
+    {
+     "hour_ending": 12,
+     "actual": 1288.0,
+     "random_forest": 1277.48,
+     "linear_regression": 1264.31,
+     "persistence": 1283.0
+    },
+    {
+     "hour_ending": 13,
+     "actual": 1300.0,
+     "random_forest": 1281.18,
+     "linear_regression": 1275.88,
+     "persistence": 1288.0
+    },
+    {
+     "hour_ending": 14,
+     "actual": 1304.0,
+     "random_forest": 1281.69,
+     "linear_regression": 1290.98,
+     "persistence": 1300.0
+    },
+    {
+     "hour_ending": 15,
+     "actual": 1302.0,
+     "random_forest": 1288.44,
+     "linear_regression": 1286.26,
+     "persistence": 1304.0
+    },
+    {
+     "hour_ending": 16,
+     "actual": 1306.0,
+     "random_forest": 1303.25,
+     "linear_regression": 1280.27,
+     "persistence": 1302.0
+    },
+    {
+     "hour_ending": 17,
+     "actual": 1346.0,
+     "random_forest": 1333.36,
+     "linear_regression": 1286.68,
+     "persistence": 1306.0
+    },
+    {
+     "hour_ending": 18,
+     "actual": 1382.0,
+     "random_forest": 1369.99,
+     "linear_regression": 1348.28,
+     "persistence": 1346.0
+    },
+    {
+     "hour_ending": 19,
+     "actual": 1355.0,
+     "random_forest": 1333.74,
+     "linear_regression": 1379.16,
+     "persistence": 1382.0
+    },
+    {
+     "hour_ending": 20,
+     "actual": 1370.0,
+     "random_forest": 1309.52,
+     "linear_regression": 1309.18,
+     "persistence": 1355.0
+    },
+    {
+     "hour_ending": 21,
+     "actual": 1361.0,
+     "random_forest": 1313.43,
+     "linear_regression": 1350.93,
+     "persistence": 1370.0
+    },
+    {
+     "hour_ending": 22,
+     "actual": 1327.0,
+     "random_forest": 1267.01,
+     "linear_regression": 1325.99,
+     "persistence": 1361.0
+    },
+    {
+     "hour_ending": 23,
+     "actual": 1232.0,
+     "random_forest": 1233.97,
+     "linear_regression": 1275.07,
+     "persistence": 1327.0
+    },
+    {
+     "hour_ending": 24,
+     "actual": 1152.0,
+     "random_forest": 1144.83,
+     "linear_regression": 1141.49,
+     "persistence": 1232.0
+    }
+   ],
+   "missing_hours": 0
+  },
+  "2026-12-17": {
+   "hours": 24,
+   "random_forest_mae": 18.68,
+   "linear_regression_mae": 29.975,
+   "persistence_mae": 40.583,
+   "records": [
+    {
+     "hour_ending": 1,
+     "actual": 1039.0,
+     "random_forest": 1105.62,
+     "linear_regression": 1098.8,
+     "persistence": 1152.0
+    },
+    {
+     "hour_ending": 2,
+     "actual": 1006.0,
+     "random_forest": 997.85,
+     "linear_regression": 969.85,
+     "persistence": 1039.0
+    },
+    {
+     "hour_ending": 3,
+     "actual": 991.0,
+     "random_forest": 972.6,
+     "linear_regression": 994.13,
+     "persistence": 1006.0
+    },
+    {
+     "hour_ending": 4,
+     "actual": 983.0,
+     "random_forest": 982.06,
+     "linear_regression": 991.62,
+     "persistence": 991.0
+    },
+    {
+     "hour_ending": 5,
+     "actual": 997.0,
+     "random_forest": 988.91,
+     "linear_regression": 989.43,
+     "persistence": 983.0
+    },
+    {
+     "hour_ending": 6,
+     "actual": 1055.0,
+     "random_forest": 1052.44,
+     "linear_regression": 1016.61,
+     "persistence": 997.0
+    },
+    {
+     "hour_ending": 7,
+     "actual": 1175.0,
+     "random_forest": 1145.83,
+     "linear_regression": 1100.69,
+     "persistence": 1055.0
+    },
+    {
+     "hour_ending": 8,
+     "actual": 1265.0,
+     "random_forest": 1249.96,
+     "linear_regression": 1256.66,
+     "persistence": 1175.0
+    },
+    {
+     "hour_ending": 9,
+     "actual": 1250.0,
+     "random_forest": 1284.17,
+     "linear_regression": 1318.67,
+     "persistence": 1265.0
+    },
+    {
+     "hour_ending": 10,
+     "actual": 1254.0,
+     "random_forest": 1245.96,
+     "linear_regression": 1231.43,
+     "persistence": 1250.0
+    },
+    {
+     "hour_ending": 11,
+     "actual": 1208.0,
+     "random_forest": 1250.45,
+     "linear_regression": 1248.59,
+     "persistence": 1254.0
+    },
+    {
+     "hour_ending": 12,
+     "actual": 1227.0,
+     "random_forest": 1202.51,
+     "linear_regression": 1172.27,
+     "persistence": 1208.0
+    },
+    {
+     "hour_ending": 13,
+     "actual": 1236.0,
+     "random_forest": 1224.26,
+     "linear_regression": 1234.53,
+     "persistence": 1227.0
+    },
+    {
+     "hour_ending": 14,
+     "actual": 1261.0,
+     "random_forest": 1233.48,
+     "linear_regression": 1235.27,
+     "persistence": 1236.0
+    },
+    {
+     "hour_ending": 15,
+     "actual": 1286.0,
+     "random_forest": 1261.75,
+     "linear_regression": 1264.84,
+     "persistence": 1261.0
+    },
+    {
+     "hour_ending": 16,
+     "actual": 1278.0,
+     "random_forest": 1282.74,
+     "linear_regression": 1286.49,
+     "persistence": 1286.0
+    },
+    {
+     "hour_ending": 17,
+     "actual": 1305.0,
+     "random_forest": 1330.52,
+     "linear_regression": 1253.73,
+     "persistence": 1278.0
+    },
+    {
+     "hour_ending": 18,
+     "actual": 1343.0,
+     "random_forest": 1331.35,
+     "linear_regression": 1303.14,
+     "persistence": 1305.0
+    },
+    {
+     "hour_ending": 19,
+     "actual": 1298.0,
+     "random_forest": 1302.57,
+     "linear_regression": 1345.64,
+     "persistence": 1343.0
+    },
+    {
+     "hour_ending": 20,
+     "actual": 1288.0,
+     "random_forest": 1266.56,
+     "linear_regression": 1245.32,
+     "persistence": 1298.0
+    },
+    {
+     "hour_ending": 21,
+     "actual": 1261.0,
+     "random_forest": 1248.33,
+     "linear_regression": 1259.79,
+     "persistence": 1288.0
+    },
+    {
+     "hour_ending": 22,
+     "actual": 1213.0,
+     "random_forest": 1194.26,
+     "linear_regression": 1222.08,
+     "persistence": 1261.0
+    },
+    {
+     "hour_ending": 23,
+     "actual": 1120.0,
+     "random_forest": 1136.86,
+     "linear_regression": 1161.79,
+     "persistence": 1213.0
+    },
+    {
+     "hour_ending": 24,
+     "actual": 1036.0,
+     "random_forest": 1046.49,
+     "linear_regression": 1042.16,
+     "persistence": 1120.0
+    }
+   ],
+   "missing_hours": 0
+  }
+ },
+ "updated_at": "2026-12-18T19:51:13Z",
+ "model": {
+  "random_forest": {
+   "n_estimators": 50,
+   "max_depth": 14
+  },
+  "trained_on": "2020-2023 (frozen split); not retrained on new data"
+ },
+ "sources": {
+  "demand": "IESO Hourly Zonal Demand, Ottawa zone",
+  "temperature": "ECCC hourly observations, Ottawa Intl A (6106001)",
+  "solar": "Open-Meteo shortwave radiation (training used NASA POWER)"
+ }
+}
