@@ -1,0 +1,861 @@
+{
+ "generated_at": "2026-12-26T15:52:35Z",
+ "latest_demand_hour": "2026-12-26 00:00",
+ "latest_full_day": "2026-12-25",
+ "hourly": [
+  {
+   "time": "2026-12-26 01:00",
+   "hours_ahead": 1,
+   "random_forest": 934.1,
+   "linear_regression": 957.9,
+   "same_hour_last_known_day": 902.0,
+   "temperature_c": 0.0,
+   "weather": "forecast"
+  },
+  {
+   "time": "2026-12-26 02:00",
+   "hours_ahead": 2,
+   "random_forest": 897.8,
+   "linear_regression": 939.5,
+   "same_hour_last_known_day": 874.0,
+   "temperature_c": 0.2,
+   "weather": "forecast"
+  },
+  {
+   "time": "2026-12-26 03:00",
+   "hours_ahead": 3,
+   "random_forest": 879.8,
+   "linear_regression": 929.5,
+   "same_hour_last_known_day": 848.0,
+   "temperature_c": 0.3,
+   "weather": "forecast"
+  },
+  {
+   "time": "2026-12-26 04:00",
+   "hours_ahead": 4,
+   "random_forest": 872.4,
+   "linear_regression": 924.6,
+   "same_hour_last_known_day": 837.0,
+   "temperature_c": 0.1,
+   "weather": "forecast"
+  },
+  {
+   "time": "2026-12-26 05:00",
+   "hours_ahead": 5,
+   "random_forest": 877.3,
+   "linear_regression": 922.2,
+   "same_hour_last_known_day": 843.0,
+   "temperature_c": 0.1,
+   "weather": "forecast"
+  },
+  {
+   "time": "2026-12-26 06:00",
+   "hours_ahead": 6,
+   "random_forest": 898.3,
+   "linear_regression": 921.2,
+   "same_hour_last_known_day": 875.0,
+   "temperature_c": -0.0,
+   "weather": "forecast"
+  },
+  {
+   "time": "2026-12-26 07:00",
+   "hours_ahead": 7,
+   "random_forest": 935.4,
+   "linear_regression": 921.3,
+   "same_hour_last_known_day": 930.0,
+   "temperature_c": -0.3,
+   "weather": "forecast"
+  },
+  {
+   "time": "2026-12-26 08:00",
+   "hours_ahead": 8,
+   "random_forest": 979.0,
+   "linear_regression": 923.0,
+   "same_hour_last_known_day": 974.0,
+   "temperature_c": -0.4,
+   "weather": "forecast"
+  },
+  {
+   "time": "2026-12-26 09:00",
+   "hours_ahead": 9,
+   "random_forest": 1011.5,
+   "linear_regression": 925.9,
+   "same_hour_last_known_day": 1021.0,
+   "temperature_c": -0.2,
+   "weather": "forecast"
+  },
+  {
+   "time": "2026-12-26 10:00",
+   "hours_ahead": 10,
+   "random_forest": 1024.8,
+   "linear_regression": 930.0,
+   "same_hour_last_known_day": 1038.0,
+   "temperature_c": 0.6,
+   "weather": "forecast"
+  },
+  {
+   "time": "2026-12-26 11:00",
+   "hours_ahead": 11,
+   "random_forest": 1037.3,
+   "linear_regression": 935.1,
+   "same_hour_last_known_day": 1021.0,
+   "temperature_c": 2.3,
+   "weather": "forecast"
+  },
+  {
+   "time": "2026-12-26 12:00",
+   "hours_ahead": 12,
+   "random_forest": 1049.1,
+   "linear_regression": 941.1,
+   "same_hour_last_known_day": 1036.0,
+   "temperature_c": 3.8,
+   "weather": "forecast"
+  },
+  {
+   "time": "2026-12-26 13:00",
+   "hours_ahead": 13,
+   "random_forest": 1056.6,
+   "linear_regression": 947.2,
+   "same_hour_last_known_day": 1050.0,
+   "temperature_c": 4.4,
+   "weather": "forecast"
+  },
+  {
+   "time": "2026-12-26 14:00",
+   "hours_ahead": 14,
+   "random_forest": 1059.8,
+   "linear_regression": 952.1,
+   "same_hour_last_known_day": 1075.0,
+   "temperature_c": 4.7,
+   "weather": "forecast"
+  },
+  {
+   "time": "2026-12-26 15:00",
+   "hours_ahead": 15,
+   "random_forest": 1065.0,
+   "linear_regression": 952.9,
+   "same_hour_last_known_day": 1118.0,
+   "temperature_c": 4.5,
+   "weather": "forecast"
+  },
+  {
+   "time": "2026-12-26 16:00",
+   "hours_ahead": 16,
+   "random_forest": 1084.9,
+   "linear_regression": 949.8,
+   "same_hour_last_known_day": 1159.0,
+   "temperature_c": 4.0,
+   "weather": "forecast"
+  },
+  {
+   "time": "2026-12-26 17:00",
+   "hours_ahead": 17,
+   "random_forest": 1142.0,
+   "linear_regression": 943.8,
+   "same_hour_last_known_day": 1209.0,
+   "temperature_c": 3.2,
+   "weather": "forecast"
+  },
+  {
+   "time": "2026-12-26 18:00",
+   "hours_ahead": 18,
+   "random_forest": 1197.5,
+   "linear_regression": 936.8,
+   "same_hour_last_known_day": 1212.0,
+   "temperature_c": 2.0,
+   "weather": "forecast"
+  },
+  {
+   "time": "2026-12-26 19:00",
+   "hours_ahead": 19,
+   "random_forest": 1166.4,
+   "linear_regression": 929.6,
+   "same_hour_last_known_day": 1154.0,
+   "temperature_c": 1.1,
+   "weather": "forecast"
+  },
+  {
+   "time": "2026-12-26 20:00",
+   "hours_ahead": 20,
+   "random_forest": 1130.8,
+   "linear_regression": 920.5,
+   "same_hour_last_known_day": 1121.0,
+   "temperature_c": 0.4,
+   "weather": "forecast"
+  },
+  {
+   "time": "2026-12-26 21:00",
+   "hours_ahead": 21,
+   "random_forest": 1094.2,
+   "linear_regression": 908.8,
+   "same_hour_last_known_day": 1104.0,
+   "temperature_c": 0.4,
+   "weather": "forecast"
+  },
+  {
+   "time": "2026-12-26 22:00",
+   "hours_ahead": 22,
+   "random_forest": 1042.2,
+   "linear_regression": 894.9,
+   "same_hour_last_known_day": 1078.0,
+   "temperature_c": 0.3,
+   "weather": "forecast"
+  },
+  {
+   "time": "2026-12-26 23:00",
+   "hours_ahead": 23,
+   "random_forest": 981.4,
+   "linear_regression": 878.7,
+   "same_hour_last_known_day": 1038.0,
+   "temperature_c": 0.3,
+   "weather": "forecast"
+  },
+  {
+   "time": "2026-12-27 00:00",
+   "hours_ahead": 24,
+   "random_forest": 925.0,
+   "linear_regression": 860.1,
+   "same_hour_last_known_day": 989.0,
+   "temperature_c": 0.3,
+   "weather": "forecast"
+  },
+  {
+   "time": "2026-12-27 01:00",
+   "hours_ahead": 25,
+   "random_forest": 875.1,
+   "linear_regression": 866.1,
+   "same_hour_last_known_day": 902.0,
+   "temperature_c": 0.3,
+   "weather": "forecast"
+  },
+  {
+   "time": "2026-12-27 02:00",
+   "hours_ahead": 26,
+   "random_forest": 848.3,
+   "linear_regression": 886.6,
+   "same_hour_last_known_day": 874.0,
+   "temperature_c": 0.3,
+   "weather": "forecast"
+  },
+  {
+   "time": "2026-12-27 03:00",
+   "hours_ahead": 27,
+   "random_forest": 836.4,
+   "linear_regression": 913.9,
+   "same_hour_last_known_day": 848.0,
+   "temperature_c": 0.2,
+   "weather": "forecast"
+  },
+  {
+   "time": "2026-12-27 04:00",
+   "hours_ahead": 28,
+   "random_forest": 829.8,
+   "linear_regression": 942.3,
+   "same_hour_last_known_day": 837.0,
+   "temperature_c": 0.0,
+   "weather": "forecast"
+  },
+  {
+   "time": "2026-12-27 05:00",
+   "hours_ahead": 29,
+   "random_forest": 847.5,
+   "linear_regression": 967.6,
+   "same_hour_last_known_day": 843.0,
+   "temperature_c": 0.2,
+   "weather": "forecast"
+  },
+  {
+   "time": "2026-12-27 06:00",
+   "hours_ahead": 30,
+   "random_forest": 879.2,
+   "linear_regression": 987.7,
+   "same_hour_last_known_day": 875.0,
+   "temperature_c": -0.1,
+   "weather": "forecast"
+  },
+  {
+   "time": "2026-12-27 07:00",
+   "hours_ahead": 31,
+   "random_forest": 916.6,
+   "linear_regression": 1001.5,
+   "same_hour_last_known_day": 930.0,
+   "temperature_c": -0.2,
+   "weather": "forecast"
+  },
+  {
+   "time": "2026-12-27 08:00",
+   "hours_ahead": 32,
+   "random_forest": 960.6,
+   "linear_regression": 1008.9,
+   "same_hour_last_known_day": 974.0,
+   "temperature_c": -0.3,
+   "weather": "forecast"
+  },
+  {
+   "time": "2026-12-27 09:00",
+   "hours_ahead": 33,
+   "random_forest": 1003.5,
+   "linear_regression": 1010.5,
+   "same_hour_last_known_day": 1021.0,
+   "temperature_c": -0.4,
+   "weather": "forecast"
+  },
+  {
+   "time": "2026-12-27 10:00",
+   "hours_ahead": 34,
+   "random_forest": 1028.9,
+   "linear_regression": 1008.6,
+   "same_hour_last_known_day": 1038.0,
+   "temperature_c": -0.2,
+   "weather": "forecast"
+  },
+  {
+   "time": "2026-12-27 11:00",
+   "hours_ahead": 35,
+   "random_forest": 1046.3,
+   "linear_regression": 1004.8,
+   "same_hour_last_known_day": 1021.0,
+   "temperature_c": 1.4,
+   "weather": "forecast"
+  },
+  {
+   "time": "2026-12-27 12:00",
+   "hours_ahead": 36,
+   "random_forest": 1061.9,
+   "linear_regression": 1000.3,
+   "same_hour_last_known_day": 1036.0,
+   "temperature_c": 2.3,
+   "weather": "forecast"
+  },
+  {
+   "time": "2026-12-27 13:00",
+   "hours_ahead": 37,
+   "random_forest": 1071.1,
+   "linear_regression": 995.1,
+   "same_hour_last_known_day": 1050.0,
+   "temperature_c": 2.7,
+   "weather": "forecast"
+  },
+  {
+   "time": "2026-12-27 14:00",
+   "hours_ahead": 38,
+   "random_forest": 1075.1,
+   "linear_regression": 989.3,
+   "same_hour_last_known_day": 1075.0,
+   "temperature_c": 3.0,
+   "weather": "forecast"
+  },
+  {
+   "time": "2026-12-27 15:00",
+   "hours_ahead": 39,
+   "random_forest": 1080.8,
+   "linear_regression": 981.2,
+   "same_hour_last_known_day": 1118.0,
+   "temperature_c": 3.0,
+   "weather": "forecast"
+  },
+  {
+   "time": "2026-12-27 16:00",
+   "hours_ahead": 40,
+   "random_forest": 1102.3,
+   "linear_regression": 969.5,
+   "same_hour_last_known_day": 1159.0,
+   "temperature_c": 2.8,
+   "weather": "forecast"
+  },
+  {
+   "time": "2026-12-27 17:00",
+   "hours_ahead": 41,
+   "random_forest": 1160.9,
+   "linear_regression": 954.2,
+   "same_hour_last_known_day": 1209.0,
+   "temperature_c": 2.1,
+   "weather": "forecast"
+  },
+  {
+   "time": "2026-12-27 18:00",
+   "hours_ahead": 42,
+   "random_forest": 1215.4,
+   "linear_regression": 936.6,
+   "same_hour_last_known_day": 1212.0,
+   "temperature_c": 1.0,
+   "weather": "forecast"
+  },
+  {
+   "time": "2026-12-27 19:00",
+   "hours_ahead": 43,
+   "random_forest": 1185.8,
+   "linear_regression": 918.1,
+   "same_hour_last_known_day": 1154.0,
+   "temperature_c": 0.4,
+   "weather": "forecast"
+  },
+  {
+   "time": "2026-12-27 20:00",
+   "hours_ahead": 44,
+   "random_forest": 1149.3,
+   "linear_regression": 899.8,
+   "same_hour_last_known_day": 1121.0,
+   "temperature_c": -0.1,
+   "weather": "forecast"
+  },
+  {
+   "time": "2026-12-27 21:00",
+   "hours_ahead": 45,
+   "random_forest": 1112.6,
+   "linear_regression": 881.9,
+   "same_hour_last_known_day": 1104.0,
+   "temperature_c": -0.3,
+   "weather": "forecast"
+  },
+  {
+   "time": "2026-12-27 22:00",
+   "hours_ahead": 46,
+   "random_forest": 1056.0,
+   "linear_regression": 864.5,
+   "same_hour_last_known_day": 1078.0,
+   "temperature_c": -0.3,
+   "weather": "forecast"
+  },
+  {
+   "time": "2026-12-27 23:00",
+   "hours_ahead": 47,
+   "random_forest": 996.0,
+   "linear_regression": 847.4,
+   "same_hour_last_known_day": 1038.0,
+   "temperature_c": -0.3,
+   "weather": "forecast"
+  },
+  {
+   "time": "2026-12-28 00:00",
+   "hours_ahead": 48,
+   "random_forest": 930.6,
+   "linear_regression": 830.2,
+   "same_hour_last_known_day": 989.0,
+   "temperature_c": -0.2,
+   "weather": "forecast"
+  }
+ ],
+ "daily": [
+  {
+   "date": "2026-12-26",
+   "days_ahead": 1,
+   "random_forest": 857.7,
+   "linear_regression": 847.2,
+   "hourly_path_min": 872.4
+  },
+  {
+   "date": "2026-12-27",
+   "days_ahead": 2,
+   "random_forest": 841.7,
+   "linear_regression": 844.7,
+   "hourly_path_min": 829.8
+  }
+ ],
+ "recent_actual": [
+  {
+   "time": "2026-12-23 01:00",
+   "actual": 989.0
+  },
+  {
+   "time": "2026-12-23 02:00",
+   "actual": 941.0
+  },
+  {
+   "time": "2026-12-23 03:00",
+   "actual": 913.0
+  },
+  {
+   "time": "2026-12-23 04:00",
+   "actual": 902.0
+  },
+  {
+   "time": "2026-12-23 05:00",
+   "actual": 907.0
+  },
+  {
+   "time": "2026-12-23 06:00",
+   "actual": 951.0
+  },
+  {
+   "time": "2026-12-23 07:00",
+   "actual": 1046.0
+  },
+  {
+   "time": "2026-12-23 08:00",
+   "actual": 1119.0
+  },
+  {
+   "time": "2026-12-23 09:00",
+   "actual": 1151.0
+  },
+  {
+   "time": "2026-12-23 10:00",
+   "actual": 1144.0
+  },
+  {
+   "time": "2026-12-23 11:00",
+   "actual": 1133.0
+  },
+  {
+   "time": "2026-12-23 12:00",
+   "actual": 1147.0
+  },
+  {
+   "time": "2026-12-23 13:00",
+   "actual": 1107.0
+  },
+  {
+   "time": "2026-12-23 14:00",
+   "actual": 1147.0
+  },
+  {
+   "time": "2026-12-23 15:00",
+   "actual": 1163.0
+  },
+  {
+   "time": "2026-12-23 16:00",
+   "actual": 1182.0
+  },
+  {
+   "time": "2026-12-23 17:00",
+   "actual": 1253.0
+  },
+  {
+   "time": "2026-12-23 18:00",
+   "actual": 1287.0
+  },
+  {
+   "time": "2026-12-23 19:00",
+   "actual": 1249.0
+  },
+  {
+   "time": "2026-12-23 20:00",
+   "actual": 1229.0
+  },
+  {
+   "time": "2026-12-23 21:00",
+   "actual": 1194.0
+  },
+  {
+   "time": "2026-12-23 22:00",
+   "actual": 1135.0
+  },
+  {
+   "time": "2026-12-23 23:00",
+   "actual": 1060.0
+  },
+  {
+   "time": "2026-12-24 00:00",
+   "actual": 997.0
+  },
+  {
+   "time": "2026-12-24 01:00",
+   "actual": 932.0
+  },
+  {
+   "time": "2026-12-24 02:00",
+   "actual": 880.0
+  },
+  {
+   "time": "2026-12-24 03:00",
+   "actual": 847.0
+  },
+  {
+   "time": "2026-12-24 04:00",
+   "actual": 829.0
+  },
+  {
+   "time": "2026-12-24 05:00",
+   "actual": 835.0
+  },
+  {
+   "time": "2026-12-24 06:00",
+   "actual": 864.0
+  },
+  {
+   "time": "2026-12-24 07:00",
+   "actual": 930.0
+  },
+  {
+   "time": "2026-12-24 08:00",
+   "actual": 988.0
+  },
+  {
+   "time": "2026-12-24 09:00",
+   "actual": 1032.0
+  },
+  {
+   "time": "2026-12-24 10:00",
+   "actual": 1073.0
+  },
+  {
+   "time": "2026-12-24 11:00",
+   "actual": 1107.0
+  },
+  {
+   "time": "2026-12-24 12:00",
+   "actual": 1125.0
+  },
+  {
+   "time": "2026-12-24 13:00",
+   "actual": 1133.0
+  },
+  {
+   "time": "2026-12-24 14:00",
+   "actual": 1119.0
+  },
+  {
+   "time": "2026-12-24 15:00",
+   "actual": 1124.0
+  },
+  {
+   "time": "2026-12-24 16:00",
+   "actual": 1124.0
+  },
+  {
+   "time": "2026-12-24 17:00",
+   "actual": 1162.0
+  },
+  {
+   "time": "2026-12-24 18:00",
+   "actual": 1165.0
+  },
+  {
+   "time": "2026-12-24 19:00",
+   "actual": 1106.0
+  },
+  {
+   "time": "2026-12-24 20:00",
+   "actual": 1080.0
+  },
+  {
+   "time": "2026-12-24 21:00",
+   "actual": 1061.0
+  },
+  {
+   "time": "2026-12-24 22:00",
+   "actual": 1037.0
+  },
+  {
+   "time": "2026-12-24 23:00",
+   "actual": 993.0
+  },
+  {
+   "time": "2026-12-25 00:00",
+   "actual": 949.0
+  },
+  {
+   "time": "2026-12-25 01:00",
+   "actual": 902.0
+  },
+  {
+   "time": "2026-12-25 02:00",
+   "actual": 874.0
+  },
+  {
+   "time": "2026-12-25 03:00",
+   "actual": 848.0
+  },
+  {
+   "time": "2026-12-25 04:00",
+   "actual": 837.0
+  },
+  {
+   "time": "2026-12-25 05:00",
+   "actual": 843.0
+  },
+  {
+   "time": "2026-12-25 06:00",
+   "actual": 875.0
+  },
+  {
+   "time": "2026-12-25 07:00",
+   "actual": 930.0
+  },
+  {
+   "time": "2026-12-25 08:00",
+   "actual": 974.0
+  },
+  {
+   "time": "2026-12-25 09:00",
+   "actual": 1021.0
+  },
+  {
+   "time": "2026-12-25 10:00",
+   "actual": 1038.0
+  },
+  {
+   "time": "2026-12-25 11:00",
+   "actual": 1021.0
+  },
+  {
+   "time": "2026-12-25 12:00",
+   "actual": 1036.0
+  },
+  {
+   "time": "2026-12-25 13:00",
+   "actual": 1050.0
+  },
+  {
+   "time": "2026-12-25 14:00",
+   "actual": 1075.0
+  },
+  {
+   "time": "2026-12-25 15:00",
+   "actual": 1118.0
+  },
+  {
+   "time": "2026-12-25 16:00",
+   "actual": 1159.0
+  },
+  {
+   "time": "2026-12-25 17:00",
+   "actual": 1209.0
+  },
+  {
+   "time": "2026-12-25 18:00",
+   "actual": 1212.0
+  },
+  {
+   "time": "2026-12-25 19:00",
+   "actual": 1154.0
+  },
+  {
+   "time": "2026-12-25 20:00",
+   "actual": 1121.0
+  },
+  {
+   "time": "2026-12-25 21:00",
+   "actual": 1104.0
+  },
+  {
+   "time": "2026-12-25 22:00",
+   "actual": 1078.0
+  },
+  {
+   "time": "2026-12-25 23:00",
+   "actual": 1038.0
+  },
+  {
+   "time": "2026-12-26 00:00",
+   "actual": 989.0
+  }
+ ],
+ "last_published_hours": {
+  "hours": [
+   {
+    "time": "2026-12-25 13:00",
+    "actual": 1050.0,
+    "forecast": 1129.9,
+    "error": 79.9,
+    "hours_ahead": 13,
+    "source": "logged"
+   },
+   {
+    "time": "2026-12-25 14:00",
+    "actual": 1075.0,
+    "forecast": 1135.8,
+    "error": 60.8,
+    "hours_ahead": 14,
+    "source": "logged"
+   },
+   {
+    "time": "2026-12-25 15:00",
+    "actual": 1118.0,
+    "forecast": 1179.8,
+    "error": 61.8,
+    "hours_ahead": 15,
+    "source": "replayed"
+   },
+   {
+    "time": "2026-12-25 16:00",
+    "actual": 1159.0,
+    "forecast": 1230.6,
+    "error": 71.6,
+    "hours_ahead": 16,
+    "source": "replayed"
+   },
+   {
+    "time": "2026-12-25 17:00",
+    "actual": 1209.0,
+    "forecast": 1278.3,
+    "error": 69.3,
+    "hours_ahead": 17,
+    "source": "replayed"
+   },
+   {
+    "time": "2026-12-25 18:00",
+    "actual": 1212.0,
+    "forecast": 1302.3,
+    "error": 90.3,
+    "hours_ahead": 18,
+    "source": "replayed"
+   },
+   {
+    "time": "2026-12-25 19:00",
+    "actual": 1154.0,
+    "forecast": 1263.2,
+    "error": 109.2,
+    "hours_ahead": 19,
+    "source": "logged"
+   },
+   {
+    "time": "2026-12-25 20:00",
+    "actual": 1121.0,
+    "forecast": 1223.1,
+    "error": 102.1,
+    "hours_ahead": 20,
+    "source": "logged"
+   },
+   {
+    "time": "2026-12-25 21:00",
+    "actual": 1104.0,
+    "forecast": 1180.8,
+    "error": 76.8,
+    "hours_ahead": 21,
+    "source": "replayed"
+   },
+   {
+    "time": "2026-12-25 22:00",
+    "actual": 1078.0,
+    "forecast": 1123.7,
+    "error": 45.7,
+    "hours_ahead": 22,
+    "source": "replayed"
+   },
+   {
+    "time": "2026-12-25 23:00",
+    "actual": 1038.0,
+    "forecast": 1029.7,
+    "error": -8.3,
+    "hours_ahead": 23,
+    "source": "logged"
+   },
+   {
+    "time": "2026-12-26 00:00",
+    "actual": 989.0,
+    "forecast": 958.8,
+    "error": -30.2,
+    "hours_ahead": 24,
+    "source": "logged"
+   }
+  ],
+  "mae": 67.2,
+  "logged": 6
+ },
+ "model": {
+  "hourly": {
+   "n_estimators": 50,
+   "max_depth": 14
+  },
+  "daily": "frozen Random Forest (300 trees, depth 15)",
+  "trained_on": "2020-2023 (frozen split); not retrained on new data"
+ },
+ "sources": {
+  "demand": "IESO Hourly Zonal Demand, Ottawa zone (published daily)",
+  "temperature": "ECCC Ottawa Intl A observations; Open-Meteo forecast after that",
+  "wind": "ECCC Ottawa Intl A observations; Open-Meteo forecast after that",
+  "solar": "Open-Meteo shortwave radiation (training used NASA POWER)"
+ }
+}
